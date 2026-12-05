@@ -1,0 +1,2741 @@
+<!DOCTYPE html>
+<html lang="sa" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>मणिका — CBSE Class 10 Sanskrit Digital Portal</title>
+  <!-- Google Fonts: Noto Serif Devanagari, Tiro Devanagari Sanskrit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & THEME TOKENS (Warm Ivory Academic & Midnight Study Mode)
+       ========================================================================== */
+    :root {
+      --bg-page: #FAF8F5;
+      --bg-surface: #FFFFFF;
+      --bg-surface-subtle: #F3EFEA;
+      --bg-callout-anvaya: #FFFBEB;
+      --border-callout-anvaya: #F59E0B;
+      --bg-callout-rule: #EFF6FF;
+      --border-callout-rule: #3B82F6;
+      --bg-callout-tip: #ECFDF5;
+      --border-callout-tip: #10B981;
+      --text-primary: #1E293B;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-saffron: #C2410C;
+      --accent-saffron-hover: #9A3412;
+      --accent-saffron-soft: #FFEDD5;
+      --accent-amber: #D97706;
+      --accent-emerald: #059669;
+      --accent-emerald-soft: #D1FAE5;
+      --border-color: #E2DDD5;
+      --shadow-sm: 0 1px 2px rgba(30, 41, 59, 0.05);
+      --shadow-md: 0 4px 12px rgba(30, 41, 59, 0.07);
+      --shadow-lg: 0 12px 28px rgba(30, 41, 59, 0.12);
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-deva: 'Noto Serif Devanagari', 'Tiro Devanagari Sanskrit', serif;
+      --scale-factor: 1;
+    }
+
+    html.dark {
+      --bg-page: #0F172A;
+      --bg-surface: #1E293B;
+      --bg-surface-subtle: #273549;
+      --bg-callout-anvaya: #2A2111;
+      --border-callout-anvaya: #D97706;
+      --bg-callout-rule: #17253B;
+      --border-callout-rule: #3B82F6;
+      --bg-callout-tip: #122B24;
+      --border-callout-tip: #10B981;
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --accent-saffron: #FB923C;
+      --accent-saffron-hover: #FDBA74;
+      --accent-saffron-soft: #431407;
+      --accent-amber: #FBBF24;
+      --accent-emerald: #34D399;
+      --accent-emerald-soft: #064E3B;
+      --border-color: #334155;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ==========================================================================
+       RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: calc(16px * var(--scale-factor));
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .deva {
+      font-family: var(--font-deva);
+      line-height: 1.85;
+      letter-spacing: 0.01em;
+    }
+
+    .verse-text {
+      font-family: var(--font-deva);
+      font-size: 1.15em;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.95;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       LAYOUT & HEADER
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 0.65rem;
+      padding: 0.5rem;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 0.75rem;
+      background: linear-gradient(135deg, #C2410C, #D97706);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-deva);
+      font-size: 1.35rem;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(194, 65, 12, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-title p {
+      margin: 0.1rem 0 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--bg-surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #D97706;
+    }
+    .status-pill.live .status-dot { background-color: #10B981; }
+    .status-pill.custom .status-dot { background-color: #3B82F6; }
+
+    /* Toolbar Controls */
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 0.75rem;
+      padding: 0.45rem 0.85rem 0.45rem 2.15rem;
+      font-size: 0.85rem;
+      width: 220px;
+      transition: all 0.2s ease;
+      font-family: var(--font-sans);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--accent-saffron);
+      background: var(--bg-surface);
+      width: 260px;
+      box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 0.7rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      font-family: var(--font-sans);
+    }
+
+    .btn:hover {
+      background: var(--bg-surface-subtle);
+      border-color: var(--text-muted);
+    }
+
+    .btn-primary {
+      background: var(--accent-saffron);
+      color: #FFFFFF;
+      border-color: var(--accent-saffron);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-saffron-hover);
+      border-color: var(--accent-saffron-hover);
+      color: #FFFFFF;
+    }
+
+    .btn-active {
+      background: var(--accent-saffron-soft);
+      color: var(--accent-saffron);
+      border-color: var(--accent-saffron);
+    }
+
+    .btn-icon {
+      padding: 0.45rem 0.6rem;
+    }
+
+    /* ==========================================================================
+       MODE TABS BAR
+       ========================================================================== */
+    .sub-nav {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .sub-nav-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0.5rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .tab-group {
+      display: inline-flex;
+      background: var(--bg-surface-subtle);
+      padding: 0.25rem;
+      border-radius: 0.85rem;
+      border: 1px solid var(--border-color);
+      gap: 0.25rem;
+    }
+
+    .tab-btn {
+      padding: 0.45rem 1rem;
+      border-radius: 0.65rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-surface);
+      color: var(--accent-saffron);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .study-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .lang-select {
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 0.75rem;
+      padding: 0.42rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    /* ==========================================================================
+       WORKSPACE GRID (SIDEBAR + MAIN CONTENT)
+       ========================================================================== */
+    .workspace {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      min-height: calc(100vh - 125px);
+    }
+
+    .sidebar {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-color);
+      padding: 1.15rem 0.9rem;
+      height: calc(100vh - 122px);
+      position: sticky;
+      top: 122px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .progress-card {
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 0.9rem;
+      padding: 0.85rem;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 0.45rem;
+    }
+
+    .progress-bar-track {
+      height: 8px;
+      background: var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-saffron), var(--accent-emerald));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .chapter-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.7rem 0.75rem;
+      border-radius: 0.8rem;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      width: 100%;
+    }
+
+    .chapter-item:hover {
+      background: var(--bg-surface-subtle);
+    }
+
+    .chapter-item.active {
+      background: var(--accent-saffron-soft);
+      border-color: var(--accent-saffron);
+    }
+
+    .chapter-num-badge {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 0.55rem;
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .chapter-item.active .chapter-num-badge {
+      background: var(--accent-saffron);
+      color: #FFFFFF;
+      border-color: var(--accent-saffron);
+    }
+
+    .chapter-item.completed .chapter-num-badge {
+      background: var(--accent-emerald);
+      color: #FFFFFF;
+      border-color: var(--accent-emerald);
+    }
+
+    .chapter-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chapter-title-deva {
+      font-family: var(--font-deva);
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text-primary);
+    }
+
+    .chapter-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ==========================================================================
+       MAIN CONTENT READER & WORKBOOK CARDS
+       ========================================================================== */
+    .main-content {
+      padding: 1.5rem 2rem 4rem;
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .hero-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 1.15rem;
+      padding: 1.5rem 1.75rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #C2410C, #D97706, #059669);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .ordinal-pill {
+      display: inline-block;
+      font-family: var(--font-deva);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-saffron);
+      background: var(--accent-saffron-soft);
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-deva);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .hero-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Section Headers */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 2rem 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .section-heading span.deva-tag {
+      font-family: var(--font-deva);
+      color: var(--accent-saffron);
+    }
+
+    /* Content Cards */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .note-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .anvaya-box {
+      background: var(--bg-callout-anvaya);
+      border-left: 4px solid var(--border-callout-anvaya);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0.65rem;
+      font-family: var(--font-deva);
+      font-size: 1.02rem;
+    }
+
+    .anvaya-label {
+      font-weight: 700;
+      color: var(--accent-amber);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: block;
+      margin-bottom: 0.2rem;
+      font-family: var(--font-sans);
+    }
+
+    .trans-block {
+      padding: 0.7rem 1rem;
+      border-radius: 0.65rem;
+      background: var(--bg-surface-subtle);
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .trans-block.hindi {
+      font-family: var(--font-deva);
+      font-size: 0.98rem;
+    }
+
+    .trans-tag {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.12rem 0.5rem;
+      border-radius: 0.4rem;
+      margin-right: 0.45rem;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Responsive Data Tables */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 0.85rem;
+      border: 1px solid var(--border-color);
+      margin: 0.75rem 0;
+    }
+
+    table.styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+
+    table.styled-table th {
+      background: var(--bg-surface-subtle);
+      color: var(--text-primary);
+      font-weight: 700;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      font-family: var(--font-deva);
+    }
+
+    table.styled-table td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      font-family: var(--font-deva);
+      color: var(--text-primary);
+    }
+
+    table.styled-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.styled-table tr:hover td {
+      background: var(--bg-surface-subtle);
+    }
+
+    /* Exercise Accordions & Q&A Flashcards */
+    .exercise-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exercise-header {
+      padding: 1rem 1.35rem;
+      background: var(--bg-surface-subtle);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .exercise-badge {
+      background: var(--accent-saffron);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 0.45rem;
+      white-space: nowrap;
+    }
+
+    .exercise-instruction {
+      font-family: var(--font-deva);
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--text-primary);
+      flex: 1;
+    }
+
+    .exercise-body {
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .exercise-body.collapsed {
+      display: none;
+    }
+
+    .qa-item {
+      padding: 0.85rem 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-color);
+      background: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .qa-question {
+      font-family: var(--font-deva);
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .qa-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .mini-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.12rem 0.5rem;
+      border-radius: 0.4rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+    }
+
+    .qa-answer-box {
+      padding: 0.6rem 0.9rem;
+      border-radius: 0.6rem;
+      background: var(--accent-emerald-soft);
+      color: var(--text-primary);
+      border-left: 3px solid var(--accent-emerald);
+      font-family: var(--font-deva);
+      font-weight: 600;
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    .qa-answer-box.masked {
+      background: var(--bg-surface-subtle);
+      border-left-color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .qa-answer-box.masked .answer-text {
+      filter: blur(6px);
+      user-select: none;
+      opacity: 0.45;
+    }
+
+    .reveal-pill {
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      color: var(--accent-saffron);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Concept Guide Grids & Callouts */
+    .callout-rule {
+      background: var(--bg-callout-rule);
+      border-left: 4px solid var(--border-callout-rule);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0.65rem;
+      margin: 0.5rem 0;
+      font-size: 0.95rem;
+    }
+
+    .callout-tip {
+      background: var(--bg-callout-tip);
+      border-left: 4px solid var(--border-callout-tip);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0.65rem;
+      margin: 0.5rem 0;
+      font-size: 0.94rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+      margin: 0.75rem 0;
+    }
+
+    .info-tile {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: 0.75rem;
+      padding: 0.85rem 1rem;
+    }
+
+    .info-tile-title {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--accent-saffron);
+      margin-bottom: 0.25rem;
+      font-family: var(--font-deva);
+    }
+
+    .manjusha-box {
+      background: var(--bg-callout-anvaya);
+      border: 1px dashed var(--border-callout-anvaya);
+      border-radius: 0.85rem;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .manjusha-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+    }
+
+    .chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-family: var(--font-deva);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Search Highlight */
+    mark.hl {
+      background: #FDE047;
+      color: #1E293B;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Modals & Drawers */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 1.15rem;
+      max-width: 560px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--accent-saffron);
+      background: var(--bg-surface-subtle);
+      border-radius: 0.9rem;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin: 1rem 0;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      background: var(--accent-saffron-soft);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 0.75rem 1.15rem;
+      border-radius: 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 70;
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive Mobile Drawer */
+    @media (max-width: 900px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        height: 100vh;
+        width: 300px;
+        z-index: 55;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.5);
+        z-index: 50;
+      }
+
+      .sidebar-overlay.open {
+        display: block;
+      }
+
+      .main-content {
+        padding: 1.15rem 1rem 3.5rem;
+      }
+
+      .search-box input {
+        width: 155px;
+      }
+      .search-box input:focus {
+        width: 185px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP APPLICATION HEADER
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Chapter Menu">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <div class="brand-logo">म</div>
+        <div class="brand-title">
+          <h1>
+            <span class="deva">मणिका</span> — CBSE Class 10
+            <span id="dataStatusPill" class="status-pill" title="Active JSON Data Source">
+              <span class="status-dot"></span>
+              <span id="dataStatusText">Loading JSON...</span>
+            </span>
+          </h1>
+          <p>Sanskrit Literature &amp; Abhyasa Pustakam Revision Portal</p>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <div class="search-box">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" id="globalSearchInput" placeholder="Search श्लोक, सन्धि, Q&A..." aria-label="Search content" />
+        </div>
+
+        <button id="openUploadModalBtn" class="btn" title="Load Local JSON Files">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+          </svg>
+          <span>Load JSON Files</span>
+        </button>
+
+        <button id="githubGuideBtn" class="btn btn-icon" title="GitHub Pages Deployment Guide">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </button>
+
+        <div style="display:inline-flex; gap:0.25rem;">
+          <button id="fontDecBtn" class="btn btn-icon" title="Decrease Font Size">A-</button>
+          <button id="fontIncBtn" class="btn btn-icon" title="Increase Font Size">A+</button>
+        </div>
+
+        <button id="darkModeBtn" class="btn btn-icon" title="Toggle Dark Mode">
+          <svg id="themeIcon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         MODE TABS & REVISION STUDY CONTROLS
+         ====================================================================== -->
+    <div class="sub-nav">
+      <div class="sub-nav-inner">
+        <div class="tab-group" role="tablist">
+          <button id="tabReader" class="tab-btn active" role="tab" aria-selected="true">
+            <span>📖</span>
+            <span class="deva">मणिका पाठ्यपुस्तकम्</span>
+            <span style="font-size:0.75rem; opacity:0.8;">(Reader)</span>
+          </button>
+          <button id="tabGrammar" class="tab-btn" role="tab" aria-selected="false">
+            <span>✍️</span>
+            <span class="deva">अभ्यासपुस्तकम्</span>
+            <span style="font-size:0.75rem; opacity:0.8;">(Grammar &amp; Workbook)</span>
+          </button>
+        </div>
+
+        <div class="study-controls">
+          <select id="langFilterSelect" class="lang-select" aria-label="Translation Language Filter">
+            <option value="all">🌐 Show All (Sanskrit + Eng + Hin)</option>
+            <option value="en">🇬🇧 Sanskrit + English</option>
+            <option value="hi">🇮🇳 Sanskrit + हिन्दी</option>
+            <option value="sa">🕉️ Sanskrit Only</option>
+          </select>
+
+          <button id="practiceModeBtn" class="btn" title="Hide all answers to test yourself">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+            </svg>
+            <span id="practiceModeLabel">Practice Mode: OFF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN WORKSPACE (SIDEBAR + READER/WORKBOOK CANVAS)
+       ======================================================================== -->
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <div class="workspace">
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="progress-card">
+        <div class="progress-header">
+          <span id="progressLabel">Board Revision Progress</span>
+          <span id="progressStats">0 / 0</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progressBarFill" class="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0 0.35rem;">
+        <span id="sidebarHeading">Chapters (पाठसूची)</span>
+      </div>
+
+      <nav id="chapterList" class="chapter-list" aria-label="Chapters Navigation"></nav>
+    </aside>
+
+    <!-- Primary Content Area -->
+    <main id="mainContent" class="main-content">
+      <!-- Dynamically populated by JavaScript -->
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       LOCAL JSON UPLOAD MODAL
+       ======================================================================== -->
+  <div id="uploadModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+        <h2 id="uploadModalTitle" style="margin:0; font-size:1.15rem;">Load Manika &amp; Grammar JSON Files</h2>
+        <button id="closeUploadModalBtn" class="btn btn-icon" aria-label="Close modal">✕</button>
+      </div>
+      <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
+        Select one or both JSON files from your computer to inspect all chapters offline without CORS restrictions:
+      </p>
+      <ul style="font-size:0.82rem; color:var(--text-muted); padding-left:1.25rem; margin:0.6rem 0;">
+        <li><code>Manika_Class10_Ch01_to_Ch11_Combined_Notes_and_Solutions_2.json</code></li>
+        <li><code>cbse_class10_sanskrit_manika_complete_2.json</code></li>
+      </ul>
+
+      <div id="jsonDropzone" class="dropzone">
+        <div style="font-size:1.8rem; margin-bottom:0.35rem;">📂</div>
+        <div style="font-weight:700; font-size:0.95rem;">Click to choose JSON files or drag &amp; drop here</div>
+        <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.2rem;">Supports selecting multiple .json files at once</div>
+        <input type="file" id="jsonFileInput" accept=".json,application/json" multiple style="display:none;" />
+      </div>
+
+      <div id="uploadStatusLog" style="font-size:0.82rem; color:var(--accent-emerald); font-weight:600; min-height:1.2rem;"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem; gap:0.5rem;">
+        <button id="resetToSampleBtn" class="btn" style="font-size:0.8rem;">Restore Built-in Preview Data</button>
+        <button id="doneUploadBtn" class="btn btn-primary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       GITHUB PAGES DEPLOYMENT GUIDE MODAL
+       ======================================================================== -->
+  <div id="githubModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="githubModalTitle">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+        <h2 id="githubModalTitle" style="margin:0; font-size:1.15rem;">🚀 Host Free on GitHub Pages</h2>
+        <button id="closeGithubModalBtn" class="btn btn-icon" aria-label="Close guide">✕</button>
+      </div>
+      <p style="font-size:0.88rem; color:var(--text-secondary); margin-top:0;">
+        This single-page portal automatically detects and fetches your two JSON datasets when hosted on GitHub Pages.
+      </p>
+      <div class="info-tile" style="margin-bottom:0.75rem;">
+        <div class="info-tile-title">Step 1: Create a GitHub Repository</div>
+        <div style="font-size:0.84rem; color:var(--text-secondary);">
+          Create a new public repository on GitHub (e.g., <code>class10-sanskrit-manika</code>).
+        </div>
+      </div>
+      <div class="info-tile" style="margin-bottom:0.75rem;">
+        <div class="info-tile-title">Step 2: Upload 3 Files in the Root Folder</div>
+        <div style="font-size:0.84rem; color:var(--text-secondary);">
+          Upload these exact three files side-by-side in the root directory:<br/>
+          1. <code>index.html</code> (this file)<br/>
+          2. <code>Manika_Class10_Ch01_to_Ch11_Combined_Notes_and_Solutions_2.json</code><br/>
+          3. <code>cbse_class10_sanskrit_manika_complete_2.json</code>
+        </div>
+      </div>
+      <div class="info-tile">
+        <div class="info-tile-title">Step 3: Enable GitHub Pages</div>
+        <div style="font-size:0.84rem; color:var(--text-secondary);">
+          Go to <strong>Settings → Pages → Build and deployment</strong>, select <strong>Deploy from a branch</strong>, choose <code>main</code> / <code>(root)</code>, and click <strong>Save</strong>. Your live study portal will be ready in ~60 seconds!
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; margin-top:1.1rem;">
+        <button id="okGithubBtn" class="btn btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC & EMBEDDED FALLBACK DATASETS
+       ======================================================================== -->
+  <script>
+    /**
+     * Built-in Fallback Datasets matching the exact schemas of:
+     * 1. Manika_Class10_Ch01_to_Ch11_Combined_Notes_and_Solutions_2.json
+     * 2. cbse_class10_sanskrit_manika_complete_2.json
+     */
+    const SAMPLE_READER_DATA = {
+      book: "मणिका (द्वितीयो भागः) — कक्षा १०",
+      total_chapters: 7,
+      chapters: [
+        {
+          chapter_number: 1,
+          chapter_ordinal_sanskrit: "प्रथमः पाठः",
+          title_sanskrit: "वाङ्मयं तपः",
+          slug: "vangmayam-tapah",
+          notes_and_translations: [
+            {
+              type: "text",
+              value: "शारदा शारदाम्भोजवदना वदनाम्बुजे। सर्वदा सर्वदास्माकं सन्निधिं सन्निधिं क्रियात्॥ १॥\nअन्वयः — शारदाम्भोजवदना, सर्वदा (सर्वं ददाति इति) शारदा अस्माकं वदनाम्बुजे सर्वदा सन्निधिं (निवासं) सन्निधिं (श्रेष्ठं निधिं च) क्रियात् (करोतु)।\nEnglish Translation: May Goddess Saraswati, whose face is like an autumnal lotus and who bestows everything, always reside in our lotus-like mouth (speech) and grant us the supreme treasure of knowledge.\nहिंदी अनुवाद: शरद् ऋतु के कमल के समान मुख वाली और सब कुछ प्रदान करने वाली देवी सरस्वती सदैव हमारे मुख-कमल में निवास करें तथा हमें ज्ञान रूपी श्रेष्ठ निधि प्रदान करें।"
+            },
+            {
+              type: "table",
+              headers: ["सन्धिपदम्", "सन्धिविच्छेदः", "सन्धिनाम"],
+              rows: [
+                ["शारदाम्भोजवदना", "शारद + अम्भोजवदना", "दीर्घस्वरसन्धिः"],
+                ["सर्वदास्माकम्", "सर्वदा + अस्माकम्", "दीर्घस्वरसन्धिः"],
+                ["वाङ्मयम्", "वाक् + मयम्", "अनुनासिकव्यञ्जनसन्धिः"]
+              ]
+            },
+            {
+              type: "text",
+              value: "अनुद्वेगकरं वाक्यं सत्यं प्रियहितं च यत्। स्वाध्यायाभ्यसनं चैव वाङ्मयं तप उच्यते॥ ५॥\nअन्वयः — यत् वाक्यम् अनुद्वेगकरं, सत्यं, प्रियहितं च (भवति), स्वाध्यायाभ्यसनं च एव वाङ्मयं तपः उच्यते।\nEnglish Translation: Speech that does not cause agitation, that is truthful, pleasant, and beneficial, along with the regular practice of Vedic/scriptural self-study, is called the austerity of speech.\nहिंदी अनुवाद: जो वाणी उद्वेग न उत्पन्न करने वाली, सत्य, प्रिय और हितकारी होती है, तथा शास्त्रों के स्वाध्याय का अभ्यास ही वाणी संबंधी तप कहा जाता है।"
+            }
+          ],
+          exercises_and_solutions: [
+            {
+              exercise_number: "अभ्यासः १",
+              instruction: "एकपदेन उत्तरत (Answer in one word):",
+              content: [
+                "(क) का अस्माकं सन्निधिं कुर्यात् ? → शारदा / सरस्वती",
+                "(ख) कीदृशं वाक्यं वाङ्मयं तपः उच्यते ? → अनुद्वेगकरम् / सत्यम् / प्रियहितम्",
+                "(ग) अपूर्वः कोषः कस्याः विद्यते ? → भारत्याः (सरस्वत्याः)"
+              ]
+            },
+            {
+              exercise_number: "अभ्यासः २",
+              instruction: "पूर्णवाक्येन उत्तरत (Answer in a complete sentence):",
+              content: [
+                "(क) वाङ्मयं तपः किम् उच्यते ? → अनुद्वेगकरं, सत्यं, प्रियहितं च वाक्यं स्वाध्यायाभ्यसनं च एव वाङ्मयं तपः उच्यते।",
+                "(ख) सरस्वत्याः कोषः कथं क्षयं याति ? → सरस्वत्याः (विद्यायाः) कोषः सञ्चयात् क्षयं याति।"
+              ]
+            }
+          ]
+        },
+        {
+          chapter_number: 2,
+          chapter_ordinal_sanskrit: "द्वितीयः पाठः",
+          title_sanskrit: "नास्ति त्यागसमं सुखम्",
+          slug: "nasti-tyagasamam-sukham",
+          notes_and_translations: [
+            {
+              type: "text",
+              value: "अथ भगवान् बोधिसत्त्वः बहुजन्मार्जितपुण्यफलेन शिवीनां राजा बभूव। स बाल्यादेव वृद्धोपसेवी विनयशीलः शास्त्रपारङ्गतश्च आसीत्।\nEnglish Translation: Once, Lord Bodhisattva, by the fruit of merits earned over many births, became the king of the Shibis. From childhood itself, he served the elders, was humble, and well-versed in scriptures.\nहिंदी अनुवाद: एक बार भगवान बोधिसत्त्व अनेक जन्मों में अर्जित पुण्यों के फलस्वरूप शिवि देश के राजा हुए। वे बचपन से ही वृद्धों की सेवा करने वाले, विनम्र स्वभाव वाले तथा शास्त्रों में पारंगत थे।"
+            },
+            {
+              type: "table",
+              headers: ["समस्तपदम्", "समासविग्रहः", "समासनाम"],
+              rows: [
+                ["वृद्धोपसेवी", "वृद्धानाम् उपसेवी", "षष्ठी तत्पुरुषः"],
+                ["दानशालाः", "दानाय शालाः", "चतुर्थी तत्पुरुषः"],
+                ["निर्धनः", "निर्गतं धनं यस्मात् सः", "बहुव्रीहिः"]
+              ]
+            }
+          ],
+          exercises_and_solutions: [
+            {
+              exercise_number: "अभ्यासः १",
+              instruction: "एकपदेन उत्तरत:",
+              content: [
+                "(क) बोधिसत्त्वः केषां राजा बभूव ? → शिवीनाम्",
+                "(ख) याचकः राजानं किम् अयाचत ? → एकं चक्षुः (नेत्रम्)",
+                "(ग) नेत्रदानार्थं राजा कम् आदिशत् ? → वैद्यम्"
+              ]
+            }
+          ]
+        },
+        {
+          chapter_number: 3,
+          chapter_ordinal_sanskrit: "तृतीयः पाठः",
+          title_sanskrit: "रमणीया हि सृष्टिः एषा",
+          slug: "ramaniya-hi-srishtih-esha",
+          notes_and_translations: [
+            {
+              type: "text",
+              value: "काकः — रे परभृत्! अहं यदि तव सन्ततिं न पालयामि तर्हि कुत्र स्युः पिकाः? अतः अहमेव करुणापरः पक्षिसम्राट् काकः।\nEnglish Translation: Crow — O cuckoo (nourished by others)! If I do not nurture your offspring, where would cuckoos be? Therefore, I alone am the compassionate king of birds, the crow.\nहिंदी अनुवाद: कौआ — अरे परभृत् (दूसरों के द्वारा पाले जाने वाले कोयल)! यदि मैं तुम्हारी संतान का पालन न करूँ तो कोयल कहाँ से होंगी? अतः मैं ही दयालु पक्षिसम्राट कौआ हूँ।"
+            }
+          ],
+          exercises_and_solutions: [
+            {
+              exercise_number: "अभ्यासः १",
+              instruction: "एकपदेन उत्तरत:",
+              content: [
+                "(क) कः आत्मानं पक्षिसम्राट् मन्यते ? → काकः",
+                "(ख) प्रकृतिमाता अन्ते किं कथयति ? → सर्वेषाम् एव यथासमयम् महत्त्वं विद्यते।"
+              ]
+            }
+          ]
+        },
+        {
+          chapter_number: 4,
+          chapter_ordinal_sanskrit: "चतुर्थः पाठः",
+          title_sanskrit: "आज्ञा गुरूणां हि अविचारणीया",
+          slug: "ajna-gurunam-hi-avicharaniya",
+          notes_and_translations: [
+            {
+              type: "text",
+              value: "आज्ञा गुरूणां हि अविचारणीया — गुरुजनों की आज्ञा पर अविचार (सन्देह) नहीं करना चाहिए। कौरव-पाण्डवानां शस्त्रास्त्रप्रयोगपरीक्षायां द्रोणाचार्यस्य आदेशः शिष्याणां कर्तव्यनिष्ठां परीक्षते।\nEnglish Translation: The command of elders/teachers is indeed not to be questioned. In the archery test of the Kauravas and Pandavas, Dronacharya's command tests the devotion to duty of his disciples.\nहिंदी अनुवाद: गुरुजनों की आज्ञा निःसंदेह विचार करने योग्य (संदेह करने योग्य) नहीं होती, अपितु उसका पालन करना चाहिए।"
+            }
+          ],
+          exercises_and_solutions: [
+            {
+              exercise_number: "अभ्यासः १",
+              instruction: "एकपदेन उत्तरत:",
+              content: [
+                "(क) केषाम् आज्ञा अविचारणीया भवति ? → गुरूणाम्",
+                "(ख) कः केवलं भासस्य शिरः अपश्यत् ? → अर्जुनः"
+              ]
+            }
+          ]
+        },
+        {
+          chapter_number: 5,
+          chapter_ordinal_sanskrit: "पञ्चमः पाठः",
+          title_sanskrit: "अभ्यासवशगं मनः",
+          slug: "abhyasavashagam-manah",
+          notes_and_translations: [
+            {
+              type: "text",
+              value: "असंशयं महाबाहो मनो दुर्निग्रहं चलम्। अभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते॥\nअन्वयः — महाबाहो! मनः असंशयं दुर्निग्रहं चलं (च अस्ति), कौन्तेय! अभ्यासेन वैराग्येण च तु (तत्) गृह्यते।\nEnglish Translation: O mighty-armed Arjuna, undoubtedly the mind is restless and difficult to curb; but O son of Kunti, it can be controlled through constant practice and detachment.\nहिंदी अनुवाद: हे महाबाहो अर्जुन! निःसंदेह मन चंचल और कठिनता से वश में होने वाला है, परंतु हे कुंतीपुत्र! अभ्यास और वैराग्य के द्वारा इसे वश में किया जा सकता है।"
+            }
+          ],
+          exercises_and_solutions: [
+            {
+              exercise_number: "अभ्यासः १",
+              instruction: "एकपदेन उत्तरत:",
+              content: [
+                "(क) मनः काभ्यां गृह्यते ? → अभ्यासेन वैराग्येण च",
+                "(ख) अर्जुनः मनसः निग्रहं कस्य निग्रहम् इव सुदुष्करं मन्यते ? → वायोः"
+              ]
+            }
+          ]
+        },
+        {
+          chapter_number: 6,
+          chapter_ordinal_sanskrit: "षष्ठः पाठः",
+          title_sanskrit: "राष्ट्रं संरक्ष्यमेव हि",
+          slug: "rashtram-samrakshyameva-hi",
+          notes_and_translations: [
+            {
+              type: "text",
+              value: "अपि स्वर्णमयी लङ्का न मे लक्ष्मण रोचते। जननी जन्मभूमिश्च स्वर्गादपि गरीयसी॥\nअन्वयः — लक्ष्मण! स्वर्णमयी अपि लङ्का मे न रोचते; (यतः) जननी जन्मभूमिः च स्वर्गात् अपि गरीयसी (भवति)।\nEnglish Translation: O Lakshmana! Even golden Lanka does not appeal to me, for one's mother and motherland are greater even than heaven.\nहिंदी अनुवाद: हे लक्ष्मण! सोने की बनी हुई लंका भी मुझे अच्छी नहीं लगती, क्योंकि माता और मातृभूमि स्वर्ग से भी बढ़कर (श्रेष्ठ) होती हैं।"
+            }
+          ],
+          exercises_and_solutions: [
+            {
+              exercise_number: "अभ्यासः १",
+              instruction: "एकपदेन उत्तरत:",
+              content: [
+                "(क) जननी जन्मभूमिश्च कस्मात् अपि गरीयसी ? → स्वर्गात्",
+                "(ख) राष्ट्रस्य संरक्षणं केषां परमं कर्तव्यम् ? → नागरिकाणाम्"
+              ]
+            }
+          ]
+        },
+        {
+          chapter_number: 7,
+          chapter_ordinal_sanskrit: "सप्तमः पाठः",
+          title_sanskrit: "साधुवृत्तिं समाचरेत्",
+          slug: "sadhuvrittim-samacharet",
+          notes_and_translations: [
+            {
+              type: "text",
+              value: "आचारः परमो धर्मः इत्येतद् विदुषां वचः। तस्माद् रक्षेत् सदाचारं प्राणेभ्योऽपि विशेषतः॥\nअन्वयः — 'आचारः परमः धर्मः' इति एतत् विदुषां वचः (अस्ति)। तस्मात् प्राणेभ्यः अपि विशेषतः सदाचारं रक्षेत्।\nEnglish Translation: 'Good conduct is the supreme dharma' — this is the saying of the wise. Therefore, one must protect good conduct even more carefully than one's own life.\nहिंदी अनुवाद: 'सदाचार ही परम धर्म है' — यह विद्वानों का वचन है। इसलिए अपने प्राणों से भी बढ़कर सदाचार की रक्षा करनी चाहिए।"
+            }
+          ],
+          exercises_and_solutions: [
+            {
+              exercise_number: "अभ्यासः १",
+              instruction: "एकपदेन उत्तरत:",
+              content: [
+                "(क) परमः धर्मः कः अस्ति ? → आचारः (सदाचारः)",
+                "(ख) केभ्यः अपि विशेषतः सदाचारं रक्षेत् ? → प्राणेभ्यः"
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    const SAMPLE_GRAMMAR_DATA = {
+      meta: {
+        title: "अभ्यासपुस्तकम् — CBSE Class 10 Sanskrit Grammar & Workbook",
+        board: "CBSE"
+      },
+      chapters: [
+        {
+          id: "abhyasa-1",
+          number: 1,
+          title_sanskrit: "सन्धयः",
+          title_english: "Sandhi (Euphonic Combination — Vyanjana & Visarga)",
+          concept_guide: {
+            definition: "द्वयोः वर्णयोः अत्यन्तसमीपतायाः कारणेन यः विकारः (परिवर्तनम्) जायते, सः सन्धिः कथ्यते। कक्षायां दशम्यां व्यञ्जनसन्धिः विसर्गसन्धिः च मुख्यौ स्तः।",
+            main_types: [
+              "व्यञ्जनसन्धिः — जश्त्वसन्धिः (वर्गीयप्रथमवर्णस्य तृतीयवर्णे परिवर्तनम्) तथा अनुनासिकसन्धिः (वर्गीयप्रथमवर्णस्य पञ्चमवर्णे परिवर्तनम्)",
+              "विसर्गसन्धिः — उत्वम्, रत्वम्, शत्वम्, षत्वम्, सत्वम् तथा विसर्गलोपः"
+            ],
+            golden_formulas: {
+              "जश्त्वसन्धिः (1 → 3)": "क्, च्, ट्, त्, प् + स्वरः / मृदुव्यञ्जनम् (3, 4, य र ल व ह) → ग्, ज्, ड्, द्, ब् (उदा. वाक् + ईशः = वागीशः)",
+              "अनुनासिकसन्धिः (1 → 5)": "क्, च्, ट्, त्, प् + न् / म् → ङ्, ञ्, ण्, न्, म् (उदा. जगत् + नाथः = जगन्नाथः)",
+              "विसर्गस्य उत्वम् (ः → ओ)": "अ + ः + अ / मृदुव्यञ्जनम् → ओ (उदा. मनः + रथः = मनोरथः, कः + अपि = कोऽपि)",
+              "विसर्गस्य रत्वम् (ः → र्)": "(अ/आ भिन्न स्वरः) + ः + स्वरः / मृदुव्यञ्जनम् → र् (उदा. निः + धनः = निर्धनः)"
+            },
+            exam_tricks: [
+              "यदि मध्यभागे ग्, ज्, ड्, द्, ब् दृश्यते तर्हि जश्त्वसन्धिः (क्, च्, ट्, त्, प् मध्ये विच्छेदं कुरुत)।",
+              "यदि 'ओ' कारस्य अनन्तरम् अवग्रहः (ऽ) दृश्यते तर्हि 'ः + अ' इति विच्छेदः भवति (यथा: सोऽपि = सः + अपि)।"
+            ]
+          },
+          topics: [
+            {
+              topic_id: "sandhi-vyanjana",
+              name: "व्यञ्जनसन्धिः (जश्त्व एवं अनुनासिक)",
+              rule: "पदान्ते स्थितस्य झलाम् (क्, च्, ट्, त्, प्) स्थाने जशः (ग्, ज्, ड्, द्, ब्) आदेशः भवति। अनुनासिके परे पञ्चमवर्णः भवति।",
+              tip: "विच्छेदसमये सार्थकपदद्वयं पृथक् कुरुत — यथा 'दिगम्बरः' → 'दिक् + अम्बरः'।",
+              exercises: [
+                {
+                  exercise_title: "सन्धिं वा सन्धिविच्छेदं कुरुत (Board Exam Practice)",
+                  items: [
+                    { q: "वाक् + ईशः सर्वदा अस्माकं सन्निधिं क्रियात्।", a: "वागीशः", subtype: "जश्त्वसन्धिः" },
+                    { q: "सः (सत् + जनः) सर्वदा परोपकारं करोति।", a: "सज्जनः", subtype: "श्चुत्व/जश्त्व" },
+                    { q: "जगन्नाथः सर्वान् रक्षति। (विच्छेदः)", a: "जगत् + नाथः", subtype: "अनुनासिकसन्धिः" },
+                    { q: "वाङ्मयं तपः श्रेष्ठम् उच्यते। (विच्छेदः)", a: "वाक् + मयम्", subtype: "अनुनासिकसन्धिः" }
+                  ]
+                }
+              ]
+            },
+            {
+              topic_id: "sandhi-visarga",
+              name: "विसर्गसन्धिः (उत्व, रत्व, सत्व, लोपः)",
+              rule: "विसर्गस्य स्थाने परिस्थित्यनुसारम् ओ, र्, श्, ष्, स् अथवा विसर्गलोपः भवति।",
+              tip: "च्/छ् परे श्; ट्/ठ् परे ष्; त्/थ् परे स् भवति।",
+              exercises: [
+                {
+                  exercise_title: "विसर्गसन्धि-अभ्यासः",
+                  items: [
+                    { q: "कः + अपि अत्र आगच्छतु।", a: "कोऽपि", subtype: "उत्वसन्धिः" },
+                    { q: "निः + बलः जनः कष्टम् अनुभवति।", a: "निर्बलः", subtype: "रत्वसन्धिः" },
+                    { q: "नमस्ते गुरुदेव! (विच्छेदः)", a: "नमः + ते", subtype: "सत्वसन्धिः" },
+                    { q: "अतः एव सः सफलः अभवत्। (सन्धिपदम्)", a: "अत एव", subtype: "विसर्गलोपः" }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "abhyasa-2",
+          number: 2,
+          title_sanskrit: "समासाः",
+          title_english: "Samasa (Compound Words — Tatpurusha, Bahuvrihi, Avyayibhava, Dvandva)",
+          concept_guide: {
+            definition: "अनेकपदानाम् एकपदीभवनं समासः कथ्यते। समसनं संक्षेपणं वा समासः।",
+            categories: [
+              "तत्पुरुषसमासः (विभक्तितत्पुरुषः — द्वितीयातः सप्तमीपर्यन्तम्)",
+              "बहुव्रीहिसमासः (अन्यपदप्रधानः — यस्य / येन / यस्मात् / यस्मिन् ... सः / सा / तत्)",
+              "अव्ययीभावसमासः (पूर्वपदप्रधानः — उप, अनु, निर्, प्रति, यथा, स)",
+              "द्वन्द्वसमासः (उभयपदप्रधानः — च अर्थे)"
+            ],
+            terminology: {
+              "उप (समीपम्)": "उपगङ्गम् = गङ्गायाः समीपम् (षष्ठी विभक्तिः + समीपम्)",
+              "निर् (अभावः)": "निर्मक्षिकम् = मक्षिकाणाम् अभावः (षष्ठी बहुवचनम् + अभावः)",
+              "प्रति (वीप्सा)": "प्रतिदिनम् = दिनं दिनम् इति (द्वितीया द्विरुक्तिः + इति)",
+              "यथा (अनतिक्रम्य)": "यथाशक्ति = शक्तिम् अनतिक्रम्य (द्वितीया + अनतिक्रम्य)",
+              "स (सहितम्)": "सपरिवारम् = परिवारेण सहितम् (तृतीया + सहितम्)"
+            }
+          },
+          topics: [
+            {
+              topic_id: "samasa-all",
+              name: "चतुर्विधसमासाभ्यासः",
+              rule: "समस्तपदे उत्तरपदस्य लिङ्गवचनानुसारं विग्रहवाक्यं रचनीयम्।",
+              tip: "बहुव्रीहिसमासे विशेष्यपदस्य लिङ्गम् अनुसरत (यथा: पीताम्बरः हरिः = पीतम् अम्बरं यस्य सः)।",
+              exercises: [
+                {
+                  exercise_title: "समस्तपदं विग्रहवाक्यं वा लिखत",
+                  items: [
+                    { q: "राजपुत्रः गच्छति। (विग्रहः)", a: "राज्ञः पुत्रः", subtype: "षष्ठी तत्पुरुषः" },
+                    { q: "चक्रपाणिः विष्णुः सर्वं जानाति। (विग्रहः)", a: "चक्रं पाणौ यस्य सः", subtype: "बहुव्रीहिः" },
+                    { q: "रामलक्ष्मणौ वनम् अगच्छताम्। (विग्रहः)", a: "रामः च लक्ष्मणः च", subtype: "इतरेतरद्वन्द्वः" },
+                    { q: "सः शक्तिम् अनतिक्रम्य कार्यं करोति। (समस्तपदम्)", a: "यथाशक्ति", subtype: "अव्ययीभावः" }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "abhyasa-3",
+          number: 3,
+          title_sanskrit: "प्रत्ययाः",
+          title_english: "Pratyaya (Suffixes — Taddhita & Stri Pratyaya)",
+          concept_guide: {
+            definition: "धातोः प्रातिपदिकात् वा पश्चात् ये वर्णाः प्रयुज्यन्ते, ते प्रत्ययाः कथ्यन्ते।",
+            golden_formulas: {
+              "मतुप् (मत् / वत्)": "अकारान्त/आकारान्त शब्दात् परं 'वत्' (धन + मतुप् = धनवान् / धनवती); अन्यत्र 'मत्' (बुद्धि + मतुप् = बुद्धिमान् / बुद्धिमती)",
+              "ठक् (इक)": "आदिस्वरस्य वृद्धिः (अ→आ, इ/ई→ऐ, उ/ऊ→औ) + इकः (समाज + ठक् = सामाजिकः)",
+              "त्व (त्वम् — नपुंसकलिङ्गम्)": "मनुष्य + त्व = मनुष्यत्वम् (सदैव नपुंसकलिङ्गे)",
+              "तल् (ता — स्त्रीलिङ्गम्)": "मनुष्य + तल् = मनुष्यता (सदैव आकारान्तस्त्रीलिङ्गे)",
+              "टाप् (आ) & ङीप् (ई)": "बाल + टाप् = बाला; नदी / कुमार + ङीप् = कुमारी"
+            }
+          },
+          topics: [
+            {
+              topic_id: "pratyaya-practice",
+              name: "तद्धित एवं स्त्रीप्रत्ययाः (मतुप्, ठक्, त्व, तल्, टाप्, ङीप्)",
+              rule: "विशेष्यपदस्य लिङ्ग-वचन-विभक्त्यनुसारं प्रत्ययान्तपदस्य रूपं प्रयुज्यते।",
+              tip: "यत्र 'त्व' प्रत्ययः भवति तत्र अन्ते 'त्वम्' तथा यत्र 'तल्' भवति तत्र 'ता' दृश्यते।",
+              exercises: [
+                {
+                  exercise_title: "प्रकृति-प्रत्ययौ संयोज्य विभज्य वा लिखत",
+                  items: [
+                    { q: "बुद्धि + मतुप् जनः सर्वत्र पूज्यते।", a: "बुद्धिमान्", subtype: "मतुप् (पुंल्लिङ्गम्)" },
+                    { q: "इतिहास + ठक् घटना अतीव रोचका अस्ति।", a: "ऐतिहासिकी", subtype: "ठक् + ङीप्" },
+                    { q: "जनेषु मानव + तल् आवश्यकी।", a: "मानवता", subtype: "तल् प्रत्ययः" },
+                    { q: "अजा वने चरति। (प्रकृति-प्रत्ययविभागः)", a: "अज + टाप्", subtype: "टाप् स्त्रीप्रत्ययः" }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "abhyasa-4",
+          number: 4,
+          title_sanskrit: "वाच्यपरिवर्तनम्",
+          title_english: "Vachya Parivartan (Active, Passive & Impersonal Voice)",
+          concept_guide: {
+            definition: "क्रियायाः कथनस्य प्रकारः वाच्यम् इति कथ्यते। कर्तृवाच्यम्, कर्मवाच्यम्, भाववाच्यम् च त्रिविधं वाच्यम् अस्ति।",
+            pronoun_table: {
+              headers: ["वाच्यम्", "कर्ता (Subject)", "कर्म (Object)", "क्रिया (Verb)"],
+              rows: [
+                ["कर्तृवाच्यम् (Active)", "प्रथमा विभक्तिः", "द्वितीया विभक्तिः", "कर्त्रनुसारम् (परस्मैपद/आत्मनेपद)"],
+                ["कर्मवाच्यम् (Passive)", "तृतीया विभक्तिः", "प्रथमा विभक्तिः", "कर्मानुसारम् (मूलधातु + य + ते/एते/अन्ते)"],
+                ["भाववाच्यम् (Impersonal)", "तृतीया विभक्तिः", "कर्म न भवति (अकर्मकः)", "सदैव प्रथमपुरुष-एकवचने (यथा: हस्यते, सुप्यते)"]
+              ]
+            },
+            exam_tricks: [
+              "अहम् → मया | त्वम् → त्वया | सः → तेन | सा → तया | ते → तैः",
+              "पठति → पठ्यते | लिखति → लिख्यते | करोति → क्रियते | दृश्यते → पश्यति"
+            ]
+          },
+          topics: [
+            {
+              topic_id: "vachya-drill",
+              name: "कर्तृ-कर्म-भाववाच्यपरिवर्तनम्",
+              rule: "1-2-1 (कर्तृवाच्यम्) तः 3-1-1 (कर्मवाच्यम्) इति सूत्रं स्मरत।",
+              tip: "कर्मवाच्ये क्रिया कर्मणः पुरुषवचनम् अनुसरति, न तु कर्तुः।",
+              exercises: [
+                {
+                  exercise_title: "वाच्यपरिवर्तनं कुरुत",
+                  items: [
+                    { q: "बालकः पुस्तकं पठति। (कर्मवाच्ये)", a: "बालकेन पुस्तकं पठ्यते।", subtype: "कर्तृ → कर्मवाच्यम्" },
+                    { q: "मया फलानि खाद्यन्ते। (कर्तृवाच्ये)", a: "अहं फलानि खादामि।", subtype: "कर्म → कर्तृवाच्यम्" },
+                    { q: "छात्राः हसन्ति। (भाववाच्ये)", a: "छात्रैः हस्यते।", subtype: "कर्तृ → भाववाच्यम्" }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "abhyasa-5",
+          number: 5,
+          title_sanskrit: "सङ्ख्या तथा समयलेखनम्",
+          title_english: "Numbers (1–100) & Time Expression (घटिकाज्ञानम्)",
+          concept_guide: {
+            definition: "संस्कृतभाषायां १ तः ४ पर्यन्तं सङ्ख्यावाचकशब्दाः त्रिषु लिङ्गेषु भिन्नाः भवन्ति। समयलेखने सामान्य, सपाद, सार्ध, पादोन इति चत्वारः भागाः प्रयुज्यन्ते।",
+            gender_chart_1_to_4: [
+              { num: "१ (1)", masc: "एकः", fem: "एका", neut: "एकम्" },
+              { num: "२ (2)", masc: "द्वौ", fem: "द्वे", neut: "द्वे" },
+              { num: "३ (3)", masc: "त्रयः", fem: "तिस्रः", neut: "त्रीणि" },
+              { num: "४ (4)", masc: "चत्वारः", fem: "चतस्रः", neut: "चत्वारि" }
+            ],
+            golden_formulas: {
+              "पूर्णवादनम् (:00)": "वादनम् / वादने (यथा 5:00 = पञ्चवादनम् / पञ्चवादने)",
+              "सपाद (:15)": "सपाद + सङ्ख्या + वादनम् (यथा 7:15 = सपादसप्तवादनम्)",
+              "सार्ध (:30)": "सार्ध + सङ्ख्या + वादनम् (यथा 8:30 = सार्धाष्टवादनम्)",
+              "पादोन (:45)": "पादोन + अग्रिमसङ्ख्या + वादनम् (यथा 9:45 = पादोनदशवादनम्)"
+            }
+          },
+          topics: [
+            {
+              topic_id: "samaya-sankhya",
+              name: "समयलेखनम् एवं लिङ्गानुसारं सङ्ख्याप्रयोगः",
+              rule: "वाक्यमध्ये रिक्तस्थानपूर्तये 'वादने' (सप्तमी) इति रूपं प्रयुज्यते।",
+              tip: "१:०० = एकवादने, २:०० = द्विवादने (न तु द्वौवादने)।",
+              exercises: [
+                {
+                  exercise_title: "अङ्कानां स्थाने संस्कृतपदानि लिखत",
+                  items: [
+                    { q: "प्रातः (6:30) ______ वादने अहम् उत्तिष्ठामि।", a: "सार्धषड्", subtype: "समयलेखनम्" },
+                    { q: "विद्यालयस्य प्रार्थना सभा (7:45) ______ वादने भवति।", a: "पादोनअष्ट / पादोनाष्ट", subtype: "समयलेखनम्" },
+                    { q: "उद्याने (3) ______ बालिकाः क्रीडन्ति।", a: "तिस्रः", subtype: "स्त्रीलिङ्गसङ्ख्या" },
+                    { q: "वृक्षे (4) ______ फलानि सन्ति।", a: "चत्वारि", subtype: "नपुंसकलिङ्गसङ्ख्या" }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "abhyasa-7",
+          number: 7,
+          title_sanskrit: "अव्ययानि",
+          title_english: "Avyaya (Indeclinable Words)",
+          concept_guide: {
+            definition: "सदृशं त्रिषु लिङ्गेषु सर्वासु च विभक्तिषु। वचनेषु च सर्वेषु यन्न व्येति तदव्ययम्॥",
+            terminology: {
+              "उच्चैः": "जोर से (Loudly)",
+              "शनैः": "धीरे-धीरे (Slowly)",
+              "श्वः / ह्यः / अद्य": "कल (आने वाला) / कल (बीता हुआ) / आज",
+              "कुतः / इतःस्ततः": "कहाँ से / इधर-उधर",
+              "अधुना / सम्प्रति / इदानीम्": "अब / इस समय (Now)",
+              "यदा ... तदा": "जब ... तब",
+              "मा": "मत (निषेधार्थक — लोट्लकारेण सह)"
+            }
+          },
+          topics: [
+            {
+              topic_id: "avyaya-fill",
+              name: "मञ्जूषातः अव्ययपदचयनम्",
+              rule: "अव्ययपदानां रूपं कदापि न परिवर्तते। वाक्यस्य कालम् अर्थं च दृष्ट्वा चयनं कुरुत।",
+              tip: "'ह्यः' (लङ् लकारः), 'अद्य' (लट् लकारः), 'श्वः' (लृट् लकारः)।",
+              exercises: [
+                {
+                  exercise_title: "उचितम् अव्ययपदं चित्वा रिक्तस्थानानि पूरयत",
+                  manjusha: ["ह्यः", "श्वः", "उच्चैः", "शनैः", "मा", "यदा"],
+                  items: [
+                    { q: "(i) ______ रविवारः आसीत्।", a: "ह्यः" },
+                    { q: "(ii) ______ मङ्गलवारः भविष्यति।", a: "श्वः" },
+                    { q: "(iii) कच्छपः ______ चलति।", a: "शनैः" },
+                    { q: "(iv) कक्षायां कोलाहलं ______ कुरुत।", a: "मा" }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "abhyasa-8",
+          number: 8,
+          title_sanskrit: "अशुद्धिसंशोधनम्",
+          title_english: "Ashuddhi Sanshodhan (Error Correction)",
+          concept_guide: {
+            definition: "वचन-लिङ्ग-पुरुष-लकार-विभक्तीनां दृष्ट्या अशुद्धवाक्यानां शुद्धीकरणम्।",
+            rules: [
+              "१. कर्ता-क्रिया समन्वयः — सः पठति (प्र.पु. एकवचनम्), ते पठन्ति (प्र.पु. बहुवचनम्), अहं पठामि (उ.पु. एकवचनम्)।",
+              "२. विशेषण-विशेष्य समन्वयः — यत् लिङ्गं यद् वचनं या च विभक्तिः विशेष्यस्य, तदेव विशेषणस्य।",
+              "३. लकार-काल समन्वयः — 'ह्यः' सह लङ् लकारः (अगच्छत्), 'श्वः' सह लृट् लकारः (गमिष्यति)।"
+            ]
+          },
+          topics: [
+            {
+              topic_id: "ashuddhi-drill",
+              name: "वाक्यसंशोधनाभ्यासः",
+              rule: "रेखाङ्कितपदस्य अशुद्धिं संशोध्य पुनः लिखत।",
+              tip: "उपपदविभक्तिम् अपि पश्यत — नमः (चतुर्थी), विना (द्वितीया/तृतीया/पञ्चमी), सह (तृतीया)।",
+              exercises: [
+                {
+                  exercise_title: "अशुद्धं पदं संशोध्य लिखत",
+                  items: [
+                    { q: "ते बालकाः विद्यालयं गच्छति।", a: "गच्छन्ति", error_type: "वचनदोषः" },
+                    { q: "श्वः अहं देवालयं अगच्छम्।", a: "गमिष्यामि", error_type: "लकारदोषः" },
+                    { q: "उद्याने सुन्दरः पुष्पाणि सन्ति।", a: "सुन्दराणि", error_type: "विशेषण-विशेष्यदोषः" },
+                    { q: "बालिका माता सह आपणं गच्छति।", a: "मात्रा", error_type: "उपपदविभक्तिदोषः" }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "abhyasa-9",
+          number: 9,
+          title_sanskrit: "पत्रलेखनम्",
+          title_english: "Patra Lekhanam (Guided Letter Writing with Manjusha)",
+          concept_guide: {
+            definition: "मञ्जूषायाः सहायतया औपचारिकम् अनौपचारिकं वा पत्रं पूरयितव्यम्।",
+            anatomy_6_zones: [
+              "१. स्थानम् एवं तिथिः (उपरि दक्षिणभागे — यथा: परीक्षाभवनतः, तिथिः)",
+              "२. सम्बोधनम् (वामभागे — प्रिय मित्र / पूज्य पितृचरणयोः / माननीय प्रधानाचार्यमहोदय)",
+              "३. अभिवादनम् (सप्रेम नमस्ते / सादरं प्रणामाः)",
+              "४. कुशलक्षेमः एवं मुख्यविषयः (अत्र कुशलं तत्रास्तु...)",
+              "५. उपसंहारः (गृहे सर्वेभ्यः मम प्रणामाः)",
+              "६. भवदीयः / तव अभिन्नहृदयः + नाम"
+            ],
+            strategy: "सर्वप्रथमं सम्पूर्णं पत्रं पठत, ततः मञ्जूषायां दत्तानां पदानां विभक्तिं लिङ्गं च अवगत्य रिक्तस्थानेषु योजयत।"
+          },
+          topics: [
+            {
+              topic_id: "patra-sample",
+              name: "मित्रं प्रति संस्कृतदिवससमारोहस्य वर्णनं पत्रम्",
+              rule: "रिक्तस्थानानि मञ्जूषाप्रदत्तशब्दैः पूरयत।",
+              tip: "सम्बोधने द्वितीया/सम्बोधनम् तथा हस्ताक्षरात् पूर्वं 'भवदीयम् मित्रम्' अथवा 'तव सुहृद्' प्रयुज्यते।",
+              exercises: [
+                {
+                  exercise_title: "मञ्जूषासहायतया पत्रं पूरयत",
+                  manjusha: ["परीक्षाभवनतः", "सप्रेम नमस्ते", "संस्कृतदिवसः", "प्रथमं स्थानम्", "हर्षस्य", "उत्साहेन", "अभिनन्दनम्", "तव मित्रम्"],
+                  items: [
+                    { q: "१. स्थानम् — (i) ________", a: "परीक्षाभवनतः" },
+                    { q: "२. प्रिय मित्र रमेश! (ii) ________।", a: "सप्रेम नमस्ते" },
+                    { q: "३. अत्र कुशलं तत्रास्तु। एषः (iii) ________ विषयः यत् अस्माकं विद्यालये (iv) ________ आयोजितः।", a: "हर्षस्य / संस्कृतदिवसः" },
+                    { q: "४. सर्वे छात्राः (v) ________ भागम् अगृह्णन्। अहं श्लोकोच्चारणे (vi) ________ प्राप्तवान्।", a: "उत्साहेन / प्रथमं स्थानम्" },
+                    { q: "५. पितृभ्यां मम प्रणामाः। (vii) ________ राघवः।", a: "तव मित्रम्" }
+                  ],
+                  answers: {
+                    i: "परीक्षाभवनतः",
+                    ii: "सप्रेम नमस्ते",
+                    iii: "हर्षस्य",
+                    iv: "संस्कृतदिवसः",
+                    v: "उत्साहेन",
+                    vi: "प्रथमं स्थानम्",
+                    vii: "तव मित्रम्"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "abhyasa-10",
+          number: 10,
+          title_sanskrit: "कथापूर्तिः / संवादपूर्तिः",
+          title_english: "Katha & Samvada Purti (Story & Dialogue Completion)",
+          concept_guide: {
+            definition: "मञ्जूषायाः सहायतया लघु कथायाः अथवा संवादस्य रिक्तस्थानानि पूरणीयानि।",
+            strategy: "कथा प्रायः भूतकाले (लङ् लकारे अथवा क्त/क्तवतु प्रत्यये) भवति। वाक्यस्य कर्तारं क्रियां च दृष्ट्वा उचितं पदं चिनुत।"
+          },
+          topics: [
+            {
+              topic_id: "katha-sample",
+              name: "बुद्धिबलं तस्य (कथापूर्तिः)",
+              rule: "मञ्जूषायां दत्तानां पदानाम् अर्थं विभक्तिं च ज्ञात्वा रिक्तस्थाने स्थापयत।",
+              tip: "अन्तिमवाक्ये प्रायः कथायाः शिक्षा (Moral) भवति।",
+              exercises: [
+                {
+                  exercise_title: "मञ्जूषासहायतया कथां पूरयत",
+                  manjusha: ["भासुरकः", "पशून्", "प्रतिदिनम्", "शशकस्य", "कूपम्", "प्रतिबिम्बम्", "अकूर्दत्", "बुद्धिः"],
+                  items: [
+                    { q: "एकस्मिन् वने (i) ________ नाम सिंहः वसति स्म।", a: "भासुरकः" },
+                    { q: "सः प्रतिदिनम् अनेकान् (ii) ________ मारयति स्म।", a: "पशून्" },
+                    { q: "एकदा (iii) ________ वारः समायातः।", a: "शशकस्य" },
+                    { q: "शशकः सिंहम् एकं (iv) ________ अनयत्।", a: "कूपम्" },
+                    { q: "जले स्वकीयम् (v) ________ दृष्ट्वा सिंहः कूपे (vi) ________। सत्यम् उक्तम् — यस्य (vii) ________ तस्य बलम्।", a: "प्रतिबिम्बम् / अकूर्दत् / बुद्धिः" }
+                  ],
+                  answers: {
+                    i: "भासुरकः",
+                    ii: "पशून्",
+                    iii: "शशकस्य",
+                    iv: "कूपम्",
+                    v: "प्रतिबिम्बम्",
+                    vi: "अकूर्दत्",
+                    vii: "बुद्धिः"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    /* ========================================================================
+       APPLICATION STATE
+       ======================================================================== */
+    const state = {
+      activeTab: 'reader', // 'reader' | 'grammar'
+      readerData: null,
+      grammarData: null,
+      dataSource: 'loading', // 'live' | 'preview' | 'custom'
+      selectedReaderIndex: 0,
+      selectedGrammarIndex: 0,
+      langFilter: 'all', // 'all' | 'en' | 'hi' | 'sa'
+      practiceMode: false,
+      searchQuery: '',
+      fontScale: 1,
+      darkMode: false,
+      completedIds: new Set(JSON.parse(localStorage.getItem('manika_completed_v1') || '[]')),
+      revealedSet: new Set()
+    };
+
+    /* ========================================================================
+       DOM ELEMENT REFERENCES
+       ======================================================================== */
+    const els = {
+      dataStatusPill: document.getElementById('dataStatusPill'),
+      dataStatusText: document.getElementById('dataStatusText'),
+      globalSearchInput: document.getElementById('globalSearchInput'),
+      tabReader: document.getElementById('tabReader'),
+      tabGrammar: document.getElementById('tabGrammar'),
+      langFilterSelect: document.getElementById('langFilterSelect'),
+      practiceModeBtn: document.getElementById('practiceModeBtn'),
+      practiceModeLabel: document.getElementById('practiceModeLabel'),
+      sidebar: document.getElementById('sidebar'),
+      sidebarOverlay: document.getElementById('sidebarOverlay'),
+      mobileMenuBtn: document.getElementById('mobileMenuBtn'),
+      sidebarHeading: document.getElementById('sidebarHeading'),
+      chapterList: document.getElementById('chapterList'),
+      progressLabel: document.getElementById('progressLabel'),
+      progressStats: document.getElementById('progressStats'),
+      progressBarFill: document.getElementById('progressBarFill'),
+      mainContent: document.getElementById('mainContent'),
+      uploadModal: document.getElementById('uploadModal'),
+      openUploadModalBtn: document.getElementById('openUploadModalBtn'),
+      closeUploadModalBtn: document.getElementById('closeUploadModalBtn'),
+      doneUploadBtn: document.getElementById('doneUploadBtn'),
+      resetToSampleBtn: document.getElementById('resetToSampleBtn'),
+      jsonDropzone: document.getElementById('jsonDropzone'),
+      jsonFileInput: document.getElementById('jsonFileInput'),
+      uploadStatusLog: document.getElementById('uploadStatusLog'),
+      githubModal: document.getElementById('githubModal'),
+      githubGuideBtn: document.getElementById('githubGuideBtn'),
+      closeGithubModalBtn: document.getElementById('closeGithubModalBtn'),
+      okGithubBtn: document.getElementById('okGithubBtn'),
+      fontIncBtn: document.getElementById('fontIncBtn'),
+      fontDecBtn: document.getElementById('fontDecBtn'),
+      darkModeBtn: document.getElementById('darkModeBtn'),
+      toast: document.getElementById('toast')
+    };
+
+    /* ========================================================================
+       INITIALIZATION & DUAL-JSON LOADER
+       ======================================================================== */
+    async function initApp() {
+      // Restore saved theme & font scale
+      if (localStorage.getItem('manika_dark') === 'true') {
+        state.darkMode = true;
+        document.documentElement.classList.add('dark');
+      }
+      const savedScale = parseFloat(localStorage.getItem('manika_scale'));
+      if (savedScale && savedScale >= 0.85 && savedScale <= 1.35) {
+        state.fontScale = savedScale;
+        document.documentElement.style.setProperty('--scale-factor', state.fontScale);
+      }
+
+      bindEvents();
+      await loadDualJsonFiles();
+    }
+
+    async function loadDualJsonFiles() {
+      const file1 = './Manika_Class10_Ch01_to_Ch11_Combined_Notes_and_Solutions_2.json';
+      const file2 = './cbse_class10_sanskrit_manika_complete_2.json';
+
+      try {
+        // Attempt fetching both files when hosted on GitHub Pages or local HTTP server
+        const [res1, res2] = await Promise.all([fetch(file1), fetch(file2)]);
+        if (!res1.ok || !res2.ok) {
+          throw new Error('One or both JSON files not found in relative path');
+        }
+        const [json1, json2] = await Promise.all([res1.json(), res2.json()]);
+
+        if (json1 && Array.isArray(json1.chapters)) {
+          state.readerData = json1;
+        } else {
+          state.readerData = SAMPLE_READER_DATA;
+        }
+
+        if (json2 && Array.isArray(json2.chapters)) {
+          state.grammarData = json2;
+        } else {
+          state.grammarData = SAMPLE_GRAMMAR_DATA;
+        }
+
+        setDataStatus('live', 'GitHub Live JSON');
+      } catch (err) {
+        // Seamless fallback for sandboxed preview or file:// protocol
+        state.readerData = SAMPLE_READER_DATA;
+        state.grammarData = SAMPLE_GRAMMAR_DATA;
+        setDataStatus('preview', 'Built-in Preview Mode');
+      }
+
+      renderAll();
+    }
+
+    function setDataStatus(type, text) {
+      state.dataSource = type;
+      els.dataStatusPill.className = 'status-pill ' + type;
+      els.dataStatusText.textContent = text;
+    }
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add('show');
+      clearTimeout(els.toast._timer);
+      els.toast._timer = setTimeout(() => {
+        els.toast.classList.remove('show');
+      }, 3000);
+    }
+
+    /* ========================================================================
+       EVENT LISTENERS
+       ======================================================================== */
+    function bindEvents() {
+      // Tab switching
+      els.tabReader.addEventListener('click', () => {
+        state.activeTab = 'reader';
+        els.tabReader.classList.add('active');
+        els.tabReader.setAttribute('aria-selected', 'true');
+        els.tabGrammar.classList.remove('active');
+        els.tabGrammar.setAttribute('aria-selected', 'false');
+        els.langFilterSelect.style.display = 'inline-block';
+        renderAll();
+      });
+
+      els.tabGrammar.addEventListener('click', () => {
+        state.activeTab = 'grammar';
+        els.tabGrammar.classList.add('active');
+        els.tabGrammar.setAttribute('aria-selected', 'true');
+        els.tabReader.classList.remove('active');
+        els.tabReader.setAttribute('aria-selected', 'false');
+        els.langFilterSelect.style.display = 'none';
+        renderAll();
+      });
+
+      // Language filter
+      els.langFilterSelect.addEventListener('change', (e) => {
+        state.langFilter = e.target.value;
+        renderMainContent();
+      });
+
+      // Practice mode toggle
+      els.practiceModeBtn.addEventListener('click', () => {
+        state.practiceMode = !state.practiceMode;
+        state.revealedSet.clear();
+        els.practiceModeLabel.textContent = state.practiceMode ? 'Practice Mode: ON (Click to Reveal)' : 'Practice Mode: OFF';
+        els.practiceModeBtn.classList.toggle('btn-active', state.practiceMode);
+        renderMainContent();
+        showToast(state.practiceMode ? 'Practice Mode ON: Answers masked for self-testing' : 'Practice Mode OFF: Showing all answers');
+      });
+
+      // Global search
+      els.globalSearchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value.trim();
+        renderMainContent();
+      });
+
+      // Font scale controls
+      els.fontIncBtn.addEventListener('click', () => {
+        state.fontScale = Math.min(1.35, +(state.fontScale + 0.05).toFixed(2));
+        document.documentElement.style.setProperty('--scale-factor', state.fontScale);
+        localStorage.setItem('manika_scale', state.fontScale);
+      });
+
+      els.fontDecBtn.addEventListener('click', () => {
+        state.fontScale = Math.max(0.85, +(state.fontScale - 0.05).toFixed(2));
+        document.documentElement.style.setProperty('--scale-factor', state.fontScale);
+        localStorage.setItem('manika_scale', state.fontScale);
+      });
+
+      // Dark mode toggle
+      els.darkModeBtn.addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        document.documentElement.classList.toggle('dark', state.darkMode);
+        localStorage.setItem('manika_dark', state.darkMode);
+      });
+
+      // Mobile drawer
+      els.mobileMenuBtn.addEventListener('click', () => {
+        els.sidebar.classList.add('open');
+        els.sidebarOverlay.classList.add('open');
+      });
+      els.sidebarOverlay.addEventListener('click', closeMobileDrawer);
+
+      // Upload Modal
+      els.openUploadModalBtn.addEventListener('click', () => els.uploadModal.classList.add('open'));
+      els.closeUploadModalBtn.addEventListener('click', () => els.uploadModal.classList.remove('open'));
+      els.doneUploadBtn.addEventListener('click', () => els.uploadModal.classList.remove('open'));
+      els.resetToSampleBtn.addEventListener('click', () => {
+        state.readerData = SAMPLE_READER_DATA;
+        state.grammarData = SAMPLE_GRAMMAR_DATA;
+        state.selectedReaderIndex = 0;
+        state.selectedGrammarIndex = 0;
+        setDataStatus('preview', 'Built-in Preview Mode');
+        els.uploadStatusLog.textContent = 'Restored built-in sample chapters.';
+        renderAll();
+      });
+
+      els.jsonDropzone.addEventListener('click', () => els.jsonFileInput.click());
+      els.jsonDropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        els.jsonDropzone.classList.add('dragover');
+      });
+      els.jsonDropzone.addEventListener('dragleave', () => els.jsonDropzone.classList.remove('dragover'));
+      els.jsonDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        els.jsonDropzone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) handleUploadedFiles(e.dataTransfer.files);
+      });
+      els.jsonFileInput.addEventListener('change', (e) => {
+        if (e.target.files.length) handleUploadedFiles(e.target.files);
+      });
+
+      // GitHub Guide Modal
+      els.githubGuideBtn.addEventListener('click', () => els.githubModal.classList.add('open'));
+      els.closeGithubModalBtn.addEventListener('click', () => els.githubModal.classList.remove('open'));
+      els.okGithubBtn.addEventListener('click', () => els.githubModal.classList.remove('open'));
+    }
+
+    function closeMobileDrawer() {
+      els.sidebar.classList.remove('open');
+      els.sidebarOverlay.classList.remove('open');
+    }
+
+    async function handleUploadedFiles(fileList) {
+      let messages = [];
+      for (const file of fileList) {
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          if (parsed && Array.isArray(parsed.chapters)) {
+            const firstCh = parsed.chapters[0] || {};
+            if ('notes_and_translations' in firstCh || 'exercises_and_solutions' in firstCh) {
+              state.readerData = parsed;
+              state.selectedReaderIndex = 0;
+              messages.push(`✓ Loaded Reader JSON (${parsed.chapters.length} chapters)`);
+            } else if ('concept_guide' in firstCh || 'topics' in firstCh) {
+              state.grammarData = parsed;
+              state.selectedGrammarIndex = 0;
+              messages.push(`✓ Loaded Grammar/Abhyasa JSON (${parsed.chapters.length} units)`);
+            } else {
+              messages.push(`⚠ Unrecognized schema in ${file.name}`);
+            }
+          } else {
+            messages.push(`⚠ Invalid chapters array in ${file.name}`);
+          }
+        } catch (err) {
+          messages.push(`✕ Error parsing ${file.name}: ${err.message}`);
+        }
+      }
+      setDataStatus('custom', 'Custom Uploaded JSON');
+      els.uploadStatusLog.innerHTML = messages.join('<br/>');
+      renderAll();
+      showToast('JSON dataset updated!');
+    }
+
+    /* ========================================================================
+       HELPERS: ESCAPING, HIGHLIGHTING & PROGRESS
+       ======================================================================== */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlightText(text) {
+      const safe = escapeHtml(text);
+      if (!state.searchQuery) return safe;
+      try {
+        const escapedQuery = state.searchQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`(${escapedQuery})`, 'gi');
+        return safe.replace(regex, '<mark class="hl">$1</mark>');
+      } catch {
+        return safe;
+      }
+    }
+
+    function toggleChapterComplete(uid) {
+      if (state.completedIds.has(uid)) {
+        state.completedIds.delete(uid);
+        showToast('Marked chapter as incomplete');
+      } else {
+        state.completedIds.add(uid);
+        showToast('Chapter marked as Completed! 🎉');
+      }
+      localStorage.setItem('manika_completed_v1', JSON.stringify([...state.completedIds]));
+      renderSidebar();
+      renderMainContent();
+    }
+
+    /* ========================================================================
+       RENDER PIPELINE
+       ======================================================================== */
+    function renderAll() {
+      renderSidebar();
+      renderMainContent();
+    }
+
+    function renderSidebar() {
+      const isReader = state.activeTab === 'reader';
+      const chapters = isReader
+        ? (state.readerData?.chapters || [])
+        : (state.grammarData?.chapters || []);
+
+      els.sidebarHeading.textContent = isReader
+        ? `पाठसूची (${chapters.length} Chapters)`
+        : `अभ्याससूची (${chapters.length} Units)`;
+
+      let completedCount = 0;
+      const html = chapters.map((ch, idx) => {
+        const uid = isReader ? `reader-${ch.chapter_number || idx}` : `grammar-${ch.id || idx}`;
+        const isDone = state.completedIds.has(uid);
+        if (isDone) completedCount++;
+
+        const isActive = isReader
+          ? idx === state.selectedReaderIndex
+          : idx === state.selectedGrammarIndex;
+
+        const numDisplay = isDone ? '✓' : (isReader ? (ch.chapter_number ?? idx + 1) : (ch.number ?? idx + 1));
+        const title = ch.title_sanskrit || `Chapter ${idx + 1}`;
+        const sub = isReader
+          ? (ch.chapter_ordinal_sanskrit || '')
+          : (ch.title_english || '');
+
+        return `
+          <button class="chapter-item ${isActive ? 'active' : ''} ${isDone ? 'completed' : ''}" data-idx="${idx}">
+            <div class="chapter-num-badge">${escapeHtml(numDisplay)}</div>
+            <div class="chapter-meta">
+              <div class="chapter-title-deva">${escapeHtml(title)}</div>
+              <div class="chapter-subtitle">${escapeHtml(sub)}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      els.chapterList.innerHTML = html;
+      els.progressStats.textContent = `${completedCount} / ${chapters.length}`;
+      const pct = chapters.length ? Math.round((completedCount / chapters.length) * 100) : 0;
+      els.progressBarFill.style.width = `${pct}%`;
+
+      // Attach click listeners
+      els.chapterList.querySelectorAll('.chapter-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          if (isReader) state.selectedReaderIndex = idx;
+          else state.selectedGrammarIndex = idx;
+          closeMobileDrawer();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderMainContent() {
+      if (state.searchQuery.length >= 2) {
+        renderGlobalSearchResults();
+        return;
+      }
+
+      if (state.activeTab === 'reader') {
+        renderReaderChapter();
+      } else {
+        renderGrammarChapter();
+      }
+    }
+
+    /* ========================================================================
+       TAB 1: READER CHAPTER RENDERER (Manika Literature)
+       ======================================================================== */
+    function renderReaderChapter() {
+      const chapters = state.readerData?.chapters || [];
+      const ch = chapters[state.selectedReaderIndex];
+      if (!ch) {
+        els.mainContent.innerHTML = `<div class="card">No chapter data available.</div>`;
+        return;
+      }
+
+      const uid = `reader-${ch.chapter_number ?? state.selectedReaderIndex}`;
+      const isDone = state.completedIds.has(uid);
+
+      let html = `
+        <div class="hero-banner">
+          <div class="hero-top">
+            <div>
+              <span class="ordinal-pill">${escapeHtml(ch.chapter_ordinal_sanskrit || `पाठः ${ch.chapter_number}`)}</span>
+              <h2 class="hero-title">${escapeHtml(ch.title_sanskrit)}</h2>
+              <p class="hero-sub">${escapeHtml(state.readerData?.book || 'मणिका कक्षा १०')}</p>
+            </div>
+            <button id="markCompleteBtn" class="btn ${isDone ? 'btn-active' : ''}">
+              ${isDone ? '✅ Completed' : '☐ Mark as Completed'}
+            </button>
+          </div>
+        </div>
+      `;
+
+      // 1. Notes & Translations
+      const notes = ch.notes_and_translations || [];
+      if (notes.length) {
+        html += `<h3 class="section-heading"><span>📜</span> <span class="deva-tag">पाठ्यांशः, अन्वयः अनुवादः च</span> <span>(Text &amp; Translations)</span></h3>`;
+        notes.forEach((item) => {
+          if (item.type === 'table') {
+            html += renderTableBlock(item);
+          } else {
+            html += renderFormattedNoteBlock(item.value || '');
+          }
+        });
+      }
+
+      // 2. Exercises & Solutions
+      const exercises = ch.exercises_and_solutions || [];
+      if (exercises.length) {
+        html += `<h3 class="section-heading"><span>✍️</span> <span class="deva-tag">अभ्यासप्रश्नोत्तराणि</span> <span>(Exercises &amp; Solutions)</span></h3>`;
+        exercises.forEach((ex, exIdx) => {
+          html += renderReaderExerciseCard(ex, `${uid}-ex-${exIdx}`);
+        });
+      }
+
+      els.mainContent.innerHTML = html;
+      attachContentListeners(uid);
+    }
+
+    function renderFormattedNoteBlock(rawText) {
+      const lines = rawText.split(/\r?\n/).filter(l => l.trim() !== '');
+      let partsHtml = '';
+
+      lines.forEach(line => {
+        const trimmed = line.trim();
+        if (/^अन्वयः\s*[:—-]/i.test(trimmed)) {
+          const content = trimmed.replace(/^अन्वयः\s*[:—-]\s*/i, '');
+          partsHtml += `
+            <div class="anvaya-box">
+              <span class="anvaya-label">अन्वयः (Prose Order)</span>
+              <div>${highlightText(content)}</div>
+            </div>
+          `;
+        } else if (/^(English\s*)?Translation\s*[:—-]/i.test(trimmed)) {
+          if (state.langFilter === 'all' || state.langFilter === 'en') {
+            const content = trimmed.replace(/^(English\s*)?Translation\s*[:—-]\s*/i, '');
+            partsHtml += `
+              <div class="trans-block">
+                <span class="trans-tag">English</span>
+                <span>${highlightText(content)}</span>
+              </div>
+            `;
+          }
+        } else if (/^(हिन्दी|हिंदी)\s*अनुवाद\s*[:—-]/i.test(trimmed)) {
+          if (state.langFilter === 'all' || state.langFilter === 'hi') {
+            const content = trimmed.replace(/^(हिन्दी|हिंदी)\s*अनुवाद\s*[:—-]\s*/i, '');
+            partsHtml += `
+              <div class="trans-block hindi">
+                <span class="trans-tag">हिन्दी</span>
+                <span>${highlightText(content)}</span>
+              </div>
+            `;
+          }
+        } else {
+          partsHtml += `<div class="verse-text">${highlightText(trimmed)}</div>`;
+        }
+      });
+
+      return `<div class="card note-block">${partsHtml}</div>`;
+    }
+
+    function renderTableBlock(tbl) {
+      const headers = tbl.headers || [];
+      const rows = tbl.rows || [];
+      return `
+        <div class="card">
+          <div class="table-wrapper">
+            <table class="styled-table">
+              <thead>
+                <tr>${headers.map(h => `<th>${highlightText(h)}</th>`).join('')}</tr>
+              </thead>
+              <tbody>
+                ${rows.map(row => `
+                  <tr>${(Array.isArray(row) ? row : Object.values(row)).map(cell => `<td>${highlightText(cell)}</td>`).join('')}</tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReaderExerciseCard(ex, exKey) {
+      const items = ex.content || [];
+      const itemsHtml = items.map((entry, iIdx) => {
+        const itemKey = `${exKey}-item-${iIdx}`;
+        const parsed = parseArrowOrUttaram(entry);
+        if (!parsed.hasAnswer) {
+          return `<div class="qa-item"><div class="qa-question">${highlightText(entry)}</div></div>`;
+        }
+        const isRevealed = !state.practiceMode || state.revealedSet.has(itemKey);
+        return `
+          <div class="qa-item">
+            <div class="qa-question">
+              <span>${highlightText(parsed.question)}</span>
+            </div>
+            <div class="qa-answer-box ${isRevealed ? '' : 'masked'}" data-reveal-key="${itemKey}">
+              <span class="answer-text">उत्तरम् — ${highlightText(parsed.answer)}</span>
+              ${state.practiceMode ? `<button class="reveal-pill" data-reveal-key="${itemKey}">${isRevealed ? 'Hide' : 'Reveal Answer'}</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="exercise-card">
+          <div class="exercise-header" data-toggle-ex="${exKey}">
+            <div style="display:flex; align-items:flex-start; gap:0.65rem; flex:1;">
+              <span class="exercise-badge">${escapeHtml(ex.exercise_number || 'अभ्यासः')}</span>
+              <span class="exercise-instruction">${highlightText(ex.instruction || '')}</span>
+            </div>
+            <span style="font-size:0.85rem; color:var(--text-muted);">▼</span>
+          </div>
+          <div class="exercise-body" id="body-${exKey}">
+            ${itemsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function parseArrowOrUttaram(str) {
+      const text = String(str || '');
+      if (text.includes('→')) {
+        const idx = text.indexOf('→');
+        return {
+          hasAnswer: true,
+          question: text.slice(0, idx).trim(),
+          answer: text.slice(idx + 1).trim()
+        };
+      }
+      const match = text.match(/^(.*?)(?:उत्तरम्\s*[-:—]\s*)(.+)$/);
+      if (match) {
+        return {
+          hasAnswer: true,
+          question: match[1].trim(),
+          answer: match[2].trim()
+        };
+      }
+      return { hasAnswer: false, question: text, answer: '' };
+    }
+
+    /* ========================================================================
+       TAB 2: GRAMMAR & ABHYASA PUSTAKAM RENDERER
+       ======================================================================== */
+    function renderGrammarChapter() {
+      const chapters = state.grammarData?.chapters || [];
+      const ch = chapters[state.selectedGrammarIndex];
+      if (!ch) {
+        els.mainContent.innerHTML = `<div class="card">No grammar chapter data available.</div>`;
+        return;
+      }
+
+      const uid = `grammar-${ch.id ?? state.selectedGrammarIndex}`;
+      const isDone = state.completedIds.has(uid);
+
+      let html = `
+        <div class="hero-banner">
+          <div class="hero-top">
+            <div>
+              <span class="ordinal-pill">अभ्यासः ${escapeHtml(ch.number ?? state.selectedGrammarIndex + 1)}</span>
+              <h2 class="hero-title">${escapeHtml(ch.title_sanskrit)}</h2>
+              <p class="hero-sub">${escapeHtml(ch.title_english || '')}</p>
+            </div>
+            <button id="markCompleteBtn" class="btn ${isDone ? 'btn-active' : ''}">
+              ${isDone ? '✅ Completed' : '☐ Mark as Completed'}
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Render dynamic concept_guide
+      if (ch.concept_guide) {
+        html += renderConceptGuide(ch.concept_guide);
+      }
+
+      // Render topics & exercises
+      const topics = ch.topics || [];
+      topics.forEach((topic, tIdx) => {
+        html += `
+          <h3 class="section-heading">
+            <span>📘</span>
+            <span class="deva-tag">${escapeHtml(topic.name || `Topic ${tIdx + 1}`)}</span>
+          </h3>
+          <div class="card">
+            ${topic.rule ? `<div class="callout-rule deva"><strong>नियमः (Rule):</strong> ${highlightText(topic.rule)}</div>` : ''}
+            ${topic.tip ? `<div class="callout-tip deva"><strong>💡 परीक्षा-संकेतः (Exam Tip):</strong> ${highlightText(topic.tip)}</div>` : ''}
+          </div>
+        `;
+
+        (topic.exercises || []).forEach((ex, exIdx) => {
+          html += renderGrammarExerciseCard(ex, `${uid}-t${tIdx}-ex${exIdx}`);
+        });
+      });
+
+      els.mainContent.innerHTML = html;
+      attachContentListeners(uid);
+    }
+
+    function renderConceptGuide(cg) {
+      let inner = '';
+
+      if (cg.definition) {
+        inner += `<div class="anvaya-box"><span class="anvaya-label">परिभाषा (Definition)</span><div>${highlightText(cg.definition)}</div></div>`;
+      }
+
+      // Array lists: categories, main_types, branches, rules
+      ['categories', 'main_types', 'branches', 'rules'].forEach(key => {
+        if (Array.isArray(cg[key]) && cg[key].length) {
+          const labelMap = {
+            categories: 'मुख्यभेदाः (Categories)',
+            main_types: 'प्रमुखप्रकाराः (Main Types)',
+            branches: 'शाखाः (Branches)',
+            rules: 'महत्त्वपूर्णाः नियमाः (Key Rules)'
+          };
+          inner += `
+            <div style="margin-top:0.85rem;">
+              <div style="font-weight:700; font-size:0.88rem; color:var(--accent-saffron); margin-bottom:0.4rem;">${labelMap[key]}</div>
+              <ul style="margin:0; padding-left:1.25rem; display:flex; flex-direction:column; gap:0.35rem;" class="deva">
+                ${cg[key].map(item => `<li>${highlightText(typeof item === 'string' ? item : JSON.stringify(item))}</li>`).join('')}
+              </ul>
+            </div>
+          `;
+        }
+      });
+
+      // Key-Value Dictionaries: golden_formulas, terminology
+      ['golden_formulas', 'terminology'].forEach(key => {
+        if (cg[key] && typeof cg[key] === 'object' && !Array.isArray(cg[key])) {
+          const title = key === 'golden_formulas' ? '✨ स्वर्णिमसूत्राणि (Golden Formulas)' : '📖 पारिभाषिकपदानि (Key Terms)';
+          inner += `
+            <div style="margin-top:1rem;">
+              <div style="font-weight:700; font-size:0.9rem; color:var(--text-primary); margin-bottom:0.45rem;">${title}</div>
+              <div class="grid-2">
+                ${Object.entries(cg[key]).map(([k, v]) => `
+                  <div class="info-tile">
+                    <div class="info-tile-title">${highlightText(k)}</div>
+                    <div class="deva" style="font-size:0.94rem; color:var(--text-secondary);">${highlightText(typeof v === 'string' ? v : JSON.stringify(v))}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+      });
+
+      // pronoun_table
+      if (cg.pronoun_table) {
+        if (cg.pronoun_table.headers && cg.pronoun_table.rows) {
+          inner += renderTableBlock(cg.pronoun_table);
+        } else if (typeof cg.pronoun_table === 'object') {
+          const rows = Object.entries(cg.pronoun_table).map(([k, v]) => [k, typeof v === 'string' ? v : JSON.stringify(v)]);
+          inner += renderTableBlock({ headers: ['पदम् / पुरुषः', 'रूपम् / विवरणम्'], rows });
+        }
+      }
+
+      // gender_chart_1_to_4
+      if (Array.isArray(cg.gender_chart_1_to_4) && cg.gender_chart_1_to_4.length) {
+        const rows = cg.gender_chart_1_to_4.map(r => [r.num || '', r.masc || '', r.fem || '', r.neut || '']);
+        inner += `
+          <div style="margin-top:0.85rem;">
+            <div style="font-weight:700; font-size:0.88rem; margin-bottom:0.35rem;">त्रिषु लिङ्गेषु सङ्ख्यारूपाणि (१–४)</div>
+            ${renderTableBlock({ headers: ['सङ्ख्या', 'पुंल्लिङ्गम्', 'स्त्रीलिङ्गम्', 'नपुंसकलिङ्गम्'], rows })}
+          </div>
+        `;
+      }
+
+      // anatomy_6_zones
+      if (Array.isArray(cg.anatomy_6_zones) && cg.anatomy_6_zones.length) {
+        inner += `
+          <div style="margin-top:0.85rem;">
+            <div style="font-weight:700; font-size:0.88rem; color:var(--accent-saffron); margin-bottom:0.4rem;">पत्रस्य षड् अङ्गानि (6 Zones of a Letter)</div>
+            <div class="grid-2">
+              ${cg.anatomy_6_zones.map(z => `<div class="info-tile deva" style="font-size:0.93rem;">${highlightText(typeof z === 'string' ? z : JSON.stringify(z))}</div>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // exam_tricks
+      if (Array.isArray(cg.exam_tricks) && cg.exam_tricks.length) {
+        inner += `
+          <div class="callout-tip" style="margin-top:0.85rem;">
+            <strong>🎯 Board Exam Tricks:</strong>
+            <ul style="margin:0.35rem 0 0; padding-left:1.2rem;" class="deva">
+              ${cg.exam_tricks.map(t => `<li>${highlightText(t)}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      // strategy
+      if (cg.strategy) {
+        inner += `<div class="callout-rule deva" style="margin-top:0.85rem;"><strong>रणनीतिः (Strategy):</strong> ${highlightText(cg.strategy)}</div>`;
+      }
+
+      return `
+        <h3 class="section-heading"><span>🧭</span> <span class="deva-tag">अवधारणा एवं नियमाः</span> <span>(Concept Guide)</span></h3>
+        <div class="card">${inner}</div>
+      `;
+    }
+
+    function renderGrammarExerciseCard(ex, exKey) {
+      let manjushaHtml = '';
+      if (Array.isArray(ex.manjusha) && ex.manjusha.length) {
+        manjushaHtml = `
+          <div class="manjusha-box">
+            <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--accent-amber);">मञ्जूषा (Word Bank)</div>
+            <div class="manjusha-chips">
+              ${ex.manjusha.map(w => `<span class="chip">${highlightText(w)}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      const items = ex.items || [];
+      const itemsHtml = items.map((item, idx) => {
+        const itemKey = `${exKey}-q-${idx}`;
+        const isRevealed = !state.practiceMode || state.revealedSet.has(itemKey);
+        const badges = [item.type, item.subtype, item.error_type].filter(Boolean);
+
+        return `
+          <div class="qa-item">
+            ${badges.length ? `<div class="qa-meta-tags">${badges.map(b => `<span class="mini-tag">${escapeHtml(b)}</span>`).join('')}</div>` : ''}
+            ${item.context ? `<div style="font-size:0.84rem; color:var(--text-muted);" class="deva">${highlightText(item.context)}</div>` : ''}
+            <div class="qa-question">${highlightText(item.q || '')}</div>
+            ${item.a ? `
+              <div class="qa-answer-box ${isRevealed ? '' : 'masked'}" data-reveal-key="${itemKey}">
+                <span class="answer-text">उत्तरम् — ${highlightText(item.a)}</span>
+                ${state.practiceMode ? `<button class="reveal-pill" data-reveal-key="${itemKey}">${isRevealed ? 'Hide' : 'Reveal Answer'}</button>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      // Optional numbered answers map (e.g., for Patra / Katha purti)
+      let answerKeyGrid = '';
+      if (ex.answers && typeof ex.answers === 'object' && !Array.isArray(ex.answers)) {
+        const ansEntries = Object.entries(ex.answers);
+        if (ansEntries.length) {
+          const gridKey = `${exKey}-ansgrid`;
+          const isGridRevealed = !state.practiceMode || state.revealedSet.has(gridKey);
+          answerKeyGrid = `
+            <div class="qa-answer-box ${isGridRevealed ? '' : 'masked'}" data-reveal-key="${gridKey}" style="flex-wrap:wrap;">
+              <div class="answer-text" style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+                <strong>उत्तरकुञ्जिका:</strong>
+                ${ansEntries.map(([k, v]) => `<span>(${escapeHtml(k)}) <u>${highlightText(v)}</u></span>`).join(' ')}
+              </div>
+              ${state.practiceMode ? `<button class="reveal-pill" data-reveal-key="${gridKey}">${isGridRevealed ? 'Hide Key' : 'Reveal Answer Key'}</button>` : ''}
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div class="exercise-card">
+          <div class="exercise-header" data-toggle-ex="${exKey}">
+            <div style="display:flex; align-items:flex-start; gap:0.65rem; flex:1;">
+              <span class="exercise-badge">अभ्यासः</span>
+              <span class="exercise-instruction">${highlightText(ex.exercise_title || 'Practice Exercise')}</span>
+            </div>
+            <span style="font-size:0.85rem; color:var(--text-muted);">▼</span>
+          </div>
+          <div class="exercise-body" id="body-${exKey}">
+            ${manjushaHtml}
+            ${itemsHtml}
+            ${answerKeyGrid}
+          </div>
+        </div>
+      `;
+    }
+
+    function attachContentListeners(uid) {
+      const completeBtn = document.getElementById('markCompleteBtn');
+      if (completeBtn) {
+        completeBtn.addEventListener('click', () => toggleChapterComplete(uid));
+      }
+
+      // Accordion collapse/expand
+      els.mainContent.querySelectorAll('[data-toggle-ex]').forEach(header => {
+        header.addEventListener('click', () => {
+          const key = header.dataset.toggleEx;
+          const body = document.getElementById(`body-${key}`);
+          if (body) body.classList.toggle('collapsed');
+        });
+      });
+
+      // Practice Mode click-to-reveal
+      els.mainContent.querySelectorAll('[data-reveal-key]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!state.practiceMode) return;
+          const key = el.dataset.revealKey;
+          if (state.revealedSet.has(key)) state.revealedSet.delete(key);
+          else state.revealedSet.add(key);
+          renderMainContent();
+        });
+      });
+    }
+
+    /* ========================================================================
+       GLOBAL INSTANT SEARCH ACROSS BOTH DATASETS
+       ======================================================================== */
+    function renderGlobalSearchResults() {
+      const q = state.searchQuery.toLowerCase();
+      const results = [];
+
+      // Search Reader chapters
+      (state.readerData?.chapters || []).forEach((ch, idx) => {
+        (ch.notes_and_translations || []).forEach(n => {
+          const txt = n.value || (n.rows ? JSON.stringify(n.rows) : '');
+          if (txt.toLowerCase().includes(q)) {
+            results.push({
+              source: 'मणिका पाठ्यपुस्तकम्',
+              chapter: `${ch.chapter_ordinal_sanskrit || ''} — ${ch.title_sanskrit}`,
+              snippet: txt.slice(0, 260) + (txt.length > 260 ? '...' : ''),
+              tab: 'reader',
+              idx
+            });
+          }
+        });
+        (ch.exercises_and_solutions || []).forEach(ex => {
+          (ex.content || []).forEach(line => {
+            if (String(line).toLowerCase().includes(q)) {
+              results.push({
+                source: 'मणिका अभ्यासः',
+                chapter: `${ch.title_sanskrit} (${ex.exercise_number || ''})`,
+                snippet: String(line),
+                tab: 'reader',
+                idx
+              });
+            }
+          });
+        });
+      });
+
+      // Search Grammar chapters
+      (state.grammarData?.chapters || []).forEach((ch, idx) => {
+        (ch.topics || []).forEach(topic => {
+          (topic.exercises || []).forEach(ex => {
+            (ex.items || []).forEach(item => {
+              const combined = `${item.q || ''} ${item.a || ''} ${item.subtype || ''}`;
+              if (combined.toLowerCase().includes(q)) {
+                results.push({
+                  source: 'अभ्यासपुस्तकम्',
+                  chapter: `${ch.title_sanskrit} — ${topic.name || ''}`,
+                  snippet: `${item.q || ''} → ${item.a || ''}`,
+                  tab: 'grammar',
+                  idx
+                });
+              }
+            });
+          });
+        });
+      });
+
+      let html = `
+        <div class="hero-banner">
+          <div class="hero-top">
+            <div>
+              <span class="ordinal-pill">Global Search</span>
+              <h2 class="hero-title" style="font-size:1.45rem;">Results for “${escapeHtml(state.searchQuery)}” (${results.length})</h2>
+            </div>
+            <button id="clearSearchBtn" class="btn">Clear Search ✕</button>
+          </div>
+        </div>
+      `;
+
+      if (!results.length) {
+        html += `<div class="card">No matching Sanskrit verses, rules, or Q&amp;A found. Try another keyword.</div>`;
+      } else {
+        html += results.slice(0, 40).map((r, i) => `
+          <div class="card" style="cursor:pointer;" data-jump-tab="${r.tab}" data-jump-idx="${r.idx}">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem; gap:0.5rem;">
+              <span class="mini-tag" style="color:var(--accent-saffron); font-weight:700;">${escapeHtml(r.source)}</span>
+              <span style="font-size:0.8rem; color:var(--text-muted);" class="deva">${escapeHtml(r.chapter)}</span>
+            </div>
+            <div class="deva" style="font-size:1rem;">${highlightText(r.snippet)}</div>
+          </div>
+        `).join('');
+      }
+
+      els.mainContent.innerHTML = html;
+
+      document.getElementById('clearSearchBtn')?.addEventListener('click', () => {
+        state.searchQuery = '';
+        els.globalSearchInput.value = '';
+        renderMainContent();
+      });
+
+      els.mainContent.querySelectorAll('[data-jump-tab]').forEach(card => {
+        card.addEventListener('click', () => {
+          const tab = card.dataset.jumpTab;
+          const idx = Number(card.dataset.jumpIdx);
+          state.searchQuery = '';
+          els.globalSearchInput.value = '';
+          state.activeTab = tab;
+          if (tab === 'reader') {
+            state.selectedReaderIndex = idx;
+            els.tabReader.classList.add('active');
+            els.tabGrammar.classList.remove('active');
+            els.langFilterSelect.style.display = 'inline-block';
+          } else {
+            state.selectedGrammarIndex = idx;
+            els.tabGrammar.classList.add('active');
+            els.tabReader.classList.remove('active');
+            els.langFilterSelect.style.display = 'none';
+          }
+          renderAll();
+        });
+      });
+    }
+
+    // Boot application
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
