@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBSE Class 10 Sanskrit — मणिका (Manika) Learning Portal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans Devanagari & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            saffron: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              200: '#FDE68A',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+            },
+            maroon: {
+              700: '#991B1B',
+              800: '#7F1D1D',
+              900: '#5C1313',
+            },
+            parchment: '#FFFBEB',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+            devanagari: ['Noto Sans Devanagari', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base typography & dynamic font scaling for Devanagari readability */
+    :root {
+      --sanskrit-scale: 1;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: #FFFBEB;
+      color: #1F2937;
+    }
+    .sanskrit-text {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: calc(1.125rem * var(--sanskrit-scale));
+      line-height: 1.85;
+    }
+    .sanskrit-title {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+    }
+    /* Smooth custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FEF3C7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D97706;
+      border-radius: 9999px;
+    }
+    /* Subtle fade animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-parchment text-stone-800 selection:bg-saffron-200 selection:text-maroon-900">
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="bg-gradient-to-r from-maroon-900 via-maroon-800 to-amber-900 text-white shadow-lg sticky top-0 z-40 border-b-4 border-saffron-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <!-- Brand & Title -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-saffron-500/20 border border-saffron-400/50 flex items-center justify-center text-saffron-200 text-2xl font-bold shadow-inner shrink-0">
+            ॐ
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-xl sm:text-2xl font-bold tracking-tight sanskrit-title text-amber-50">
+                CBSE Class 10 Sanskrit — मणिका (Manika)
+              </h1>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-saffron-500 text-maroon-900">
+                Code 119
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-amber-200/90 mt-0.5">
+              Interactive Syllabus, Chapter Translations &amp; Abhyas Pustika Grammar Portal
+            </p>
+          </div>
+        </div>
+
+        <!-- Controls: Font Size Adjuster & GitHub JSON Setup Button -->
+        <div class="flex flex-wrap items-center gap-2.5 self-start md:self-center">
+          <!-- Font Size Controls -->
+          <div class="flex items-center bg-maroon-950/60 border border-amber-500/30 rounded-xl p-1" title="Adjust Sanskrit Font Size">
+            <button onclick="adjustFontSize(-0.1)" class="px-2.5 py-1.5 text-xs font-semibold text-amber-100 hover:bg-maroon-700 rounded-lg transition" aria-label="Decrease Font Size">
+              A-
+            </button>
+            <span id="font-scale-label" class="px-2 text-xs text-amber-300 font-medium">100%</span>
+            <button onclick="adjustFontSize(0.1)" class="px-2.5 py-1.5 text-xs font-semibold text-amber-100 hover:bg-maroon-700 rounded-lg transition" aria-label="Increase Font Size">
+              A+
+            </button>
+          </div>
+
+          <!-- Data Source Indicator Badge -->
+          <span id="data-source-badge" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-xl bg-emerald-900/60 border border-emerald-400/40 text-emerald-200">
+            <i class="fa-solid fa-database text-emerald-400"></i>
+            <span>Built-in Syllabus Data</span>
+          </span>
+
+          <!-- GitHub JSON Setup Button -->
+          <button onclick="openGithubModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-maroon-950 font-semibold text-sm shadow-md transition active:scale-95">
+            <i class="fa-brands fa-github text-base"></i>
+            <span>GitHub JSON Setup</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Primary Two-Option Selector Cards -->
+    <section aria-label="Main Course Sections" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-8">
+      <!-- Option 1: Manika Class 10 Textbook -->
+      <button id="tab-textbook" onclick="switchMainSection('textbook')" class="group text-left p-5 sm:p-6 rounded-2xl border-2 transition-all duration-200 shadow-sm hover:shadow-md flex items-start gap-4 bg-white border-saffron-600 ring-4 ring-saffron-500/15">
+        <div id="icon-textbook" class="w-14 h-14 rounded-2xl bg-maroon-800 text-amber-100 flex items-center justify-center text-2xl shrink-0 shadow-sm group-hover:scale-105 transition">
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+        <div class="flex-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-saffron-700">Option 1 • Literature &amp; Prose</span>
+            <span id="badge-textbook-count" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-saffron-100 text-maroon-800">11 पाठाः</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-maroon-900 sanskrit-title mt-1">
+            मणिका पाठ्यपुस्तकम्
+          </h2>
+          <p class="text-sm text-stone-600 mt-1">
+            Manika Class 10 Textbook — Chapter-wise Sanskrit shlokas, Anvaya, word meanings, Hindi &amp; English translations, and Q&amp;A.
+          </p>
+        </div>
+      </button>
+
+      <!-- Option 2: Manika Abhyas Pustika -->
+      <button id="tab-abhyas" onclick="switchMainSection('abhyas')" class="group text-left p-5 sm:p-6 rounded-2xl border-2 transition-all duration-200 shadow-sm hover:shadow-md flex items-start gap-4 bg-white border-amber-200 hover:border-saffron-400">
+        <div id="icon-abhyas" class="w-14 h-14 rounded-2xl bg-saffron-100 text-maroon-800 flex items-center justify-center text-2xl shrink-0 shadow-sm group-hover:scale-105 transition">
+          <i class="fa-solid fa-pen-nib"></i>
+        </div>
+        <div class="flex-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-saffron-700">Option 2 • Applied Grammar</span>
+            <span id="badge-abhyas-count" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-stone-700">7 Topics</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-maroon-900 sanskrit-title mt-1">
+            मणिका अभ्यासपुस्तिका
+          </h2>
+          <p class="text-sm text-stone-600 mt-1">
+            Manika Abhyas Pustika — Sandhi, Samasa, Pratyaya, Vachya, Samaya, Avyaya &amp; Ashuddhi Sanshodhanam with interactive quizzes.
+          </p>
+        </div>
+      </button>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: MANIKA CLASS 10 TEXTBOOK (पाठ्यपुस्तकम्)                   -->
+    <!-- ===================================================================== -->
+    <div id="section-textbook" class="animate-fade">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Sidebar: Chapter List & Search -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl border border-amber-200/80 shadow-sm overflow-hidden">
+          <div class="p-4 bg-gradient-to-r from-amber-50 to-orange-50 border-b border-amber-200/80">
+            <h3 class="font-bold text-maroon-900 text-base flex items-center gap-2">
+              <i class="fa-solid fa-list-ol text-saffron-600"></i>
+              <span>पाठसूची (Syllabus Chapters)</span>
+            </h3>
+            <!-- Search Input -->
+            <div class="relative mt-3">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+              <input
+                id="chapter-search"
+                type="text"
+                oninput="renderChapterList()"
+                placeholder="Search chapter (e.g. वाङ्मयं, कालोऽहम्, 4)..."
+                class="w-full pl-9 pr-4 py-2 text-sm bg-white border border-amber-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-saffron-500"
+              />
+            </div>
+          </div>
+
+          <!-- Chapter Buttons Container -->
+          <div id="chapter-list-container" class="divide-y divide-amber-100 max-h-[65vh] overflow-y-auto p-2 space-y-1">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </aside>
+
+        <!-- Right Content Panel: Selected Chapter Details -->
+        <div id="chapter-detail-panel" class="lg:col-span-8 space-y-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: MANIKA ABHYAS PUSTIKA (व्याकरणम् / GRAMMAR)                 -->
+    <!-- ===================================================================== -->
+    <div id="section-abhyas" class="hidden animate-fade">
+      <!-- Horizontal Grammar Topic Selector Pills -->
+      <div class="bg-white p-4 rounded-2xl border border-amber-200/80 shadow-sm mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <h3 class="font-bold text-maroon-900 flex items-center gap-2">
+            <i class="fa-solid fa-shapes text-saffron-600"></i>
+            <span>व्याकरण-विषयाः (Select Grammar Topic)</span>
+          </h3>
+          <div class="relative w-full sm:w-64">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+            <input
+              id="grammar-search"
+              type="text"
+              oninput="renderGrammarDetail()"
+              placeholder="Filter rules or examples..."
+              class="w-full pl-8 pr-3 py-1.5 text-xs bg-amber-50/60 border border-amber-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-saffron-500"
+            />
+          </div>
+        </div>
+
+        <div id="grammar-topic-buttons" class="flex flex-wrap gap-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Grammar Topic Workspace -->
+      <div id="grammar-detail-panel" class="space-y-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-maroon-950 text-amber-200/80 border-t border-maroon-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="flex items-center gap-2">
+        <span class="text-saffron-400 font-bold sanskrit-title text-base">॥ संस्कृतोत्सवः ॥</span>
+        <span>CBSE Class 10 Sanskrit (Code 119) — Manika Learning Portal</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="openGithubModal()" class="text-saffron-400 hover:text-saffron-300 underline underline-offset-4">
+          Configure GitHub JSON Source
+        </button>
+        <span>•</span>
+        <span>Works Offline &amp; Online</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL: GITHUB JSON CONFIGURATION & TEMPLATE DOWNLOADER                  -->
+  <!-- ======================================================================= -->
+  <div id="github-modal" class="fixed inset-0 z-50 hidden bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full border-2 border-saffron-400 shadow-2xl overflow-hidden animate-fade my-8">
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-r from-maroon-900 to-maroon-800 text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <i class="fa-brands fa-github text-2xl text-saffron-400"></i>
+          <div>
+            <h3 class="font-bold text-lg">GitHub JSON Data Source Setup</h3>
+            <p class="text-xs text-amber-200">Host your syllabus JSON files on GitHub and connect them here</p>
+          </div>
+        </div>
+        <button onclick="closeGithubModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+        <!-- Step 1: Download JSON Templates -->
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+          <h4 class="font-bold text-maroon-900 text-sm flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-saffron-600 text-white text-xs flex items-center justify-center">1</span>
+            Download Starter JSON Files to Upload to GitHub
+          </h4>
+          <p class="text-xs text-stone-600 mt-1">
+            Download these structured JSON files, edit or expand them with your full notes, upload them to a public GitHub repository, and click <strong>"Raw"</strong> on GitHub to copy their URLs.
+          </p>
+          <div class="flex flex-wrap gap-3 mt-3">
+            <button onclick="downloadTemplateJSON('textbook')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white text-xs font-semibold shadow-sm transition">
+              <i class="fa-solid fa-download"></i>
+              <span>Download manika_textbook.json</span>
+            </button>
+            <button onclick="downloadTemplateJSON('abhyas')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-semibold shadow-sm transition">
+              <i class="fa-solid fa-download"></i>
+              <span>Download abhyas_pustika.json</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Paste Raw GitHub URLs -->
+        <div class="space-y-4">
+          <h4 class="font-bold text-maroon-900 text-sm flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-saffron-600 text-white text-xs flex items-center justify-center">2</span>
+            Connect Your GitHub Raw JSON URLs
+          </h4>
+
+          <div>
+            <label for="input-textbook-url" class="block text-xs font-semibold text-stone-700 mb-1">
+              Raw GitHub URL for <code class="bg-stone-100 px-1.5 py-0.5 rounded text-maroon-800">manika_textbook.json</code>
+            </label>
+            <input
+              id="input-textbook-url"
+              type="url"
+              placeholder="https://raw.githubusercontent.com/username/repo/main/manika_textbook.json"
+              class="w-full px-3.5 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-saffron-500"
+            />
+          </div>
+
+          <div>
+            <label for="input-abhyas-url" class="block text-xs font-semibold text-stone-700 mb-1">
+              Raw GitHub URL for <code class="bg-stone-100 px-1.5 py-0.5 rounded text-maroon-800">abhyas_pustika.json</code>
+            </label>
+            <input
+              id="input-abhyas-url"
+              type="url"
+              placeholder="https://raw.githubusercontent.com/username/repo/main/abhyas_pustika.json"
+              class="w-full px-3.5 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-saffron-500"
+            />
+          </div>
+        </div>
+
+        <!-- JSON Schema Preview Accordion -->
+        <details class="bg-stone-50 border border-stone-200 rounded-xl p-3 text-xs">
+          <summary class="font-semibold text-stone-700 cursor-pointer select-none">
+            View Expected JSON Structure Reference
+          </summary>
+          <pre class="mt-2 p-3 bg-stone-900 text-amber-200 rounded-lg overflow-x-auto text-[11px] leading-relaxed">{
+  "chapters": [
+    {
+      "id": 1,
+      "number": "प्रथमः पाठः",
+      "title": "वाङ्मयं तपः",
+      "subtitle": "The Penance of Speech",
+      "summary": "Chapter overview...",
+      "passages": [
+        {
+          "shloka": "Sanskrit verse...",
+          "anvaya": "Prose order...",
+          "wordMeanings": [{"word": "पदम्", "meaning": "Meaning"}],
+          "hindiTranslation": "हिन्दी अनुवाद...",
+          "englishTranslation": "English translation..."
+        }
+      ],
+      "qa": [{"question": "प्रश्नः", "answer": "उत्तरम्"}]
+    }
+  ]
+}</pre>
+        </details>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="bg-stone-50 px-6 py-4 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="resetToDefaultData()" class="px-4 py-2 rounded-xl border border-stone-300 hover:bg-stone-200/70 text-stone-700 text-xs font-semibold transition">
+          Reset to Built-in Syllabus Data
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="closeGithubModal()" class="px-4 py-2 rounded-xl text-stone-600 hover:bg-stone-200/60 text-xs font-semibold transition">
+            Cancel
+          </button>
+          <button onclick="saveAndFetchGithubUrls()" class="px-5 py-2 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-semibold shadow-sm transition">
+            Save &amp; Load from GitHub
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION JAVASCRIPT & BUILT-IN SYLLABUS JSON DATA                    -->
+  <!-- ======================================================================= -->
+  <script>
+    /**
+     * Built-in Default JSON Data for Manika Class 10 Textbook (Code 119)
+     * Mirrors the exact schema expected from `manika_textbook.json` on GitHub.
+     */
+    const DEFAULT_TEXTBOOK_DATA = {
+      meta: {
+        title: "मणिका (द्वितीयो भागः) - कक्षा दशमी",
+        board: "CBSE",
+        subjectCode: "119"
+      },
+      chapters: [
+        {
+          id: 1,
+          number: "प्रथमः पाठः",
+          title: "वाङ्मयं तपः",
+          subtitle: "The Penance of Speech (वाचिक तपस्या)",
+          source: "श्रीमद्भगवद्गीता, मनुस्मृतिः, सुभाषितरत्नभाण्डागारम्",
+          summary: "अस्मिन् पाठे वाण्याः महत्त्वं, मधुरभाषणस्य आवश्यकता, सत्यप्रियवाक्यस्य च महिमा वर्णितः अस्ति। अनुद्वेगकरं सत्यं प्रियहितं च वाक्यं वाङ्मयं तपः उच्यते।",
+          passages: [
+            {
+              label: "श्लोकः १ (श्रीमद्भगवद्गीता १७.१५)",
+              shloka: "अनुद्वेगकरं वाक्यं सत्यं प्रियहितं च यत्।\nस्वाध्यायाभ्यसनं चैव वाङ्मयं तप उच्यते॥",
+              anvaya: "यत् अनुद्वेगकरं सत्यं प्रियहितं च वाक्यं (तथा) स्वाध्यायाभ्यसनं च एव वाङ्मयं तपः उच्यते।",
+              wordMeanings: [
+                { word: "अनुद्वेगकरम्", meaning: "उद्वेगं न जनयति इति (न चुभने वाला / non-agitating)" },
+                { word: "प्रियहितम्", meaning: "प्रियं च हितं च (मीठा और कल्याणकारी / pleasant and beneficial)" },
+                { word: "स्वाध्यायाभ्यसनम्", meaning: "वेदादिशास्त्राणां पठनम् (self-study of scriptures)" },
+                { word: "वाङ्मयम्", meaning: "वाणीसम्बन्धि (pertaining to speech)" }
+              ],
+              hindiTranslation: "जो वाक्य उद्वेग (कष्ट) न उत्पन्न करने वाला, सत्य, प्रिय और हितकारी हो, तथा वेदादि शास्त्रों का नियमित अध्ययन (स्वाध्याय) करना—यही वाणी सम्बन्धी तप (वाङ्मय तप) कहलाता है।",
+              englishTranslation: "Speech that causes no agitation, is truthful, pleasant, and beneficial, along with the regular recitation and study of sacred texts, is called the austerity of speech (Vangmaya Tapah)."
+            },
+            {
+              label: "श्लोकः २ (वाक्पटुता)",
+              shloka: "वाक्पटुर्धैर्यवान् मन्त्री सभायामप्यकातरः।\nस केनापि प्रकारेण परैर्न परिभूयते॥",
+              anvaya: "यः मन्त्री वाक्पटुः, धैर्यवान्, सभायाम् अपि अकातरः (भवति), सः परैः केन अपि प्रकारेण न परिभूयते।",
+              wordMeanings: [
+                { word: "वाक्पटुः", meaning: "बोलने में चतुर (eloquent)" },
+                { word: "अकातरः", meaning: "निडर (fearless)" },
+                { word: "परैः", meaning: "शत्रुभिः (by enemies/opponents)" },
+                { word: "न परिभूयते", meaning: "तिरस्कृतः न भवति (is never defeated/humiliated)" }
+              ],
+              hindiTranslation: "जो मन्त्री बोलने में चतुर, धैर्यशाली और सभा में भी निडर रहता है, वह शत्रुओं द्वारा किसी भी प्रकार से पराजित या अपमानित नहीं किया जा सकता।",
+              englishTranslation: "A minister who is eloquent, patient, and fearless even in an assembly can never be overpowered or humiliated by adversaries in any manner."
+            }
+          ],
+          qa: [
+            {
+              question: "कीदृशं वाक्यं वाङ्मयं तपः उच्यते?",
+              answer: "अनुद्वेगकरं, सत्यं, प्रियं हितं च वाक्यं वाङ्मयं तपः उच्यते।"
+            },
+            {
+              question: "कः परैः न परिभूयते?",
+              answer: "यः मन्त्री वाक्पटुः, धैर्यवान् सभायाम् अकातरः च अस्ति, सः परैः न परिभूयते।"
+            }
+          ]
+        },
+        {
+          id: 2,
+          number: "द्वितीयाः पाठः",
+          title: "नास्ति त्यागसमं सुखम्",
+          subtitle: "There is No Happiness Equal to Sacrifice",
+          source: "जातकमाला (आर्यशूरः)",
+          summary: "बोधिसत्त्वः यदा शिबिराजः आसीत्, तदा सः याचकाय स्वनेत्रे अपि दत्तवान्। अस्मिन् पाठे परोपकारस्य त्यागस्य च सर्वोच्चः आदर्शः दर्शितः।",
+          passages: [
+            {
+              label: "गद्यांशः १ (दानवीरः शिबिः)",
+              shloka: "अथ कदाचित् भगवान् बोधिसत्त्वः बहुजन्मसु पुण्यकर्मभिः उपार्जितैः शिबीनं राजा बभूव। सः बाल्यादेव वृद्धोपसेवी, विनयशीलः, शास्त्रपारङ्गतः च आसीत्।",
+              anvaya: "अथ कदाचित् बहुजन्मसु उपार्जितैः पुण्यकर्मभिः भगवान् बोधिसत्त्वः शिबीनां राजा बभूव। सः बाल्यात् एव वृद्धोपसेवी, विनयशीलः, शास्त्रपारङ्गतः च आसीत्।",
+              wordMeanings: [
+                { word: "उपार्जितैः", meaning: "अर्जितैः (earned/accumulated)" },
+                { word: "वृद्धोपसेवी", meaning: "वृद्धानां सेवां कुर्वन् (serving elders)" },
+                { word: "शास्त्रपारङ्गतः", meaning: "शास्त्रेषु निपुणः (well-versed in scriptures)" }
+              ],
+              hindiTranslation: "किसी समय अनेक जन्मों में अर्जित पुण्यकर्मों के फलस्वरूप भगवान् बोधिसत्त्व शिबि देश के राजा हुए। वे बचपन से ही वृद्धों की सेवा करने वाले, विनयशील और शास्त्रों में निपुण थे।",
+              englishTranslation: "Once upon a time, by virtue of meritorious deeds accumulated over many births, Lord Bodhisattva became the King of the Shibis. From childhood, he was devoted to serving elders, humble, and well-versed in the scriptures."
+            }
+          ],
+          qa: [
+            {
+              question: "बोधिसत्त्वः केषां राजा बभूव?",
+              answer: "बोधिसत्त्वः शिबीनां राजा बभूव।"
+            },
+            {
+              question: "नेत्रहीनः याचकः राजानं किम् अयाचत?",
+              answer: "नेत्रहीनः याचकः राजानम् एकं नेत्रम् अयाचत।"
+            }
+          ]
+        },
+        {
+          id: 3,
+          number: "तृतीयः पाठः",
+          title: "रमणीया हि सृष्टिः एषा",
+          subtitle: "Lovely Indeed is This Creation",
+          source: "संवादात्मकः पाठः (पर्यावरण-सन्तुलनम्)",
+          summary: "प्रकृतेः सर्वे प्राणिनः—पशवः, पक्षिणः, वृक्षाः च—परस्परम् आश्रिताः सन्ति। सर्वेषां समं महत्त्वम् अस्ति, अतः मिलित्वा एव सृष्टेः शोभा वर्धते।",
+          passages: [
+            {
+              label: "संवादः (राजहंसः बकः च)",
+              shloka: "राजहंसः — अरे बक! किं त्वं न जानासि यत् अहं नीरक्षीरविवेकी पक्षिराजः अस्मि? मम वर्णः अपि श्वेतः, तव अपि श्वेतः, परं मम गतिः राजोचिता।",
+              anvaya: "राजहंसः वदति — अरे बक! किं त्वं न जानासि यत् अहं नीरक्षीरविवेकी पक्षिराजः अस्मि? मम वर्णः अपि श्वेतः, तव अपि श्वेतः, परं मम गतिः राजोचिता अस्ति।",
+              wordMeanings: [
+                { word: "नीरक्षीरविवेकी", meaning: "जलं दुग्धं च पृथक् कर्तुं समर्थः (capable of separating water from milk)" },
+                { word: "वर्णः", meaning: "रङ्गः (colour)" },
+                { word: "राजोचिता", meaning: "राज्ञः योग्या (befitting a king)" }
+              ],
+              hindiTranslation: "राजहंस — अरे बगुले! क्या तुम नहीं जानते कि मैं दूध और पानी को अलग करने वाला पक्षीराज हूँ? मेरा रंग भी सफेद है और तुम्हारा भी सफेद, परन्तु मेरी चाल राजाओं के योग्य है।",
+              englishTranslation: "Royal Swan — O Crane! Do you not know that I am the king of birds capable of separating milk from water? My colour is white and yours is white too, yet my gait is regal."
+            }
+          ],
+          qa: [
+            {
+              question: "कः नीरक्षीरविवेकी कथ्यते?",
+              answer: "राजहंसः नीरक्षीरविवेकी कथ्यते।"
+            },
+            {
+              question: "अन्ते प्रकृतिमाता सर्वान् किम् उपदिशति?",
+              answer: "प्रकृतिमाता उपदिशति यत् सर्वे मिलित्वा मोदध्वं जीवनं च रसमयं कुरुध्वम्।"
+            }
+          ]
+        },
+        {
+          id: 4,
+          number: "चतुर्थः पाठः",
+          title: "आज्ञा गुरूणां हि अविचारणीया",
+          subtitle: "The Command of Elders Must Not Be Questioned",
+          source: "प्रसन्नराघवम् (जयदेवः) / महाभारत-प्रसङ्गः",
+          summary: "गुरूणां मातापित्रोः च आज्ञा सदा कल्याणकारिणी भवति। अतः तस्याः पालने अविचारः एव श्रेयस्करः।",
+          passages: [
+            {
+              label: "श्लोकः १",
+              shloka: "आज्ञा गुरूणां हि अविचारणीया\nइति स्मृतं शास्त्रविदां वरेण।",
+              anvaya: "गुरूणाम् आज्ञा हि अविचारणीया (भवति) इति शास्त्रविदां वरेण स्मृतम्।",
+              wordMeanings: [
+                { word: "गुरूणाम्", meaning: "आचार्याणां ज्येष्ठानां च (of teachers and elders)" },
+                { word: "अविचारणीया", meaning: "विना तर्कं पालनीया (to be obeyed without hesitation)" }
+              ],
+              hindiTranslation: "गुरुजनों की आज्ञा निश्चय ही बिना किसी संदेह के पालन करने योग्य होती है—ऐसा शास्त्रज्ञों में श्रेष्ठ विद्वानों ने कहा है।",
+              englishTranslation: "The command of elders and teachers is indeed to be obeyed without hesitation—so has been declared by the foremost among the knowers of scriptures."
+            }
+          ],
+          qa: [
+            {
+              question: "केषाम् आज्ञा अविचारणीया भवति?",
+              answer: "गुरूणाम् आज्ञा अविचारणीया भवति।"
+            }
+          ]
+        },
+        {
+          id: 5,
+          number: "पञ्चमः पाठः",
+          title: "अभ्यासवशगं मनः",
+          subtitle: "The Mind Controlled by Practice",
+          source: "श्रीमद्भगवद्गीता (षष्ठः अध्यायः)",
+          summary: "अर्जुनः श्रीकृष्णं पृच्छति यत् चञ्चलं मनः कथं वशे क्रियते। श्रीकृष्णः वदति यत् अभ्यासेन वैराग्येण च मनः निगृह्यते।",
+          passages: [
+            {
+              label: "श्लोकः १ (गीता ६.३५)",
+              shloka: "असंशयं महाबाहो मनो दुर्निग्रहं चलम्।\nअभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते॥",
+              anvaya: "हे महाबाहो! असंशयं मनः दुर्निग्रहं चलम् (अस्ति), हे कौन्तेय! अभ्यासेन वैराग्येण च तु (तत्) गृह्यते।",
+              wordMeanings: [
+                { word: "दुर्निग्रहम्", meaning: "कठिनतया वशीकर्तुं योग्यम् (difficult to restrain)" },
+                { word: "चलम्", meaning: "चञ्चलम् (restless)" },
+                { word: "गृह्यते", meaning: "वशीक्रियते (is controlled)" }
+              ],
+              hindiTranslation: "हे महाबाहो अर्जुन! निःसन्देह यह मन अत्यन्त चञ्चल और कठिनता से वश में होने वाला है, परन्तु हे कुन्तीपुत्र! अभ्यास और वैराग्य के द्वारा इसे वश में किया जा सकता है।",
+              englishTranslation: "Undoubtedly, O mighty-armed Arjuna, the mind is restless and difficult to restrain; yet, O son of Kunti, it can be controlled through constant practice and detachment."
+            }
+          ],
+          qa: [
+            {
+              question: "चञ्चलं मनः काभ्यां गृह्यते?",
+              answer: "चञ्चलं मनः अभ्यासेन वैराग्येण च गृह्यते।"
+            }
+          ]
+        },
+        {
+          id: 6,
+          number: "षष्ठः पाठः",
+          title: "राष्ट्रं संरक्ष्यमेव हि",
+          subtitle: "The Nation Must Indeed Be Protected",
+          source: "महाभारतम् (द्रोणपर्व)",
+          summary: "अश्वत्थाम्ना प्रयुक्तं ब्रह्मास्त्रं दृष्ट्वा श्रीकृष्णः अर्जुनं स्वराष्ट्रस्य प्रजायाः च रक्षणाय प्रेरितवान्।",
+          passages: [
+            {
+              label: "नाट्यांशः १",
+              shloka: "श्रीकृष्णः — पार्थ! विमुञ्च ब्रह्मास्त्रम् अस्त्रतेजः शमयितुम्। राष्ट्रं संरक्ष्यम् एव हि।",
+              anvaya: "श्रीकृष्णः वदति — हे पार्थ! अस्त्रतेजः शमयितुं ब्रह्मास्त्रं विमुञ्च। राष्ट्रं हि संरक्ष्यम् एव।",
+              wordMeanings: [
+                { word: "विमुञ्च", meaning: "त्यज / प्रयुङ्क्ष्व (release/discharge)" },
+                { word: "शमयितुम्", meaning: "शान्तं कर्तुम् (to pacify/neutralize)" },
+                { word: "संरक्ष्यम्", meaning: "रक्षणीयम् (worthy of protection)" }
+              ],
+              hindiTranslation: "श्रीकृष्ण — हे पार्थ! उस अस्त्र के तेज को शान्त करने के लिए तुम भी ब्रह्मास्त्र छोड़ो। राष्ट्र की रक्षा करना तो परम कर्तव्य ही है।",
+              englishTranslation: "Shri Krishna — O Partha! Release the Brahmastra to neutralize the fury of that weapon. The nation must indeed be protected at all costs."
+            }
+          ],
+          qa: [
+            {
+              question: "श्रीकृष्णः कम् अस्त्रं विमोक्तुम् आदिशति?",
+              answer: "श्रीकृष्णः अर्जुनं ब्रह्मास्त्रं विमोक्तुम् आदिशति।"
+            }
+          ]
+        },
+        {
+          id: 7,
+          number: "सप्तमः पाठः",
+          title: "साधुवृत्तिं समाचरेत्",
+          subtitle: "One Should Practise Virtuous Conduct",
+          source: "सुभाषितसङ्ग्रहः",
+          summary: "सज्जनानां सङ्गतिः, परोपकारः, विद्यायाः सदुपयोगः, सदाचारः च मानवजीवनं सार्थकं कुर्वन्ति।",
+          passages: [
+            {
+              label: "श्लोकः १",
+              shloka: "सम्पत्तौ च विपत्तौ च महतामेकरूपता।\nउदये सविता रक्तो रक्तश्चास्तमये तथा॥",
+              anvaya: "सम्पत्तौ च विपत्तौ च महताम् एकरूपता (भवति), यथा सविता उदये रक्तः (भवति) तथा अस्तमये च रक्तः (भवति)।",
+              wordMeanings: [
+                { word: "महताम्", meaning: "महापुरुषाणाम् (of great souls)" },
+                { word: "एकरूपता", meaning: "समानभावः (equanimity)" },
+                { word: "सविता", meaning: "सूर्यः (the Sun)" }
+              ],
+              hindiTranslation: "सम्पत्ति (सुख) और विपत्ति (दुःख) दोनों में महापुरुष एक समान रहते हैं, जिस प्रकार सूर्य उदय होते समय लाल होता है और अस्त होते समय भी वैसा ही लाल रहता है।",
+              englishTranslation: "Great souls remain equanimous in both prosperity and adversity, just as the sun is crimson at rising and equally crimson at setting."
+            }
+          ],
+          qa: [
+            {
+              question: "केषां सम्पत्तौ विपत्तौ च एकरूपता भवति?",
+              answer: "महतां (सज्जनानां) सम्पत्तौ विपत्तौ च एकरूपता भवति।"
+            }
+          ]
+        },
+        {
+          id: 8,
+          number: "अष्टमः पाठः",
+          title: "तिरुक्कुरल्-सूक्ति-सौरभम्",
+          subtitle: "Fragrance of Tirukkural Maxims",
+          source: "तिरुक्कुरल् (तिरुवल्लुवरः)",
+          summary: "तमिलभाषायाः प्रसिद्धस्य ग्रन्थस्य 'तिरुक्कुरल्' इत्यस्य संस्कृतानुवादात् उद्धृतानि जीवनोपयोगीनि नीतिवचनानि।",
+          passages: [
+            {
+              label: "सूक्तिः १",
+              shloka: "पिता यच्छति पुत्राय बाल्ये विद्याधनं महत्।\nपिताऽस्य किं तपस्तेपे इत्युक्तिस्तत्कृतज्ञता॥",
+              anvaya: "पिता पुत्राय बाल्ये महत् विद्याधनं यच्छति। 'अस्य पिता किं तपः तेपे' इति उक्तिः तत्कृतज्ञता (भवति)।",
+              wordMeanings: [
+                { word: "यच्छति", meaning: "ददाति (gives)" },
+                { word: "तेपे", meaning: "तपस्यां कृतवान् (performed penance)" },
+                { word: "तत्कृतज्ञता", meaning: "पितुः प्रति कृतज्ञताभावः (gratitude towards the father)" }
+              ],
+              hindiTranslation: "पिता बचपन में पुत्र को महान् विद्या रूपी धन देता है। (पुत्र की विद्वत्ता देखकर लोग कहें कि) 'इसके पिता ने क्या तपस्या की थी!'—यही वचन पिता के प्रति सच्ची कृतज्ञता है।",
+              englishTranslation: "A father bestows the great wealth of education upon his child in childhood. When people exclaim, 'What penance must his father have performed!'—that praise is true gratitude to the father."
+            }
+          ],
+          qa: [
+            {
+              question: "पिता पुत्राय बाल्ये किं यच्छति?",
+              answer: "पिता पुत्राय बाल्ये महत् विद्याधनं यच्छति।"
+            }
+          ]
+        },
+        {
+          id: 9,
+          number: "नवमः पाठः",
+          title: "सुस्वागतं भो! अरुणाचलेऽस्मिन्",
+          subtitle: "Welcome to This Arunachal Pradesh!",
+          source: "सांस्कृतिक-परिचयात्मकः पाठः",
+          summary: "अरुणाचलप्रदेशस्य प्राकृतिकसौन्दर्यं, जनजातयः, उत्सवाः, 'सूर्योदयभूमिः' इति तस्य वैशिष्ट्यं च अत्र वर्णितम्।",
+          passages: [
+            {
+              label: "परिचयः",
+              shloka: "अरुणस्य सूर्यस्य अचलः (पर्वतः) अरुणाचलः। अस्मिन् प्रदेशे भारते सर्वप्रथमं सूर्योदयः भवति, अतः अयं 'सूर्योदयभूमिः' इति कथ्यते।",
+              anvaya: "अरुणस्य अचलः अरुणाचलः (भवति)। अस्मिन् प्रदेशे भारते सर्वप्रथमं सूर्योदयः भवति, अतः अयं 'सूर्योदयभूमिः' इति कथ्यते।",
+              wordMeanings: [
+                { word: "अरुणः", meaning: "सूर्यः (the Sun)" },
+                { word: "अचलः", meaning: "पर्वतः (mountain)" }
+              ],
+              hindiTranslation: "सूर्य का पर्वत 'अरुणाचल' है। इस प्रदेश में भारत में सबसे पहले सूर्योदय होता है, इसलिए इसे 'सूर्योदयभूमि' कहा जाता है।",
+              englishTranslation: "The mountain of the rising sun is Arunachal. Since the sun rises here first in India, it is known as the 'Land of the Rising Sun'."
+            }
+          ],
+          qa: [
+            {
+              question: "कः प्रदेशः 'सूर्योदयभूमिः' इति कथ्यते?",
+              answer: "अरुणाचलप्रदेशः 'सूर्योदयभूमिः' इति कथ्यते।"
+            }
+          ]
+        },
+        {
+          id: 10,
+          number: "दशमः पाठः",
+          title: "कालोऽहम्",
+          subtitle: "I Am Time (कालस्य आत्मकथा)",
+          source: "आत्मकथात्मकः पाठः",
+          summary: "कालः स्वस्य स्वरूपं, ऋतूनां परिवर्तनं, भारतीयकालगणनायाः वैज्ञानिकतां, समयस्य सदुपयोगं च बोधयति।",
+          passages: [
+            {
+              label: "कालस्य उक्तिः",
+              shloka: "अहं कालः अस्मि। अहं जगदात्मा अस्मि। मम चक्रं निरन्तरं प्रवर्तते। ये जनाः समयस्य सदुपयोगं कुर्वन्ति, ते एव जीवने सफलतां लभन्ते।",
+              anvaya: "अहं कालः अस्मि। अहं जगदात्मा अस्मि। मम चक्रं निरन्तरं प्रवर्तते। ये जनाः समयस्य सदुपयोगं कुर्वन्ति, ते एव जीवने सफलतां लभन्ते।",
+              wordMeanings: [
+                { word: "जगदात्मा", meaning: "जगतः आत्मा (soul of the universe)" },
+                { word: "निरन्तरम्", meaning: "सततम् (continuously)" }
+              ],
+              hindiTranslation: "मैं काल (समय) हूँ। मैं इस संसार की आत्मा हूँ। मेरा चक्र निरन्तर चलता रहता है। जो लोग समय का सदुपयोग करते हैं, वे ही जीवन में सफलता प्राप्त करते हैं।",
+              englishTranslation: "I am Time. I am the soul of the universe. My wheel turns incessantly. Only those people who make good use of time attain success in life."
+            }
+          ],
+          qa: [
+            {
+              question: "के जीवने सफलतां लभन्ते?",
+              answer: "ये जनाः समयस्य सदुपयोगं कुर्वन्ति, ते एव जीवने सफलतां लभन्ते।"
+            }
+          ]
+        },
+        {
+          id: 11,
+          number: "एकादशः पाठः",
+          title: "किं किम् उपादेयम्",
+          subtitle: "What Should Be Adopted in Life?",
+          source: "प्रश्नोत्तररत्नमालिका (आदिशङ्कराचार्यः)",
+          summary: "प्रश्नोत्तरमाध्यमेन जीवनस्य श्रेष्ठमूल्यानि—गुरुवचनम्, सत्सङ्गतिः, अहिंसा, विद्या च—उपदिष्टाः सन्ति।",
+          passages: [
+            {
+              label: "प्रश्नोत्तरश्लोकः",
+              shloka: "किमुपादेयं गुरुवचनम्, हेयं किमकार्यम्।\nको गुरुः अधिगततत्त्वः, शिष्यहितायोद्यतः सततम्॥",
+              anvaya: "किम् उपादेयम्? गुरुवचनम्। किं हेयम्? अकार्यम्। कः गुरुः? यः अधिगततत्त्वः सततं शिष्यहिताय उद्यतः (भवति)।",
+              wordMeanings: [
+                { word: "उपादेयम्", meaning: "ग्रहणयोग्यम् (worth adopting)" },
+                { word: "हेयम्", meaning: "त्याज्यम् (worth discarding)" },
+                { word: "अधिगततत्त्वः", meaning: "तत्त्वज्ञानी (one who has realized truth)" }
+              ],
+              hindiTranslation: "क्या ग्रहण करने योग्य है? गुरु का वचन। क्या त्यागने योग्य है? न करने योग्य कार्य (अकार्य)। सच्चा गुरु कौन है? जो तत्त्वज्ञानी हो और निरन्तर शिष्य के कल्याण में तत्पर रहे।",
+              englishTranslation: "What is worthy of acceptance? The words of the Guru. What should be rejected? Improper deeds. Who is a true Guru? One who knows the ultimate truth and is constantly devoted to the welfare of the disciple."
+            }
+          ],
+          qa: [
+            {
+              question: "किम् उपादेयं किञ्च हेयम् अस्ति?",
+              answer: "गुरुवचनम् उपादेयम् अकार्यं च हेयम् अस्ति।"
+            }
+          ]
+        }
+      ]
+    };
+
+    /**
+     * Built-in Default JSON Data for Manika Abhyas Pustika (Grammar - Code 119)
+     * Mirrors the exact schema expected from `abhyas_pustika.json` on GitHub.
+     */
+    const DEFAULT_ABHYAS_DATA = {
+      meta: {
+        title: "मणिका अभ्यासपुस्तिका (व्याकरणम्) - कक्षा दशमी",
+        board: "CBSE",
+        subjectCode: "119"
+      },
+      topics: [
+        {
+          id: "sandhi",
+          sanskritName: "सन्धिः",
+          englishName: "Sandhi (Euphonic Combination)",
+          marksWeightage: "4 Marks",
+          overview: "द्वयोः वर्णयोः अत्यन्तसमीपतायाः कारणात् यः विकारः (परिवर्तनम्) भवति, सः सन्धिः कथ्यते। कक्षा १० पाठ्यक्रमे व्यञ्जनसन्धिः विसर्गसन्धिः च मुख्यौ स्तः।",
+          rules: [
+            {
+              name: "१. वर्गीयप्रथमवर्णस्य तृतीयवर्णे परिवर्तनम् (जश्त्व सन्धिः)",
+              formula: "क्/च्/ट्/त्/प् + स्वरः अथवा मृदुव्यञ्जनम् (३, ४, य, र, ल, व, ह) → ग्/ज्/ड्/द्/ब्",
+              explanation: "यदि पदान्ते क्, च्, ट्, त्, प् आगच्छति, ततः परं कोऽपि स्वरः अथवा वर्गस्य ३, ४ वर्णः, य, र, ल, व, ह आगच्छति, तर्हि प्रथमवर्णस्य स्थाने तस्यैव वर्गस्य तृतीयवर्णः भवति।"
+            },
+            {
+              name: "२. प्रथमवर्णस्य पञ्चमवर्णे परिवर्तनम् (अनुनासिक सन्धिः)",
+              formula: "क्/च्/ट्/त्/प् + ङ्/ञ्/ण्/न्/म् → ङ्/ञ्/ण्/न्/म्",
+              explanation: "पदान्त-प्रथमवर्णात् परं पञ्चमवर्णः (न् अथवा म्) आगच्छति चेत् प्रथमवर्णस्य स्थाने स्ववर्गस्य पञ्चमवर्णः भवति।"
+            },
+            {
+              name: "३. विसर्गस्य उत्वम् (ः → ओ)",
+              formula: "अ + ः + अ / मृदुव्यञ्जनम् → ओ (अवग्रहः ऽ)",
+              explanation: "अकारात् परं विसर्गः स्यात्, ततः परं पुनः 'अ' अथवा मृदुव्यञ्जनं स्यात् चेत् विसर्गस्य 'उ' (अ + उ = ओ) भवति।"
+            },
+            {
+              name: "४. विसर्गस्य रत्वम् (ः → र्)",
+              formula: "अ/आ भिन्नस्वरः + ः + स्वरः/मृदुव्यञ्जनम् → र्",
+              explanation: "इ, उ, ए, ओ इत्यादिभ्यः स्वरेभ्यः परं स्थितस्य विसर्गस्य स्थाने 'र्' भवति।"
+            },
+            {
+              name: "५. विसर्गस्य सत्वम् (ः → स् / श् / ष्)",
+              formula: "ः + च्/छ् → श् | ः + ट्/ठ् → ष् | ः + त्/थ् → स्",
+              explanation: "विसर्गात् परं च्/छ् आगच्छति चेत् श्, ट्/ठ् आगच्छति चेत् ष्, तथा त्/थ् आगच्छति चेत् स् भवति।"
+            }
+          ],
+          examples: [
+            { combined: "वागीशः", split: "वाक् + ईशः", rule: "जश्त्व सन्धिः (क् → ग्)" },
+            { combined: "जगन्नाथः", split: "जगत् + नाथः", rule: "अनुनासिक सन्धिः (त् → न्)" },
+            { combined: "सज्जनः", split: "सत् + जनः", rule: "श्चुत्व सन्धिः (त् → ज्)" },
+            { combined: "मनोरथः", split: "मनः + रथः", rule: "विसर्गस्य उत्वम् (ः → ओ)" },
+            { combined: "सोऽवदत्", split: "सः + अवदत्", rule: "उत्वम् + पूर्वरूपम् (ऽ)" },
+            { combined: "निर्धनः", split: "निः + धनः", rule: "विसर्गस्य रत्वम् (ः → र्)" },
+            { combined: "नमस्ते", split: "नमः + ते", rule: "विसर्गस्य सत्वम् (ः → स्)" }
+          ],
+          quiz: [
+            {
+              question: "'जगत् + ईशः' इत्यस्य सन्धिपदं किम्?",
+              options: ["जगतीशः", "जगदीशः", "जगन्नीशः", "जगधिशः"],
+              answerIndex: 1,
+              explanation: "जश्त्व सन्धिना 'त्' वर्णस्य तृतीयवर्णः 'द्' भवति → जगत् + ईशः = जगदीशः।"
+            },
+            {
+              question: "'वाङ्मयम्' इत्यस्य सन्धिविच्छेदः कः?",
+              options: ["वाग् + मयम्", "वाङ् + मयम्", "वाक् + मयम्", "वाक + मयम्"],
+              answerIndex: 2,
+              explanation: "अनुनासिक सन्धिना 'क्' वर्णस्य पञ्चमवर्णः 'ङ्' भवति → वाक् + मयम् = वाङ्मयम्।"
+            },
+            {
+              question: "'कः + अपि' इत्यस्य सन्धियुक्तं पदं चिनुत:",
+              options: ["कअपि", "कोऽभि", "कोऽपि", "करपि"],
+              answerIndex: 2,
+              explanation: "विसर्गस्य उत्वं तथा 'अ' कारस्य पूर्वरूपम् (ऽ) भूत्वा 'कोऽपि' सिध्यति।"
+            }
+          ]
+        },
+        {
+          id: "samasa",
+          sanskritName: "समासः",
+          englishName: "Samasa (Compound Words)",
+          marksWeightage: "4 Marks",
+          overview: "अनेकेषां पदानाम् एकपदीभवनं समासः कथ्यते। मुख्यतः तत्पुरुषः, द्वन्द्वः, बहुव्रीहिः, अव्ययीभावः च समासाः पाठ्यक्रमे सन्ति।",
+          rules: [
+            {
+              name: "१. तत्पुरुषसमासः (विभक्ति-लोपः)",
+              formula: "पूर्वपदस्य विभक्तेः लोपः + उत्तरपदप्रधानः",
+              explanation: "अत्र उत्तरपदस्य अर्थः प्रधानः भवति। द्वितीयातः सप्तमीपर्यन्तं विभक्तीनां लोपः क्रियते। यथा—राजपुरुषः (राज्ञः पुरुषः)।"
+            },
+            {
+              name: "२. कर्मधारयः / द्विगुः",
+              formula: "विशेषण-विशेष्यभावः (कर्मधारयः) | संख्यापूर्वः (द्विगुः)",
+              explanation: "विशेषण-विशेष्ययोः समासः कर्मधारयः (यथा—नीलकमलम्), संख्यापूर्वः च द्विगुः (यथा—पञ्चवटी) भवति।"
+            },
+            {
+              name: "३. द्वन्द्वसमासः ('च' अर्थे)",
+              formula: "पदम् १ च पदम् २ च → इतरेतरद्वन्द्वः / समाहारद्वन्द्वः",
+              explanation: "यत्र उभयपदार्थप्रधानता भवति। विग्रहे प्रत्येकं पदेन सह 'च' योज्यते। यथा—रामलक्ष्मणौ (रामः च लक्ष्मणः च)।"
+            },
+            {
+              name: "४. बहुव्रीहिसमासः (अन्यपदप्रधानः)",
+              formula: "यस्य / येन / यस्मै / यस्मात् / यस्मिन् ... सः",
+              explanation: "यत्र समस्तपदं कस्यचित् अन्यस्य पदस्य विशेषणं भवति। यथा—पीताम्बरः (पीतम् अम्बरं यस्य सः = विष्णुः)।"
+            },
+            {
+              name: "५. अव्ययीभावसमासः (उपसर्ग/अव्ययपूर्वः)",
+              formula: "उप (समीपम्), अनु (पश्चात्), निर् (अभावः), प्रति (वीप्सा), यथा (अनतिक्रम्य), स (सहितम्)",
+              explanation: "पूर्वपदम् अव्ययं भवति समस्तपदं च नपुंसकलिङ्गे एकवचने तिष्ठति। यथा—उपगङ्गम् (गङ्गायाः समीपम्)।"
+            }
+          ],
+          examples: [
+            { combined: "राजपुरुषः", split: "राज्ञः पुरुषः", rule: "षष्ठी तत्पुरुषः" },
+            { combined: "नीलोत्पलम्", split: "नीलम् उत्पलम्", rule: "कर्मधारयसमासः" },
+            { combined: "मातापितरौ", split: "माता च पिता च", rule: "इतरेतरद्वन्द्वः" },
+            { combined: "दशाननः", split: "दश आननानि यस्य सः", rule: "बहुव्रीहिसमासः" },
+            { combined: "यथाशक्ति", split: "शक्तिम् अनतिक्रम्य", rule: "अव्ययीभावसमासः" },
+            { combined: "निर्विघ्नम्", split: "विघ्नानाम् अभावः", rule: "अव्ययीभावसमासः" }
+          ],
+          quiz: [
+            {
+              question: "'पीताम्बरः' (पीतम् अम्बरं यस्य सः) अत्र कः समासः?",
+              options: ["तत्पुरुषः", "बहुव्रीहिः", "द्वन्द्वः", "अव्ययीभावः"],
+              answerIndex: 1,
+              explanation: "अन्यपदस्य (विष्णोः) प्रधानत्वात् अत्र बहुव्रीहिसमासः अस्ति।"
+            },
+            {
+              question: "'गङ्गायाः समीपम्' इत्यस्य समस्तपदं किम्?",
+              options: ["उपगङ्गः", "उपगङ्गा", "उपगङ्गम्", "सगङ्गम्"],
+              answerIndex: 2,
+              explanation: "'समीपम्' अर्थे 'उप' अव्ययस्य प्रयोगे नपुंसकलिङ्गे 'उपगङ्गम्' भवति।"
+            }
+          ]
+        },
+        {
+          id: "pratyaya",
+          sanskritName: "प्रत्ययाः",
+          englishName: "Pratyaya (Suffixes: Kridanta, Taddhita, Stri)",
+          marksWeightage: "4 Marks",
+          overview: "धातोः प्रातिपदिकात् वा परं ये वर्णाः युज्यन्ते ते प्रत्ययाः कथ्यन्ते।",
+          rules: [
+            {
+              name: "१. तद्धितप्रत्ययाः (मतुप्, ठक्, त्व, तल्)",
+              formula: "शब्द + मतुप् (वान्/मान्) | ठक् (इकः) | त्व (त्वम्) | तल् (ता)",
+              explanation: "'मतुप्' प्रत्यये म्/अ/आ अन्ते चेत् 'वान्' (धनवान्), इ/उ अन्ते चेत् 'मान्' (बुद्धिमान्) भवति। 'तल्' प्रत्ययान्तं पदं सदा स्त्रीलिङ्गे (सुन्दरता) भवति।"
+            },
+            {
+              name: "२. स्त्रीप्रत्ययाः (टाप्, ङीप्)",
+              formula: "अकारान्तशब्द + टाप् (आ) | ऋकारान्त/नकारान्त + ङीप् (ई)",
+              explanation: "पुल्लिङ्गशब्दात् स्त्रीलिङ्गनिर्माणाय 'टाप्' (बाल + टाप् = बाला, मूषक + टाप् = मूषिका) तथा 'ङीप्' (कर्तृ + ङीप् = कर्त्री, गुणिन + ङीप् = गुणिनी) युज्यते।"
+            },
+            {
+              name: "३. कृदन्तप्रत्ययाः (तव्यत्, अनीयर्, शतृ, शानच्)",
+              formula: "धातु + तव्यत् (तव्यः/तव्या/तव्यम्) | अनीयर् (अनीयः/अनीया/अनीयम्)",
+              explanation: "योग्य/चाहिए अर्थे तव्यत्, अनीयर् च; तथा 'रहा है' (वर्तमानकालिक) अर्थे शतृ (पठन्), शानच् (सेवमानः) प्रत्ययौ भवतः।"
+            }
+          ],
+          examples: [
+            { combined: "बुद्धिमान्", split: "बुद्धि + मतुप्", rule: "तद्धितप्रत्ययः (इकारान्तत्वात् मान्)" },
+            { combined: "धार्मिकः", split: "धर्म + ठक्", rule: "तद्धितप्रत्ययः (आदिवृद्धिः + इक)" },
+            { combined: "लघुत्वम्", split: "लघु + त्व", rule: "भाववाचकः (नपुंसकलिङ्गम्)" },
+            { combined: "जनता", split: "जन + तल्", rule: "भाववाचकः (स्त्रीलिङ्गम्)" },
+            { combined: "अजा / बालिका", split: "अज + टाप् / बालक + टाप्", rule: "स्त्रीप्रत्ययः (टाप्)" },
+            { combined: "नदी / गुणिनी", split: "नद् + ङीप् / गुणिन् + ङीप्", rule: "स्त्रीप्रत्ययः (ङीप्)" }
+          ],
+          quiz: [
+            {
+              question: "'बल + मतुप्' (पुल्लिङ्गे प्रथमा एकवचने) किं रूपं भवति?",
+              options: ["बलमान्", "बलवान्", "बलवती", "बलिन्"],
+              answerIndex: 1,
+              explanation: "अकारान्तत्वात् मतुप् प्रत्ययस्य 'वान्' आदेशः भवति → बलवान्।"
+            },
+            {
+              question: "'साहित्य + ठक्' इत्यस्य शुद्धं पदं चिनुत:",
+              options: ["साहित्यिकः", "साहित्यठकः", "साहित्यवान्", "साहित्यम्"],
+              answerIndex: 0,
+              explanation: "ठक् प्रत्ययेन 'साहित्यिकः' इति रूपं निष्पद्यते।"
+            }
+          ]
+        },
+        {
+          id: "vachya",
+          sanskritName: "वाच्यपरिवर्तनम्",
+          englishName: "Vachya Parivartan (Active / Passive Voice)",
+          marksWeightage: "3 Marks",
+          overview: "वाक्यकथनस्य प्रकारः वाच्यम् उच्यते—कर्तृवाच्यम्, कर्मवाच्यम्, भाववाच्यं च।",
+          rules: [
+            {
+              name: "१. कर्तृवाच्यम् (१-२-१ नियमः)",
+              formula: "कर्ता (प्रथमा) + कर्म (द्वितीया) + क्रिया (कर्तृ-अनुसारम्)",
+              explanation: "यथा—बालकः (१) पुस्तकं (२) पठति (कर्तृ-अनुसारम्)।"
+            },
+            {
+              name: "२. कर्मवाच्यम् (३-१-१ नियमः)",
+              formula: "कर्ता (तृतीया) + कर्म (प्रथमा) + क्रिया (धातु + य + आत्मनेपदम्, कर्म-अनुसारम्)",
+              explanation: "यथा—बालकेन (३) पुस्तकं (१) पठ्यते (कर्म-अनुसारम्)। अत्र पठ् + य + ते = पठ्यते।"
+            },
+            {
+              name: "३. भाववाच्यम् (कर्मरहिते वाक्ये)",
+              formula: "कर्ता (तृतीया) + क्रिया (सदा प्रथमपुरुषः एकवचनम् आत्मनेपदम्)",
+              explanation: "यत्र कर्म न भवति, तत्र भाववाच्यं भवति। यथा—तेन हस्यते। मया स्थीयते।"
+            }
+          ],
+          examples: [
+            { combined: "छात्रः ग्रन्थं पठति।", split: "छात्रेण ग्रन्थः पठ्यते।", rule: "कर्तृवाच्यम् → कर्मवाच्यम्" },
+            { combined: "अहं फलानि खादामि।", split: "मया फलानि खाद्यन्ते।", rule: "कर्म बहुवचने अतः क्रिया 'खाद्यन्ते'" },
+            { combined: "सः हसति।", split: "तेन हस्यते।", rule: "कर्तृवाच्यम् → भाववाच्यम्" },
+            { combined: "त्वया गीतं गीयते।", split: "त्वं गीतं गायसि।", rule: "कर्मवाच्यम् → कर्तृवाच्यम्" }
+          ],
+          quiz: [
+            {
+              question: "'मया जलं पीयते' अस्य कर्तृवाच्यं किम्?",
+              options: ["अहं जलं पिबति", "अहं जलं पिबामि", "मां जलं पिबामि", "मह्यं जलं पीयते"],
+              answerIndex: 1,
+              explanation: "'मया' (तृतीया) → 'अहम्' (प्रथमा), तथा 'अहम्' अनुसारं क्रिया 'पिबामि' भवति।"
+            }
+          ]
+        },
+        {
+          id: "samaya",
+          sanskritName: "समयः (घटिकाज्ञानम्)",
+          englishName: "Time Telling in Sanskrit",
+          marksWeightage: "4 Marks",
+          overview: "दैनिकजीवनस्य समयलेखनार्थं सामान्यः, सपादः (१५ निमेषाः अधिकम्), सार्धः (३० निमेषाः अधिकम्), पादोनः (१५ निमेषाः न्यूनम्) इति चतुर्धा प्रयोगः क्रियते।",
+          rules: [
+            {
+              name: "१. सामान्यः (Exact Hour — :00)",
+              formula: "संख्या + वादनम् / वादने",
+              explanation: "एकवादनम् (1:00), द्विवादनम् (2:00), त्रिवादनम् (3:00), चतुर्वादनम् (4:00), पञ्चवादनम् (5:00)।"
+            },
+            {
+              name: "२. सपाद (Quarter Past — :15)",
+              formula: "सपाद + संख्यावादनम्",
+              explanation: "१५ निमेषाः अधिकम् (Quarter past) इत्यर्थे 'सपाद' युज्यते। यथा—सपादसप्तवादनम् (7:15)।"
+            },
+            {
+              name: "३. सार्ध (Half Past — :30)",
+              formula: "सार्ध + संख्यावादनम्",
+              explanation: "३० निमेषाः अधिकम् (Half past) इत्यर्थे 'सार्ध' युज्यते। यथा—सार्धदशवादनम् (10:30)।"
+            },
+            {
+              name: "४. पादोन (Quarter To — :45)",
+              formula: "पादोन + अग्रिमसंख्यावादनम्",
+              explanation: "अग्रिमघण्टायाः १५ निमेषाः न्यूनम् (Quarter to) इत्यर्थे 'पादोन' युज्यते। यथा—8:45 = पादोननववादनम् (न कि पादोनाष्ट)।"
+            }
+          ],
+          examples: [
+            { combined: "5:00", split: "पञ्चवादनम् / पञ्चवादने", rule: "सामान्यः समयः" },
+            { combined: "6:15", split: "सपादषड्वादनम् / सपादषड्वादने", rule: "सपाद (:15)" },
+            { combined: "8:30", split: "सार्धाष्टवादनम् / सार्धाष्टवादने", rule: "सार्ध (:30)" },
+            { combined: "9:45", split: "पादोनदशवादनम् / पादोनदशवादने", rule: "पादोन (:45 — अग्रिमसंख्या १०)" },
+            { combined: "12:15", split: "सपादद्वादशवादनम्", rule: "सपाद (:15)" }
+          ],
+          quiz: [
+            {
+              question: "प्रातः 7:45 वादने विद्यालयं गच्छामि। (अङ्कानां स्थाने संस्कृतपदं लिखत)",
+              options: ["सपादसप्तवादने", "सार्धसप्तवादने", "पादोनाष्टवादने", "पादोनसप्तवादने"],
+              answerIndex: 2,
+              explanation: "7:45 इत्युक्ते अष्टवादने पादोनम् (15 minutes to 8) → पादोनाष्टवादने।"
+            }
+          ]
+        },
+        {
+          id: "avyaya",
+          sanskritName: "अव्ययपदानि",
+          englishName: "Avyaya (Indeclinable Words)",
+          marksWeightage: "3 Marks",
+          overview: "सदृशं त्रिषु लिङ्गेषु सर्वासु च विभक्तिषु। वचनेषु च सर्वेषु यन्न व्येति तदव्ययम्॥ येषां शब्दानां रूपं कदापि न परिवर्तते तानि अव्ययानि।",
+          rules: [
+            {
+              name: "प्रमुखानि अव्ययपदानि तेषाम् अर्थाः च",
+              formula: "अव्ययम् = अर्थः (प्रयोगः)",
+              explanation: "उच्चैः (जोर से), शनैः (धीरे), ह्यः (बीता हुआ कल - लङ् लकार), श्वः (आने वाला कल - लृट् लकार), अद्य (आज), यत्र-तत्र (जहाँ-वहाँ), यदा-तदा (जब-तब), यदि-तर्हि (यदि-तो), वृथा (व्यर्थ), सहसा (अचानक), इतस्ततः (इधर-उधर), मा (मत)।"
+            }
+          ],
+          examples: [
+            { combined: "ह्यः (Yesterday)", split: "ह्यः रविवारः आसीत्।", rule: "भूतकालः (लङ् लकारः)" },
+            { combined: "श्वः (Tomorrow)", split: "श्वः सोमवासरः भविष्यति।", rule: "भविष्यत्कालः (लृट् लकारः)" },
+            { combined: "यदि ... तर्हि", split: "यदि परिश्रमं करिष्यसि तर्हि सफलः भविष्यसि।", rule: "शर्तवाचकम् अव्यययुग्मम्" },
+            { combined: "वृथा (In vain)", split: "वृथा कलहं मा कुरु।", rule: "निषेधार्थे 'मा' तथा 'वृथा'" },
+            { combined: "सहसा (Suddenly)", split: "सहसा विदधीत न क्रियाम्।", rule: "बिना विचारे अचानक" }
+          ],
+          quiz: [
+            {
+              question: "_____ मम परीक्षा भविष्यति। (रिक्तस्थानं पूरयत)",
+              options: ["ह्यः", "श्वः", "पुरा", "अधुना"],
+              answerIndex: 1,
+              explanation: "'भविष्यति' इति भविष्यत्कालस्य क्रिया अस्ति, अतः 'श्वः' (आने वाला कल) उपयुक्तम्।"
+            }
+          ]
+        },
+        {
+          id: "ashuddhi",
+          sanskritName: "अशुद्धि-संशोधनम्",
+          englishName: "Error Correction (वचन-लिङ्ग-पुरुष-लकार-विभक्ति)",
+          marksWeightage: "3 Marks",
+          overview: "वाक्ये कर्तृ-क्रिया-सङ्गतिः, विशेषण-विशेष्य-सङ्गतिः, लकारः, विभक्तिः च परीक्ष्य अशुद्धं पदं शुद्धं क्रियते।",
+          rules: [
+            {
+              name: "१. कर्तृ-क्रिया-सङ्गतिः (पुरुषः वचनं च)",
+              formula: "सः/तौ/ते (प्रथमः) | त्वम्/युवाम्/यूयम् (मध्यमः) | अहम्/आवाम्/वयम् (उत्तमः)",
+              explanation: "कर्ता यस्मिन् पुरुषे वचने च भवति, क्रिया अपि तस्मिन्नेव पुरुषे वचने च भवति। यथा—'ते पठति' (अशुद्धम्) → 'ते पठन्ति' (शुद्धम्)।"
+            },
+            {
+              name: "२. विशेषण-विशेष्य-सङ्गतिः (लिङ्गं विभक्तिः वचनं च)",
+              formula: "यत् लिङ्गं या विभक्तिः यत् च वचनं विशेष्यस्य, तत् एव विशेषणस्य",
+              explanation: "यथा—'सुन्दरः बालिका' (अशुद्धम्) → 'सुन्दरी बालिका' (शुद्धम्)।"
+            },
+            {
+              name: "३. उपपदविभक्ति-शुद्धिः",
+              formula: "सह (तृतीया) | नमः (चतुर्थी) | प्रति/अभितः/परितः (द्वितीया) | बहिः (पञ्चमी)",
+              explanation: "यथा—'रामेण सह सीता गच्छति' (न कि रामस्य सह); 'गुरवे नमः' (न कि गुरुं नमः)।"
+            }
+          ],
+          examples: [
+            { combined: "ते विद्यालयं गच्छति। (अशुद्धम्)", split: "ते विद्यालयं गच्छन्ति। (शुद्धम्)", rule: "कर्तृ-क्रिया वचनसङ्गतिः (बहुवचनम्)" },
+            { combined: "अहं ह्यः ग्रामं गमिष्यामि। (अशुद्धम्)", split: "अहं ह्यः ग्रामम् अगच्छम्। (शुद्धम्)", rule: "'ह्यः' (भूतकालः) अतः लङ् लकारः" },
+            { combined: "चत्वारः बालिकाः पठन्ति। (अशुद्धम्)", split: "चतस्रः बालिकाः पठन्ति। (शुद्धम्)", rule: "स्त्रीलिङ्गे संख्याविशेषणम्" },
+            { combined: "गुरुं नमः। (अशुद्धम्)", split: "गुरवे नमः। (शुद्धम्)", rule: "'नमः' योगे चतुर्थी विभक्तिः" }
+          ],
+          quiz: [
+            {
+              question: "'वयम् अद्य चित्रं पश्यन्ति।' अत्र रेखांकितस्य 'पश्यन्ति' इत्यस्य शुद्धं रूपं किम्?",
+              options: ["पश्यामि", "पश्यामः", "पश्यथ", "पश्यसि"],
+              answerIndex: 1,
+              explanation: "'वयम्' उत्तमपुरुषस्य बहुवचनम् अस्ति, अतः क्रिया 'पश्यामः' भविष्यति।"
+            }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // APPLICATION STATE & STORAGE KEYS
+    // =========================================================================
+    const STORAGE_KEYS = {
+      TEXTBOOK_URL: 'manika_github_textbook_url',
+      ABHYAS_URL: 'manika_github_abhyas_url',
+      FONT_SCALE: 'manika_sanskrit_font_scale'
+    };
+
+    let appState = {
+      activeSection: 'textbook', // 'textbook' | 'abhyas'
+      textbookData: DEFAULT_TEXTBOOK_DATA,
+      abhyasData: DEFAULT_ABHYAS_DATA,
+      selectedChapterId: 1,
+      selectedGrammarId: 'sandhi',
+      showHindi: true,
+      showEnglish: true,
+      fontScale: 1.0,
+      isCustomGithubSource: false,
+      quizAnswers: {} // { "sandhi-0": selectedOptionIndex }
+    };
+
+    // =========================================================================
+    // INITIALIZATION & GITHUB JSON FETCHING
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      // Restore font scale
+      const savedScale = parseFloat(localStorage.getItem(STORAGE_KEYS.FONT_SCALE));
+      if (!isNaN(savedScale) && savedScale >= 0.8 && savedScale <= 1.5) {
+        appState.fontScale = savedScale;
+        applyFontScale();
+      }
+
+      // Check for saved GitHub Raw JSON URLs
+      const savedTextbookUrl = localStorage.getItem(STORAGE_KEYS.TEXTBOOK_URL) || '';
+      const savedAbhyasUrl = localStorage.getItem(STORAGE_KEYS.ABHYAS_URL) || '';
+
+      if (savedTextbookUrl || savedAbhyasUrl) {
+        await loadDataFromGithub(savedTextbookUrl, savedAbhyasUrl, true);
+      } else {
+        renderAll();
+      }
+    });
+
+    /**
+     * Fetches JSON files from GitHub Raw URLs with graceful fallback to built-in syllabus data
+     */
+    async function loadDataFromGithub(textbookUrl, abhyasUrl, isInitialLoad = false) {
+      let loadedAnyExternal = false;
+
+      if (textbookUrl) {
+        try {
+          const response = await fetch(textbookUrl);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const json = await response.json();
+          if (json && Array.isArray(json.chapters) && json.chapters.length > 0) {
+            appState.textbookData = json;
+            appState.selectedChapterId = json.chapters[0].id;
+            loadedAnyExternal = true;
+          } else {
+            throw new Error("Invalid textbook JSON schema (missing 'chapters' array)");
+          }
+        } catch (err) {
+          console.error("Failed to fetch textbook JSON from GitHub:", err);
+          showToast(`Could not load Textbook JSON from GitHub (${err.message}). Using built-in data.`, 'error');
+        }
+      } else {
+        appState.textbookData = DEFAULT_TEXTBOOK_DATA;
+      }
+
+      if (abhyasUrl) {
+        try {
+          const response = await fetch(abhyasUrl);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const json = await response.json();
+          if (json && Array.isArray(json.topics) && json.topics.length > 0) {
+            appState.abhyasData = json;
+            appState.selectedGrammarId = json.topics[0].id;
+            loadedAnyExternal = true;
+          } else {
+            throw new Error("Invalid abhyas JSON schema (missing 'topics' array)");
+          }
+        } catch (err) {
+          console.error("Failed to fetch abhyas JSON from GitHub:", err);
+          showToast(`Could not load Abhyas Pustika JSON from GitHub (${err.message}). Using built-in data.`, 'error');
+        }
+      } else {
+        appState.abhyasData = DEFAULT_ABHYAS_DATA;
+      }
+
+      appState.isCustomGithubSource = loadedAnyExternal;
+      updateDataSourceBadge();
+      renderAll();
+
+      if (loadedAnyExternal && !isInitialLoad) {
+        showToast("Successfully loaded syllabus content from GitHub JSON!", "success");
+      }
+    }
+
+    function updateDataSourceBadge() {
+      const badge = document.getElementById('data-source-badge');
+      if (!badge) return;
+      if (appState.isCustomGithubSource) {
+        badge.className = "hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-xl bg-sky-900/70 border border-sky-400/40 text-sky-200";
+        badge.innerHTML = `<i class="fa-brands fa-github text-sky-300"></i><span>GitHub Live JSON</span>`;
+      } else {
+        badge.className = "hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-xl bg-emerald-900/60 border border-emerald-400/40 text-emerald-200";
+        badge.innerHTML = `<i class="fa-solid fa-database text-emerald-400"></i><span>Built-in Syllabus Data</span>`;
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION & UI RENDERING
+    // =========================================================================
+    function switchMainSection(section) {
+      appState.activeSection = section;
+
+      const textbookSec = document.getElementById('section-textbook');
+      const abhyasSec = document.getElementById('section-abhyas');
+      const tabTextbook = document.getElementById('tab-textbook');
+      const tabAbhyas = document.getElementById('tab-abhyas');
+      const iconTextbook = document.getElementById('icon-textbook');
+      const iconAbhyas = document.getElementById('icon-abhyas');
+
+      if (section === 'textbook') {
+        textbookSec.classList.remove('hidden');
+        abhyasSec.classList.add('hidden');
+
+        tabTextbook.className = "group text-left p-5 sm:p-6 rounded-2xl border-2 transition-all duration-200 shadow-sm hover:shadow-md flex items-start gap-4 bg-white border-saffron-600 ring-4 ring-saffron-500/15";
+        iconTextbook.className = "w-14 h-14 rounded-2xl bg-maroon-800 text-amber-100 flex items-center justify-center text-2xl shrink-0 shadow-sm group-hover:scale-105 transition";
+
+        tabAbhyas.className = "group text-left p-5 sm:p-6 rounded-2xl border-2 transition-all duration-200 shadow-sm hover:shadow-md flex items-start gap-4 bg-white border-amber-200 hover:border-saffron-400";
+        iconAbhyas.className = "w-14 h-14 rounded-2xl bg-saffron-100 text-maroon-800 flex items-center justify-center text-2xl shrink-0 shadow-sm group-hover:scale-105 transition";
+      } else {
+        abhyasSec.classList.remove('hidden');
+        textbookSec.classList.add('hidden');
+
+        tabAbhyas.className = "group text-left p-5 sm:p-6 rounded-2xl border-2 transition-all duration-200 shadow-sm hover:shadow-md flex items-start gap-4 bg-white border-saffron-600 ring-4 ring-saffron-500/15";
+        iconAbhyas.className = "w-14 h-14 rounded-2xl bg-maroon-800 text-amber-100 flex items-center justify-center text-2xl shrink-0 shadow-sm group-hover:scale-105 transition";
+
+        tabTextbook.className = "group text-left p-5 sm:p-6 rounded-2xl border-2 transition-all duration-200 shadow-sm hover:shadow-md flex items-start gap-4 bg-white border-amber-200 hover:border-saffron-400";
+        iconTextbook.className = "w-14 h-14 rounded-2xl bg-saffron-100 text-maroon-800 flex items-center justify-center text-2xl shrink-0 shadow-sm group-hover:scale-105 transition";
+      }
+    }
+
+    function renderAll() {
+      const chapters = appState.textbookData.chapters || [];
+      const topics = appState.abhyasData.topics || [];
+
+      document.getElementById('badge-textbook-count').textContent = `${chapters.length} पाठाः`;
+      document.getElementById('badge-abhyas-count').textContent = `${topics.length} Topics`;
+
+      renderChapterList();
+      renderChapterDetail();
+      renderGrammarButtons();
+      renderGrammarDetail();
+    }
+
+    // -------------------------------------------------------------------------
+    // TEXTBOOK RENDERING
+    // -------------------------------------------------------------------------
+    function renderChapterList() {
+      const container = document.getElementById('chapter-list-container');
+      const query = (document.getElementById('chapter-search')?.value || '').trim().toLowerCase();
+      const chapters = appState.textbookData.chapters || [];
+
+      const filtered = chapters.filter(ch => {
+        return (
+          String(ch.id).includes(query) ||
+          (ch.number && ch.number.toLowerCase().includes(query)) ||
+          (ch.title && ch.title.toLowerCase().includes(query)) ||
+          (ch.subtitle && ch.subtitle.toLowerCase().includes(query))
+        );
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-sm text-stone-500">No matching chapters found.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(ch => {
+        const isSelected = ch.id === appState.selectedChapterId;
+        return `
+          <button
+            onclick="selectChapter(${ch.id})"
+            class="w-full text-left px-3.5 py-3 rounded-xl transition flex items-center gap-3 ${
+              isSelected
+                ? 'bg-maroon-800 text-white shadow-sm'
+                : 'hover:bg-amber-50 text-stone-800'
+            }"
+          >
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
+              isSelected ? 'bg-saffron-500 text-maroon-950' : 'bg-amber-100 text-maroon-800'
+            }">
+              ${ch.id}
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[11px] font-medium ${isSelected ? 'text-amber-200' : 'text-saffron-700'}">
+                ${escapeHtml(ch.number || '')}
+              </div>
+              <div class="font-bold text-sm sm:text-base sanskrit-title truncate">
+                ${escapeHtml(ch.title)}
+              </div>
+              <div class="text-xs truncate ${isSelected ? 'text-amber-100/80' : 'text-stone-500'}">
+                ${escapeHtml(ch.subtitle || '')}
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs ${isSelected ? 'text-saffron-300' : 'text-stone-300'}"></i>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectChapter(id) {
+      appState.selectedChapterId = id;
+      renderChapterList();
+      renderChapterDetail();
+    }
+
+    function toggleTranslationLang(lang) {
+      if (lang === 'hindi') appState.showHindi = !appState.showHindi;
+      if (lang === 'english') appState.showEnglish = !appState.showEnglish;
+      renderChapterDetail();
+    }
+
+    function renderChapterDetail() {
+      const panel = document.getElementById('chapter-detail-panel');
+      const chapters = appState.textbookData.chapters || [];
+      const ch = chapters.find(c => c.id === appState.selectedChapterId) || chapters[0];
+
+      if (!ch) {
+        panel.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-amber-200 text-center text-stone-500">No chapter data available.</div>`;
+        return;
+      }
+
+      const passagesHtml = (ch.passages || []).map((p, idx) => `
+        <div class="bg-white rounded-2xl border border-amber-200/90 shadow-sm overflow-hidden">
+          <!-- Passage Header -->
+          <div class="px-5 py-3 bg-gradient-to-r from-amber-50 to-orange-50/70 border-b border-amber-200/80 flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-maroon-800">
+              ${escapeHtml(p.label || `अंशः ${idx + 1}`)}
+            </span>
+            <span class="text-xs text-stone-500">श्लोक / गद्यांश</span>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-5">
+            <!-- Original Sanskrit Text -->
+            <div class="p-4 sm:p-5 rounded-xl bg-amber-50/70 border-l-4 border-maroon-800">
+              <div class="text-xs font-semibold text-maroon-800 uppercase tracking-wider mb-1.5">मूलपाठः (Sanskrit Text)</div>
+              <p class="sanskrit-text font-semibold text-maroon-950 whitespace-pre-line">${escapeHtml(p.shloka)}</p>
+            </div>
+
+            <!-- Anvaya (Prose Order) -->
+            ${p.anvaya ? `
+              <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80">
+                <div class="text-xs font-bold text-saffron-700 uppercase tracking-wider mb-1">
+                  <i class="fa-solid fa-align-left mr-1"></i> अन्वयः (Prose Order)
+                </div>
+                <p class="sanskrit-text text-stone-800 text-base">${escapeHtml(p.anvaya)}</p>
+              </div>
+            ` : ''}
+
+            <!-- Word Meanings -->
+            ${p.wordMeanings && p.wordMeanings.length > 0 ? `
+              <div>
+                <div class="text-xs font-bold text-stone-600 uppercase tracking-wider mb-2">
+                  <i class="fa-solid fa-spell-check text-saffron-600 mr-1"></i> शब्दार्थाः (Word Meanings)
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${p.wordMeanings.map(wm => `
+                    <div class="px-3.5 py-2 rounded-xl bg-amber-50/40 border border-amber-200/60 flex items-baseline justify-between gap-2 text-sm">
+                      <span class="font-bold text-maroon-900 sanskrit-title">${escapeHtml(wm.word)}</span>
+                      <span class="text-stone-600 text-right text-xs sm:text-sm">${escapeHtml(wm.meaning)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Translations (Hindi & English) -->
+            <div class="grid grid-cols-1 ${appState.showHindi && appState.showEnglish ? 'md:grid-cols-2' : ''} gap-4 pt-2">
+              ${appState.showHindi ? `
+                <div class="p-4 rounded-xl bg-orange-50/60 border border-orange-200">
+                  <div class="text-xs font-bold text-orange-800 mb-1.5 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-orange-600"></span>
+                    हिन्दी-अनुवादः (Hindi Translation)
+                  </div>
+                  <p class="text-sm sm:text-base text-stone-800 leading-relaxed sanskrit-title">
+                    ${escapeHtml(p.hindiTranslation || 'अनुवादः उपलब्धः नास्ति।')}
+                  </p>
+                </div>
+              ` : ''}
+
+              ${appState.showEnglish ? `
+                <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200">
+                  <div class="text-xs font-bold text-sky-900 mb-1.5 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+                    आङ्ग्ल-अनुवादः (English Translation)
+                  </div>
+                  <p class="text-sm sm:text-base text-stone-800 leading-relaxed">
+                    ${escapeHtml(p.englishTranslation || 'Translation not available.')}
+                  </p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const qaHtml = (ch.qa && ch.qa.length > 0) ? `
+        <div class="bg-white rounded-2xl border border-amber-200 shadow-sm p-5 sm:p-6">
+          <h4 class="font-bold text-maroon-900 text-lg sanskrit-title flex items-center gap-2 mb-4">
+            <i class="fa-solid fa-circle-question text-saffron-600"></i>
+            <span>अभ्यास-प्रश्नाः (Key Exam Questions &amp; Answers)</span>
+          </h4>
+          <div class="space-y-3">
+            ${ch.qa.map((item, i) => `
+              <details class="group rounded-xl border border-amber-200/80 bg-amber-50/30 overflow-hidden" ${i === 0 ? 'open' : ''}>
+                <summary class="px-4 py-3 font-semibold text-maroon-950 sanskrit-title cursor-pointer flex items-center justify-between gap-2 select-none hover:bg-amber-50">
+                  <span>प्र. ${i + 1}: ${escapeHtml(item.question)}</span>
+                  <span class="text-xs font-medium px-2 py-0.5 rounded bg-saffron-100 text-maroon-800 shrink-0">उत्तरम्</span>
+                </summary>
+                <div class="px-4 py-3 bg-white border-t border-amber-100 text-stone-800 sanskrit-text text-base">
+                  <strong class="text-emerald-700">उ.:</strong> ${escapeHtml(item.answer)}
+                </div>
+              </details>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      panel.innerHTML = `
+        <!-- Chapter Hero Banner -->
+        <div class="bg-gradient-to-br from-maroon-900 via-maroon-800 to-amber-900 text-white rounded-2xl p-6 shadow-md border border-saffron-500/30">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-saffron-500 text-maroon-950">
+              ${escapeHtml(ch.number || `पाठः ${ch.id}`)}
+            </span>
+            ${ch.source ? `<span class="text-xs text-amber-200/90"><i class="fa-solid fa-scroll mr-1"></i> ${escapeHtml(ch.source)}</span>` : ''}
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold sanskrit-title text-amber-50 mt-2">
+            ${escapeHtml(ch.title)}
+          </h2>
+          <p class="text-sm sm:text-base text-amber-200 mt-1">${escapeHtml(ch.subtitle || '')}</p>
+
+          ${ch.summary ? `
+            <div class="mt-4 p-3.5 rounded-xl bg-black/25 border border-amber-400/20 text-xs sm:text-sm text-amber-100 leading-relaxed sanskrit-title">
+              <strong class="text-saffron-300">पाठसारः:</strong> ${escapeHtml(ch.summary)}
+            </div>
+          ` : ''}
+
+          <!-- Translation Visibility Toggles (Self-Study Mode) -->
+          <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-amber-200">Self-Test Mode (Toggle Translations):</span>
+            <div class="flex items-center gap-2">
+              <button
+                onclick="toggleTranslationLang('hindi')"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${
+                  appState.showHindi
+                    ? 'bg-orange-500 text-white shadow-sm'
+                    : 'bg-white/10 text-amber-200 hover:bg-white/20'
+                }"
+              >
+                <i class="fa-solid ${appState.showHindi ? 'fa-eye' : 'fa-eye-slash'}"></i>
+                <span>हिन्दी अनुवाद</span>
+              </button>
+              <button
+                onclick="toggleTranslationLang('english')"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${
+                  appState.showEnglish
+                    ? 'bg-sky-500 text-white shadow-sm'
+                    : 'bg-white/10 text-amber-200 hover:bg-white/20'
+                }"
+              >
+                <i class="fa-solid ${appState.showEnglish ? 'fa-eye' : 'fa-eye-slash'}"></i>
+                <span>English Translation</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chapter Passages / Shlokas -->
+        <div class="space-y-5">
+          ${passagesHtml}
+        </div>
+
+        <!-- Chapter Q&A -->
+        ${qaHtml}
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // ABHYAS PUSTIKA (GRAMMAR) RENDERING
+    // -------------------------------------------------------------------------
+    function renderGrammarButtons() {
+      const container = document.getElementById('grammar-topic-buttons');
+      const topics = appState.abhyasData.topics || [];
+
+      container.innerHTML = topics.map(topic => {
+        const isSelected = topic.id === appState.selectedGrammarId;
+        return `
+          <button
+            onclick="selectGrammarTopic('${topic.id}')"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 border ${
+              isSelected
+                ? 'bg-maroon-800 text-white border-maroon-900 shadow-sm'
+                : 'bg-amber-50/70 text-maroon-900 border-amber-200 hover:bg-saffron-100'
+            }"
+          >
+            <span class="sanskrit-title">${escapeHtml(topic.sanskritName)}</span>
+            <span class="text-xs opacity-80 hidden sm:inline">(${escapeHtml(topic.englishName.split(' ')[0])})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectGrammarTopic(id) {
+      appState.selectedGrammarId = id;
+      renderGrammarButtons();
+      renderGrammarDetail();
+    }
+
+    function renderGrammarDetail() {
+      const panel = document.getElementById('grammar-detail-panel');
+      const topics = appState.abhyasData.topics || [];
+      const topic = topics.find(t => t.id === appState.selectedGrammarId) || topics[0];
+      const filterText = (document.getElementById('grammar-search')?.value || '').trim().toLowerCase();
+
+      if (!topic) {
+        panel.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-amber-200 text-center text-stone-500">No grammar topics found.</div>`;
+        return;
+      }
+
+      const filteredRules = (topic.rules || []).filter(r =>
+        !filterText ||
+        r.name.toLowerCase().includes(filterText) ||
+        r.formula.toLowerCase().includes(filterText) ||
+        r.explanation.toLowerCase().includes(filterText)
+      );
+
+      const filteredExamples = (topic.examples || []).filter(ex =>
+        !filterText ||
+        ex.combined.toLowerCase().includes(filterText) ||
+        ex.split.toLowerCase().includes(filterText) ||
+        ex.rule.toLowerCase().includes(filterText)
+      );
+
+      panel.innerHTML = `
+        <!-- Topic Header Card -->
+        <div class="bg-gradient-to-r from-maroon-900 via-maroon-800 to-amber-900 text-white rounded-2xl p-6 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-saffron-500 text-maroon-950">
+              मणिका अभ्यासपुस्तिका • व्याकरणम्
+            </span>
+            ${topic.marksWeightage ? `
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/15 text-amber-200">
+                CBSE Weightage: ${escapeHtml(topic.marksWeightage)}
+              </span>
+            ` : ''}
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold sanskrit-title text-amber-50 mt-2">
+            ${escapeHtml(topic.sanskritName)} — <span class="text-lg sm:text-xl font-medium text-amber-200">${escapeHtml(topic.englishName)}</span>
+          </h2>
+          <p class="text-sm sm:text-base text-amber-100/90 mt-2 sanskrit-title leading-relaxed">
+            ${escapeHtml(topic.overview)}
+          </p>
+        </div>
+
+        <!-- Rules & Formulas Section -->
+        <div class="bg-white rounded-2xl border border-amber-200 shadow-sm p-5 sm:p-6">
+          <h3 class="font-bold text-maroon-900 text-lg sanskrit-title flex items-center gap-2 mb-4">
+            <i class="fa-solid fa-book-bookmark text-saffron-600"></i>
+            <span>नियमाः सूत्राणि च (Rules &amp; Formulas)</span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${filteredRules.map(rule => `
+              <div class="p-4 rounded-2xl bg-amber-50/50 border border-amber-200/90 flex flex-col justify-between gap-2.5">
+                <div>
+                  <h4 class="font-bold text-maroon-900 sanskrit-title text-base">${escapeHtml(rule.name)}</h4>
+                  <div class="mt-2 px-3 py-2 rounded-xl bg-white border border-saffron-300 font-semibold text-xs sm:text-sm text-saffron-800 sanskrit-title">
+                    ${escapeHtml(rule.formula)}
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed sanskrit-title">
+                  ${escapeHtml(rule.explanation)}
+                </p>
+              </div>
+            `).join('') || `<p class="text-sm text-stone-500 col-span-2">No rules match your filter.</p>`}
+          </div>
+        </div>
+
+        <!-- Worked Examples Table -->
+        <div class="bg-white rounded-2xl border border-amber-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 bg-amber-50/80 border-b border-amber-200 flex items-center justify-between">
+            <h3 class="font-bold text-maroon-900 text-lg sanskrit-title flex items-center gap-2">
+              <i class="fa-solid fa-table-list text-saffron-600"></i>
+              <span>उदाहरणानि (Solved Examples)</span>
+            </h3>
+            <span class="text-xs text-stone-500">${filteredExamples.length} Examples</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-stone-100/80 text-xs uppercase tracking-wider text-stone-600 border-b border-stone-200">
+                  <th class="py-3 px-4 font-bold">समस्तपदम् / सन्धियुक्तम् / प्रश्नः</th>
+                  <th class="py-3 px-4 font-bold">विग्रहः / विच्छेदः / उत्तरम्</th>
+                  <th class="py-3 px-4 font-bold">नियमः / भेदः</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-amber-100 text-sm sm:text-base">
+                ${filteredExamples.map(ex => `
+                  <tr class="hover:bg-amber-50/50 transition">
+                    <td class="py-3 px-4 font-bold text-maroon-900 sanskrit-title">${escapeHtml(ex.combined)}</td>
+                    <td class="py-3 px-4 font-medium text-stone-800 sanskrit-title">${escapeHtml(ex.split)}</td>
+                    <td class="py-3 px-4">
+                      <span class="inline-block px-2.5 py-1 rounded-lg bg-saffron-100 text-maroon-900 text-xs font-semibold sanskrit-title">
+                        ${escapeHtml(ex.rule)}
+                      </span>
+                    </td>
+                  </tr>
+                `).join('') || `<tr><td colspan="3" class="py-6 text-center text-sm text-stone-500">No examples match your filter.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Interactive Practice Quiz -->
+        ${(topic.quiz && topic.quiz.length > 0) ? `
+          <div class="bg-white rounded-2xl border-2 border-saffron-300 shadow-sm p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-maroon-900 text-lg sanskrit-title flex items-center gap-2">
+                <i class="fa-solid fa-graduation-cap text-saffron-600"></i>
+                <span>स्वयं परीक्षताम् (Interactive Practice Quiz)</span>
+              </h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                Click an option to check
+              </span>
+            </div>
+
+            <div class="space-y-5">
+              ${topic.quiz.map((q, qIdx) => {
+                const quizKey = `${topic.id}-${qIdx}`;
+                const chosenIdx = appState.quizAnswers[quizKey];
+                const hasAnswered = chosenIdx !== undefined;
+
+                return `
+                  <div class="p-4 rounded-2xl bg-amber-50/40 border border-amber-200">
+                    <p class="font-bold text-maroon-950 sanskrit-text text-base mb-3">
+                      प्र. ${qIdx + 1}: ${escapeHtml(q.question)}
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      ${q.options.map((opt, optIdx) => {
+                        let btnStyle = "bg-white border-stone-300 hover:border-saffron-500 text-stone-800";
+                        let iconHtml = `<span class="w-6 h-6 rounded-full bg-stone-100 text-xs font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + optIdx)}</span>`;
+
+                        if (hasAnswered) {
+                          if (optIdx === q.answerIndex) {
+                            btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-950 font-bold ring-2 ring-emerald-500/20";
+                            iconHtml = `<span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center shrink-0"><i class="fa-solid fa-check"></i></span>`;
+                          } else if (optIdx === chosenIdx) {
+                            btnStyle = "bg-rose-50 border-rose-500 text-rose-950";
+                            iconHtml = `<span class="w-6 h-6 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark"></i></span>`;
+                          }
+                        }
+
+                        return `
+                          <button
+                            onclick="selectQuizOption('${topic.id}', ${qIdx}, ${optIdx})"
+                            class="p-3 rounded-xl border text-left transition flex items-center gap-3 sanskrit-title text-sm sm:text-base ${btnStyle}"
+                          >
+                            ${iconHtml}
+                            <span>${escapeHtml(opt)}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+
+                    ${hasAnswered ? `
+                      <div class="mt-3 p-3 rounded-xl text-xs sm:text-sm sanskrit-title ${
+                        chosenIdx === q.answerIndex
+                          ? 'bg-emerald-100/80 text-emerald-900 border border-emerald-300'
+                          : 'bg-amber-100/80 text-maroon-900 border border-amber-300'
+                      }">
+                        <strong>${chosenIdx === q.answerIndex ? 'साधु! (Correct):' : 'स्पष्टीकरणम् (Explanation):'}</strong>
+                        ${escapeHtml(q.explanation)}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function selectQuizOption(topicId, qIdx, optIdx) {
+      appState.quizAnswers[`${topicId}-${qIdx}`] = optIdx;
+      renderGrammarDetail();
+    }
+
+    // =========================================================================
+    // GITHUB MODAL & JSON DOWNLOAD HELPERS
+    // =========================================================================
+    function openGithubModal() {
+      document.getElementById('input-textbook-url').value = localStorage.getItem(STORAGE_KEYS.TEXTBOOK_URL) || '';
+      document.getElementById('input-abhyas-url').value = localStorage.getItem(STORAGE_KEYS.ABHYAS_URL) || '';
+      document.getElementById('github-modal').classList.remove('hidden');
+    }
+
+    function closeGithubModal() {
+      document.getElementById('github-modal').classList.add('hidden');
+    }
+
+    async function saveAndFetchGithubUrls() {
+      const textbookUrl = document.getElementById('input-textbook-url').value.trim();
+      const abhyasUrl = document.getElementById('input-abhyas-url').value.trim();
+
+      localStorage.setItem(STORAGE_KEYS.TEXTBOOK_URL, textbookUrl);
+      localStorage.setItem(STORAGE_KEYS.ABHYAS_URL, abhyasUrl);
+
+      closeGithubModal();
+      await loadDataFromGithub(textbookUrl, abhyasUrl, false);
+    }
+
+    function resetToDefaultData() {
+      localStorage.removeItem(STORAGE_KEYS.TEXTBOOK_URL);
+      localStorage.removeItem(STORAGE_KEYS.ABHYAS_URL);
+      document.getElementById('input-textbook-url').value = '';
+      document.getElementById('input-abhyas-url').value = '';
+
+      appState.textbookData = DEFAULT_TEXTBOOK_DATA;
+      appState.abhyasData = DEFAULT_ABHYAS_DATA;
+      appState.selectedChapterId = DEFAULT_TEXTBOOK_DATA.chapters[0].id;
+      appState.selectedGrammarId = DEFAULT_ABHYAS_DATA.topics[0].id;
+      appState.isCustomGithubSource = false;
+
+      updateDataSourceBadge();
+      renderAll();
+      closeGithubModal();
+      showToast("Reset to built-in CBSE Class 10 Manika syllabus data.", "info");
+    }
+
+    /**
+     * Triggers a browser download of the clean JSON files so the user can upload them directly to GitHub
+     */
+    function downloadTemplateJSON(type) {
+      const dataObj = type === 'textbook' ? appState.textbookData : appState.abhyasData;
+      const filename = type === 'textbook' ? 'manika_textbook.json' : 'abhyas_pustika.json';
+
+      const jsonStr = JSON.stringify(dataObj, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast(`Downloaded ${filename}! Upload it to GitHub and paste its Raw URL.`, "success");
+    }
+
+    // =========================================================================
+    // FONT SCALING & UTILITY FUNCTIONS
+    // =========================================================================
+    function adjustFontSize(delta) {
+      const next = Math.min(1.5, Math.max(0.8, Math.round((appState.fontScale + delta) * 10) / 10));
+      appState.fontScale = next;
+      localStorage.setItem(STORAGE_KEYS.FONT_SCALE, String(next));
+      applyFontScale();
+    }
+
+    function applyFontScale() {
+      document.documentElement.style.setProperty('--sanskrit-scale', appState.fontScale);
+      const label = document.getElementById('font-scale-label');
+      if (label) label.textContent = `${Math.round(appState.fontScale * 100)}%`;
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const colors = {
+        success: 'bg-emerald-900 border-emerald-500 text-emerald-50',
+        error: 'bg-rose-900 border-rose-500 text-rose-50',
+        info: 'bg-maroon-900 border-saffron-500 text-amber-50'
+      };
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium max-w-sm animate-fade ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
