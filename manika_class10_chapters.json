@@ -1,0 +1,897 @@
+{
+  "book_title": "मणिका — द्वितीयो भागः (Manika - Part II)",
+  "class": "10",
+  "subject": "Sanskrit (Communicative - Code 119)",
+  "board": "CBSE",
+  "edition": "Revised Edition 2023",
+  "invocation": {
+    "title": "समानमस्तु वो मनः",
+    "source": "ऋग्वेदः",
+    "verses": [
+      "सङ्गच्छध्वं संवदध्वं सं वो मनांसि जानताम् । देवा भागं यथा पूर्वे सञ्जानाना उपासते ॥ १ ॥",
+      "समानो मन्त्रः समितिः समानी, समानं मनः सह चित्तमेषाम् । समानं मन्त्रमभिमन्त्रये वः, समानेन वो हविषा जुहोमि ॥ २ ॥",
+      "समानी व आकूतिः, समाना हृदयानि वः । समानमस्तु वो मनो, यथा वः सुसहासति ॥ ३ ॥"
+    ]
+  },
+  "chapters": [
+    {
+      "chapter_number": 1,
+      "sanskrit_number": "प्रथमः पाठः",
+      "title": "वाङ्मयं तपः",
+      "pages": "3-15",
+      "theme": "Importance of speech, learning, and disciplined study (Padyam / Verses)",
+      "intro_dialogue": "आचार्यः - प्रियच्छात्राः ! पठिताः अस्माभिः ऋग्वेदस्य मन्त्राः । ज्ञायते किम् ऋग्वेदस्तु विश्वसाहित्ये आदिमः आलेखः । सार्वकालिकाः सार्वभौमिकाः च अस्य उपदेशाः । छात्राः - आम् ! तथैव कथितं सङ्गच्छध्वं संवदध्वम् । सुमेधा - अहं वदानि। वाण्येका समलङ्करोति पुरुषं या संस्कृता धार्यते । आचार्यः - शोभनम् । विद्यावतां वाचि सरस्वती विराजते। इदमेव शिक्षयति अयं पाठः वाङ्मयं तपः ।",
+      "content_sections": [
+        {
+          "type": "shloka",
+          "number": 1,
+          "sanskrit": "शारदाम्भोजवदना वदनाम्बुजे ।\nसर्वदा सर्वदाऽस्माकं सन्निधिं सन्निधिं क्रियात् ॥ 1 ॥",
+          "anvaya": "शारद-अम्भोज-वदना सर्वदा शारदा अस्माकम् वदन-अम्बुजे सर्वदा सत् निधिम् सन्निधिम् क्रियात् ।",
+          "hindi_translation": "शरद ऋतु के कमल के समान मुख वाली और सब कुछ देने वाली देवी सरस्वती सदैव हमारे मुख-कमल में श्रेष्ठ निधि के रूप में निवास करें।",
+          "english_translation": "May Goddess Saraswati, whose face is like an autumnal lotus and who bestows everything, always abide in our lotus-like mouths as an auspicious treasure."
+        },
+        {
+          "type": "shloka",
+          "number": 2,
+          "sanskrit": "अपूर्वः कोऽपि कोशोऽयं विद्यते तव भारति !\nव्ययतो वृद्धिमायाति क्षयमायाति सञ्चयात् ॥ 2 ॥",
+          "anvaya": "भारति ! तव अयम् कोशः कः अपि अपूर्वः विद्यते । व्ययतः वृद्धिम् आयाति सञ्चयात् च क्षयम् आयाति ।",
+          "hindi_translation": "हे देवी सरस्वती! तुम्हारा यह (विद्या रूपी) खजाना कोई अनोखा ही है, जो खर्च करने से बढ़ता है और संचय करने से घटता है।",
+          "english_translation": "O Goddess Saraswati! This treasure of yours (knowledge) is truly extraordinary—it increases when spent (shared) and diminishes when hoarded."
+        },
+        {
+          "type": "shloka",
+          "number": 3,
+          "sanskrit": "नास्ति विद्यासमं चक्षुः नास्ति सत्यसमं तपः ।\nनास्ति रागसमं दुःखं नास्ति त्यागसमं सुखम् ॥ 3 ॥",
+          "anvaya": "विद्यासमम् चक्षुः न अस्ति, सत्यसमम् तपः न अस्ति। रागसमम् दुःखम् न अस्ति, त्यागसमम् सुखम् न अस्ति।",
+          "hindi_translation": "विद्या के समान कोई नेत्र नहीं है, सत्य के समान कोई तपस्या नहीं है, मोह (आसक्ति) के समान कोई दुःख नहीं है और त्याग के समान कोई सुख नहीं है।",
+          "english_translation": "There is no eye equal to knowledge, no penance equal to truth, no sorrow equal to attachment, and no happiness equal to renunciation."
+        },
+        {
+          "type": "shloka",
+          "number": 4,
+          "sanskrit": "न तथा शीतलसलिलं न चन्दनरसो न शीतला छाया।\nप्रह्लादयति च पुरुषं यथा मधुरभाषिणी वाणी ॥ 4 ॥",
+          "anvaya": "यथा मधुरभाषिणी वाणी पुरुषम् प्रह्लादयति तथा शीतल-सलिलम् न, चन्दनरसः न, शीतला छाया च न (प्रह्लादयति) ।",
+          "hindi_translation": "मनुष्य को न तो ठंडा जल, न चंदन का लेप और न ही शीतल छाया उतना आनंदित करती है, जितना कि मधुर बोलने वाली वाणी आनंदित करती है।",
+          "english_translation": "Neither cool water, nor sandalwood paste, nor cool shade delights a person as much as sweet-spoken speech does."
+        },
+        {
+          "type": "shloka",
+          "number": 5,
+          "sanskrit": "शुश्रूषा श्रवणं चैव ग्रहणं धारणं तथा।\nऊहापोहार्थविज्ञानं तत्त्वज्ञानं च धीगुणाः ॥ 5 ॥",
+          "anvaya": "शुश्रूषा, श्रवणम् च एव, ग्रहणम् तथा धारणम्, ऊह-अपोह-अर्थविज्ञानम्, तत्त्वज्ञानम् च धीगुणाः (सन्ति)।",
+          "hindi_translation": "सुनने की इच्छा, ध्यानपूर्वक सुनना, ग्रहण करना, धारण करना (याद रखना), पक्ष-विपक्ष में तर्क करना, अर्थ का ज्ञान और तत्त्वज्ञान—ये बुद्धि के गुण हैं।",
+          "english_translation": "Desire to listen, attentive listening, grasping, retention, reasoning for and against, comprehension of meaning, and realization of truth—these are the qualities of intellect."
+        },
+        {
+          "type": "shloka",
+          "number": 6,
+          "sanskrit": "माधुर्यमक्षरव्यक्तिः पदच्छेदस्तु सुस्वरः ।\nधैर्यं लयसमर्थं च षडेते पाठका गुणाः ॥ 6 ॥",
+          "anvaya": "माधुर्यम्, अक्षरव्यक्तिः, पदच्छेदः तु सुस्वरः धैर्यम् लयसमर्थम् च एते षट् पाठकाः गुणाः (सन्ति)।",
+          "hindi_translation": "मधुरता, वर्णों का स्पष्ट उच्चारण, शब्दों को अलग-अलग बोलना, सुंदर स्वर, धैर्य और लय (उचित गति) का सामर्थ्य—ये छह पाठक के गुण हैं।",
+          "english_translation": "Sweetness, clear articulation of syllables, proper separation of words, melodious tone, composure, and sense of rhythm—these six are the qualities of a good reader."
+        },
+        {
+          "type": "shloka",
+          "number": 7,
+          "sanskrit": "आचार्यात्पादमादत्ते पादं शिष्यः स्वमेधया ।\nकालेन पादमादत्ते पादं सब्रह्मचारिभिः ॥ 7 ॥",
+          "anvaya": "शिष्यः आचार्यात् पादम् आदत्ते। (शिष्यः) स्वमेधया पादम् (आदत्ते), (शिष्यः) कालेन पादम् आदत्ते, (शिष्यः) सब्रह्मचारिभिः पादम् आदत्ते।",
+          "hindi_translation": "शिष्य विद्या का एक चौथाई भाग गुरु से प्राप्त करता है, एक चौथाई अपनी बुद्धि से, एक चौथाई समय के साथ अनुभव से और एक चौथाई अपने सहपाठियों से प्राप्त करता है।",
+          "english_translation": "A student acquires one-fourth of knowledge from the teacher, one-fourth through own intellect, one-fourth over time, and one-fourth from fellow students."
+        },
+        {
+          "type": "shloka",
+          "number": 8,
+          "sanskrit": "अनुद्वेगकरं वाक्यं सत्यं प्रियहितं च यत् ।\nस्वाध्यायाभ्यसनं चैव वाङ्मयं तप उच्यते ॥ 8 ॥",
+          "anvaya": "यत् वाक्यम् अनुद्वेगकरम् सत्यम् प्रियहितम् च (तथा) स्वाध्याय-अभ्यसनम् च एव वाङ्मयम् तपः उच्यते।।",
+          "hindi_translation": "जो वचन उद्वेग (व्याकुलता) न उत्पन्न करने वाला हो, सत्य, प्रिय और हितकारी हो, तथा स्वाध्याय और अभ्यास करना—यही वाणी का तप कहा जाता है।",
+          "english_translation": "Speech that causes no agitation, is truthful, pleasant, and beneficial, along with regular self-study and recitation, is called the austerity of speech."
+        }
+      ],
+      "sandhi_examples": [
+        {
+          "word": "शारदाम्भोजवदना",
+          "split": "शारद + अम्भोजवदना"
+        },
+        {
+          "word": "कोशोऽयम्",
+          "split": "कोशः + अयम्"
+        },
+        {
+          "word": "सञ्चयात्",
+          "split": "सम् + चयात्"
+        },
+        {
+          "word": "ऊहापोहार्थविज्ञानम्",
+          "split": "ऊह + अपोह + अर्थविज्ञानम्"
+        },
+        {
+          "word": "वाङ्मयम्",
+          "split": "वाक् + मयम्"
+        },
+        {
+          "word": "षडेते",
+          "split": "षट् + एते"
+        }
+      ],
+      "samasa_examples": [
+        {
+          "compound": "अक्षरव्यक्तिः",
+          "vigraha": "अक्षराणां व्यक्तिः",
+          "type": "षष्ठी तत्पुरुषः"
+        },
+        {
+          "compound": "अनुद्वेगकरम्",
+          "vigraha": "न उद्वेगकरम्",
+          "type": "नञ् तत्पुरुषः"
+        },
+        {
+          "compound": "प्रियहितम्",
+          "vigraha": "प्रियं च तत् हितं च",
+          "type": "कर्मधारयः / द्वन्द्वः"
+        },
+        {
+          "compound": "वदनाम्बुजे",
+          "vigraha": "वदनम् एव अम्बुजम्, तस्मिन्",
+          "type": "कर्मधारयः"
+        },
+        {
+          "compound": "शारदाम्भोजवदना",
+          "vigraha": "शारदाम्भोजम् इव वदनं यस्याः सा",
+          "type": "बहुव्रीहिः"
+        },
+        {
+          "compound": "स्वाध्यायाभ्यसनम्",
+          "vigraha": "स्वाध्यायः च अभ्यसनं च",
+          "type": "द्वन्द्वः"
+        }
+      ]
+    },
+    {
+      "chapter_number": 2,
+      "sanskrit_number": "द्वितीयः पाठः",
+      "title": "नास्ति त्यागसमं सुखम्",
+      "pages": "16-26",
+      "theme": "Selfless sacrifice and charity — Story of King Shibi from Jatakamala (Gadyam / Prose)",
+      "content_sections": [
+        {
+          "type": "prose",
+          "number": 1,
+          "sanskrit": "अथ एकदा भगवान् बोधिसत्त्वः बहुजन्मार्जितपुण्यफलैः शिवीनां राजा अभवत्। स बाल्यात् एव वृद्धोपसेवी, विनयशीलः, शास्त्रपारङ्गतः च आसीत्। जनकल्याणकर्मसु रतः असौ पुत्रवत् प्रजाः पालयति स्म। कारुण्य-औदार्यादिसद्गुणोपेतः स नगरस्य समन्ततः धन-धान्यसमृद्धाः दानशालाः अकारयत्। तत्र अर्थिनां समूहः अन्न-पान-वसन-रजत-सुवर्णादिकानि अभीष्टानि वस्तूनि प्राप्य सन्तुष्टः अभवत्। राज्ञः दानशीलताम् आकर्ण्य देशान्तरेभ्योऽपि जनाः तं देशम् आयान्ति स्म।",
+          "hindi_translation": "एक बार भगवान बोधिसत्त्व अनेक जन्मों में अर्जित पुण्य के फलों से शिवि देश के राजा हुए। वे बचपन से ही वृद्धों की सेवा करने वाले, विनयशील और शास्त्रों में पारंगत थे। जनकल्याण के कार्यों में लगे हुए वे पुत्र के समान प्रजा का पालन करते थे। करुणा और उदारता आदि सद्गुणों से युक्त उन्होंने नगर के चारों ओर धन-धान्य से समृद्ध दानशालाएँ बनवाईं। वहाँ याचकों का समूह अन्न, जल, वस्त्र, चाँदी और सोना आदि इच्छित वस्तुएँ पाकर संतुष्ट होता था। राजा की दानशीलता सुनकर दूसरे देशों से भी लोग उस देश में आते थे।",
+          "english_translation": "Once, Lord Bodhisattva became the king of the Shibis through merits earned over many births. From childhood, he served elders, was humble, and well-versed in scriptures. Devoted to public welfare, he protected his subjects like his own children. Endowed with compassion and generosity, he built charity halls filled with wealth and grain all around the city, where supplicants received desired items and went away satisfied."
+        },
+        {
+          "type": "prose",
+          "number": 2,
+          "sanskrit": "राज्ञि एवं विचारयति सति तस्य दानशीलतां परीक्षितुं देवाधिपतिः शक्रः नेत्रहीनयाचकस्य रूपं धारयित्वा तत्पुरतः अवदत्-हे राजन् ! भवतः दानवीरताम् आकर्ण्य आशान्वितः भवत्समीपम् आगतोऽस्मि । देव ! रवि-शशि-तारा-मण्डलभूषितं जगत् एतत् कथमिव पश्येयं चक्षुर्हीनः । राजा उवाच - भगवन् ! भवन्मनोरथं पूरयित्वा आत्मानम् अनुगृहीतं कर्तुम् इच्छामि। आदिश्यतां किं करवाणि ? विप्रः अकथयत् - यदि भवान् प्रीतः, तदा त्वत्तः एकस्य चक्षुषः दानम् इच्छामि येन मम लोकयात्रा निर्बाधा भवेत्।",
+          "hindi_translation": "राजा के ऐसा विचार करने पर उनकी दानशीलता की परीक्षा लेने के लिए देवराज इन्द्र नेत्रहीन याचक का रूप धारण करके उनके सामने बोले—हे राजन्! आपकी दानवीरता सुनकर आशा के साथ आपके पास आया हूँ। नेत्रहीन मैं सूर्य, चन्द्र और तारों से सुशोभित इस संसार को कैसे देखूँ? राजा ने कहा—भगवन्! आपकी इच्छा पूरी करके मैं स्वयं को अनुगृहीत करना चाहता हूँ। आज्ञा दें, क्या करूँ? ब्राह्मण ने कहा—यदि आप प्रसन्न हैं, तो आपसे एक आँख का दान चाहता हूँ जिससे मेरी जीवन-यात्रा निर्बाध हो जाए।",
+          "english_translation": "While the king was thinking thus, Indra, the king of gods, took the form of a blind beggar to test his generosity and said, 'O King! Hearing of your charity, I have come hopeful. Being blind, how can I see this world adorned with sun, moon, and stars?' The king replied, 'I wish to oblige myself by fulfilling your desire.' The Brahmin asked for the donation of one eye."
+        },
+        {
+          "type": "prose",
+          "number": 3,
+          "sanskrit": "इति विचार्य राजा अभाषत—'भो मित्र ! किमेकेन चक्षुषा, अहं भवते चक्षुर्द्वयमेव प्रयच्छामि इति।' अस्य याच्ञा वृथा मा अस्तु इत्युक्त्वा स राजा वैद्योक्तविधिना नीलोत्पलम् इव एकं चक्षुः शनैः अक्षतम् उत्पाट्य प्रीत्या याचकाय समर्पितवान्। सः अपि तत् नेत्रं यथास्थानम् अस्थापयत्। ततो महीपालः द्वितीयं नेत्रमपि शनैः निष्कास्य तस्मै अयच्छत्। कतिपयैः दिनैः व्रणविरोपणे जाते एकदा राजा सरोवरस्य समीपे विहरति स्म। तदा तस्य पुरतः पुनः देवराजः शक्रः उपस्थितः भूत्वा वरम् अयच्छत्—तस्य प्रथमम् एकं चक्षुः प्रतिष्ठितम् अभवत् ततः द्वितीयमपि।",
+          "hindi_translation": "ऐसा सोचकर राजा ने कहा—'हे मित्र! एक आँख से क्या होगा, मैं आपको दोनों ही आँखें देता हूँ।' इसकी याचना व्यर्थ न हो, ऐसा कहकर राजा ने वैद्य द्वारा बताई विधि से नीलकमल के समान एक आँख को धीरे से बिना क्षति पहुँचाए निकालकर प्रेमपूर्वक याचक को समर्पित कर दिया, और दूसरी आँख भी निकालकर दे दी। कुछ दिनों बाद घाव भरने पर जब राजा सरोवर के पास विहार कर रहे थे, तब पुनः देवराज इन्द्र प्रकट हुए और उनके सत्य व पुण्यबल के प्रभाव से उनकी दोनों आँखें पुनः स्थापित हो गईं तथा दूर तक देखने का वरदान मिला।",
+          "english_translation": "Thinking thus, the king said, 'Friend, why just one eye? I give you both eyes.' Using a physician's method, he gently extracted both eyes intact like blue lotuses and donated them joyfully. Days later, when his wounds healed, Indra reappeared before him, praised his spirit of sacrifice, restored both of his eyes, and granted him vision up to a hundred yojanas and beyond mountains."
+        }
+      ],
+      "sandhi_examples": [
+        {
+          "word": "औदार्यादिसद्गुणोपेतः",
+          "split": "औदार्य + आदि + सत् + गुण + उपेतः"
+        },
+        {
+          "word": "चक्षुर्हीनः",
+          "split": "चक्षुः + हीनः"
+        },
+        {
+          "word": "शक्रोऽहम्",
+          "split": "शक्रः + अहम्"
+        },
+        {
+          "word": "तदुच्यताम्",
+          "split": "तत् + उच्यताम्"
+        },
+        {
+          "word": "प्रत्यारोपणाय",
+          "split": "प्रति + आरोपणाय"
+        }
+      ],
+      "samasa_examples": [
+        {
+          "compound": "नीलोत्पलम्",
+          "vigraha": "नीलं च तत् उत्पलम्",
+          "type": "कर्मधारयः"
+        },
+        {
+          "compound": "लोकयात्रा",
+          "vigraha": "लोकस्य यात्रा",
+          "type": "षष्ठी तत्पुरुषः"
+        },
+        {
+          "compound": "निर्बाधा",
+          "vigraha": "निर्गता बाधा यस्याः सा",
+          "type": "बहुव्रीहिः"
+        },
+        {
+          "compound": "विनयशीलः",
+          "vigraha": "विनयः शीलं यस्य सः",
+          "type": "बहुव्रीहिः"
+        }
+      ]
+    },
+    {
+      "chapter_number": 3,
+      "sanskrit_number": "तृतीयः पाठः",
+      "title": "रमणीया हि सृष्टिः एषा",
+      "pages": "27-39",
+      "theme": "Environmental harmony, mutual respect, and unity in diversity (Natyam / Drama)",
+      "content_sections": [
+        {
+          "type": "drama",
+          "number": 1,
+          "sanskrit": "राजहंसः - अये ! किन्नु खलु सरस्तीरे विहरति मयि केनापि कर्कशैः 'का का' शब्दैः वातावरणम् आकुलीक्रियते ?\nराजहंसी - भर्तः ! काकात् अन्यः को भवितुमर्हति ? अस्य वर्णः अपि कृष्णः, कर्म अपि कृष्णम्।\nकाकः - (प्रविश्य, सक्रोधम्) आः ! किम् उक्तवती भवती ? यदि अहं कृष्णवर्णः तर्हि श्रीरामस्य वर्णः कीदृशः ? श्रीवासुदेवस्य वर्णः कीदृशः ? मुग्धे ! अहं तु अतीव कर्तव्यपरायणः । प्रभाते 'का-का' ध्वनिना सुप्तान् प्रबोधयामि कर्मसु च विनियोजयामि।",
+          "hindi_translation": "राजहंस—अरे! सरोवर के किनारे मेरे विहार करते समय किसके द्वारा कठोर 'काँव-काँव' शब्दों से वातावरण को व्याकुल किया जा रहा है? राजहंसी—स्वामी! कौवे के अलावा और कौन हो सकता है? इसका रंग भी काला है और कर्म भी काला। कौवा—(क्रोधपूर्वक प्रवेश करके) अरे! आपने क्या कहा? यदि मैं काले रंग का हूँ तो श्रीराम और श्रीकृष्ण का रंग कैसा है? मैं तो अत्यंत कर्तव्यनिष्ठ हूँ और सुबह सोए हुओं को जगाकर काम में लगाता हूँ।",
+          "english_translation": "Swan: Who is disturbing the atmosphere with harsh cawing while I stroll by the lake? Swan-hen: Who else but the crow, black in color and deed! Crow (entering angrily): If I am black, what is the complexion of Lord Rama or Krishna? I am dutiful and awaken sleeping people at dawn."
+        },
+        {
+          "type": "drama",
+          "number": 2,
+          "sanskrit": "बकः - वस्तुतः अहमेव शीतले जले बहुकालपर्यन्तम् अविचलं ध्यानमग्नः 'स्थितप्रज्ञ' इव तिष्ठामि । दुग्धधवला मे पक्षाः ।\nमयूरः - (प्रविश्य साट्टहासम्) को न जानाति तव ध्यानावस्थाम् ? मौनं धृत्वा वराकान् मीनान् छलेन अधिगृह्य क्रूरतया भक्षयसि। मम नृत्यं तु प्रकृतेः आराधना । विधात्रा एव अहं पक्षिराजः कृतः ।\nकोकिलः - रे मयूर ! अलम् अतिविकत्थनेन । वसन्तसमये प्राप्ते काकः काकः पिकः पिकः ।",
+          "hindi_translation": "बगुला—वास्तव में मैं ही शीतल जल में लंबे समय तक स्थिर ध्यानमग्न होकर 'स्थितप्रज्ञ' की तरह खड़ा रहता हूँ। मोर—(हँसते हुए) तुम्हारी ध्यान-अवस्था को कौन नहीं जानता? मौन धारण करके बेचारी मछलियों को छल से पकड़कर क्रूरता से खाते हो। मेरा नृत्य तो प्रकृति की आराधना है। विधाता ने ही मुझे पक्षिराज बनाया है। कोयल—अरे मोर! अधिक आत्मप्रशंसा मत करो। वसंत ऋतु आने पर कौवा कौवा होता है और कोयल कोयल।",
+          "english_translation": "Crane: I stand motionless in cold water like a steady-minded sage. Peacock: Everyone knows your meditation—you deceitfully catch and eat poor fish! My dance is worship of nature; Brahma made me king of birds. Cuckoo: Stop boasting! When spring arrives, a crow is revealed as a crow and a cuckoo as a cuckoo."
+        },
+        {
+          "type": "drama",
+          "number": 3,
+          "sanskrit": "प्रकृतिः - (सस्नेहम्) अलम् अलं मिथः कलहेन। अहं प्रकृतिः एव युष्माकं जननी। यूयं सर्वे एव मम प्रियाः । सर्वेषामेव महत्त्वं विद्यते यथासमयम् । सर्वैः एव मे शोभा। मिलित्वा एव मोदध्वं जीवनं च रसमयं कुरुध्वम् ।\nसर्वे मिलित्वा गायन्ति - अधुना रमणीया हि सृष्टिरेषा जगत्पतेः । जीवाः सर्वेऽत्र मोदन्तां भावयन्तः परस्परम् ॥",
+          "hindi_translation": "प्रकृति माता—(स्नेहपूर्वक) आपस में झगड़ा मत करो। मैं प्रकृति ही तुम सबकी माता हूँ। तुम सभी मुझे प्रिय हो। समय के अनुसार सभी का महत्त्व है और तुम सभी से मेरी शोभा है। मिलकर प्रसन्न रहो और जीवन को आनंदमय बनाओ। सभी मिलकर गाते हैं—जगत्पति की यह सृष्टि निश्चय ही रमणीय है; यहाँ सभी प्राणी परस्पर सद्भावना रखते हुए आनंदित रहें।",
+          "english_translation": "Mother Nature: Enough of mutual quarreling! I, Nature, am mother to you all, and all of you are dear to me. Everyone has importance at the right time. Live together in joy. All sing together: Truly delightful is this creation of the Lord; may all creatures rejoice here cherishing one another."
+        }
+      ],
+      "sandhi_examples": [
+        {
+          "word": "सरस्तीरम्",
+          "split": "सरः + तीरम्"
+        },
+        {
+          "word": "जागरूकोऽहम्",
+          "split": "जागरूकः + अहम्"
+        },
+        {
+          "word": "एकैकपक्षे",
+          "split": "एक + एकपक्षे"
+        },
+        {
+          "word": "वर्षौं",
+          "split": "वर्षा + ऋतौ"
+        },
+        {
+          "word": "सृष्टिरेषा",
+          "split": "सृष्टिः + एषा"
+        }
+      ],
+      "samasa_examples": [
+        {
+          "compound": "नीरक्षीरविवेके",
+          "vigraha": "नीरं च क्षीरं च तयोः विवेकः",
+          "type": "द्वन्द्वः / षष्ठी तत्पुरुषः"
+        },
+        {
+          "compound": "स्थितप्रज्ञः",
+          "vigraha": "स्थिता प्रज्ञा यस्य सः",
+          "type": "बहुव्रीहिः"
+        },
+        {
+          "compound": "यथासमयम्",
+          "vigraha": "समयम् अनतिक्रम्य",
+          "type": "अव्ययीभावः"
+        },
+        {
+          "compound": "सक्रोधम्",
+          "vigraha": "क्रोधेन सहितम्",
+          "type": "अव्ययीभावः"
+        }
+      ]
+    },
+    {
+      "chapter_number": 4,
+      "sanskrit_number": "चतुर्थः पाठः",
+      "title": "आज्ञा गुरूणां हि अविचारणीया",
+      "pages": "40-54",
+      "theme": "Heeding the wise counsel of elders — Story from Panchatantra (Gadyam / Prose)",
+      "content_sections": [
+        {
+          "type": "prose",
+          "number": 1,
+          "sanskrit": "कस्मिंश्चित् नगरे चन्द्रो नाम भूपतिः प्रतिवसति स्म । तस्य पुत्राः वानरक्रीडारताः वानरयूथं नित्यमेव विविधैः भोज्यपदार्थेः पुष्टिं नयन्ति स्म। तस्मिन् राजगृहे बालवाहनयोग्यं मेषयूथम् आसीत्। तेषां मेषाणां मध्ये एको मेषः जिह्वालोलुपतया अहर्निशं महानसं प्रविश्य यत् पश्यति तद् भक्षयति। ते च सूपकाराः यत्किञ्चित् काष्ठं, मृण्मयं भाजनं कांस्यताम्रपात्रं वा पश्यन्ति तेन तम् आशु ताडयन्ति स्म।",
+          "hindi_translation": "किसी नगर में चन्द्र नामक राजा रहता था। वानरों के खेल में रुचि रखने वाले उसके पुत्र वानरों के झुंड को प्रतिदिन विभिन्न खाद्य पदार्थों से पुष्ट करते थे। उस राजभवन में बच्चों की सवारी के योग्य भेड़ों का झुंड भी था। उन भेड़ों में से एक भेड़ जीभ के लालच से दिन-रात रसोईघर में घुसकर जो देखता था, खा जाता था, और रसोइए जो भी लकड़ी या बर्तन देखते थे उससे उसे तुरंत मारते थे।",
+          "english_translation": "In a certain city lived a king named Chandra. His sons loved playing with monkeys and fed them daily. In the palace also lived a flock of rams for the children to ride. One greedy ram would sneak into the kitchen day and night to eat whatever it saw, and the cooks would beat it with sticks or utensils."
+        },
+        {
+          "type": "prose",
+          "number": 2,
+          "sanskrit": "मेषस्य सूपकाराणां च कलहम् अवेक्ष्य नीतिविदाम् अग्रणीः वानरयूथपतिः अचिन्तयत्-'एतेषां कलहो न वानराणां हिताय।' स यूथपः सर्वान् कपीन् आहूय रहसि अवदत्—तदेतद् राजभवनं परित्यज्य वनं गच्छामः । तस्य वचनम् अश्रद्धेयं मत्वा मदोद्धताः कपयः प्रहस्य अवदन्—'न वयं स्वर्गसमानोपभोगान् विहाय अटव्यां क्षार-तिक्त-कषाय-कटु-रूक्षफलानि भक्षयिष्यामः।' तच्छ्रुत्वा साश्रुनयनो यूथपतिः वनं गतः ।",
+          "hindi_translation": "भेड़ और रसोइयों के झगड़े को देखकर नीतिज्ञों में अग्रणी वानर-सेनापति ने सोचा—'इनका झगड़ा वानरों के हित में नहीं है।' उसने सभी वानरों को बुलाकर एकांत में कहा कि इस राजभवन को छोड़कर वन में चलते हैं। उसकी बात को अविश्वसनीय मानकर घमंडी वानर हँसकर बोले—'हम स्वर्ग के समान सुखों को छोड़कर जंगल में कसैले-कड़वे फल नहीं खाएँगे।' यह सुनकर सजल नेत्रों वाला यूथपति अकेला वन चला गया।",
+          "english_translation": "Seeing the constant quarrel between the ram and the cooks, the wise monkey chief foresaw disaster and urged the troop to leave the palace for the forest. Arrogant and addicted to royal delicacies, the monkeys mocked his advice, so the tearful chief departed for the forest alone."
+        },
+        {
+          "type": "prose",
+          "number": 3,
+          "sanskrit": "अन्यस्मिन् अहनि स मेषो महानसं प्रविष्टः सूपकारेण अर्धज्वलितकाष्ठेन ताडितः। ऊर्णाप्रचुरः मेषः वह्निना जाज्वल्यमानशरीरः निकटस्थाम् अश्वशालां प्रविशति । अश्वाः दग्धाः । तदा राजवैद्यः प्रोवाच—'कपीनां मेदसा दोषो वह्निदाहसमुद्भवः । अश्वानां नाशमभ्येति तमः सूर्योदये यथा ॥' राजादेशं श्रुत्वा सर्वे भयत्रस्ताः कपयः अचिन्तयन्—'हा ! हताः वयम् । अवधीरिताः अस्माभिः गुरुजनोपदेशाः ।'",
+          "hindi_translation": "दूसरे दिन रसोईघर में घुसे उस भेड़ को रसोइए ने अधजली लकड़ी से मारा। घने ऊन वाला जलता हुआ भेड़ पास के अस्तबल में घुस गया जिससे घोड़े जल गए। तब राजवैद्य ने कहा कि वानरों की चर्बी से घोड़ों के जलने का घाव ठीक हो सकता है। राजा का आदेश सुनकर भयभीत वानरों ने सोचा—'हाय! हम मारे गए, हमने अपने गुरुजन के उपदेश की अवहेलना की।'",
+          "english_translation": "Another day, a cook struck the ram with a half-burnt log. Its thick wool caught fire, and the burning ram ran into the royal stable, severely burning the horses. The royal physician prescribed monkey fat to heal the burns. Hearing the king's order, the terrified monkeys lamented ignoring their elder's warning."
+        }
+      ],
+      "sandhi_examples": [
+        {
+          "word": "चन्द्रो नाम",
+          "split": "चन्द्रः + नाम"
+        },
+        {
+          "word": "तदेतद्",
+          "split": "तत् + एतद्"
+        },
+        {
+          "word": "मदोद्धताः",
+          "split": "मद + उद्धताः"
+        },
+        {
+          "word": "तच्छ्रुत्वा",
+          "split": "तत् + श्रुत्वा"
+        },
+        {
+          "word": "यथोचितम्",
+          "split": "यथा + उचितम्"
+        }
+      ],
+      "samasa_examples": [
+        {
+          "compound": "अहर्निशम्",
+          "vigraha": "अहः च निशा च, तयोः समाहारः",
+          "type": "समाहार द्वन्द्वः"
+        },
+        {
+          "compound": "महानसम्",
+          "vigraha": "महत् च तत् अनः",
+          "type": "कर्मधारयः"
+        },
+        {
+          "compound": "राजादेशम्",
+          "vigraha": "राज्ञः आदेशः, तम्",
+          "type": "षष्ठी तत्पुरुषः"
+        },
+        {
+          "compound": "साश्रुनयनः",
+          "vigraha": "साश्रुणी नयने यस्य सः",
+          "type": "बहुव्रीहिः"
+        }
+      ]
+    },
+    {
+      "chapter_number": 5,
+      "sanskrit_number": "पञ्चमः पाठः",
+      "title": "अभ्यासवशगं मनः",
+      "pages": "55-68",
+      "theme": "Mastering the restless mind through practice and detachment — Shrimad Bhagavad Gita Ch. 3 & 6 (Padyam)",
+      "content_sections": [
+        {
+          "type": "shloka",
+          "number": 1,
+          "sanskrit": "अर्जुन उवाच— अथ केन प्रयुक्तोऽयं पापं चरति पूरुषः । अनिच्छन्नपि वाष्र्णेय बलादिव नियोजितः ॥ 1 ॥",
+          "anvaya": "वाष्र्णेय ! अथ केन प्रयुक्तः अयम् पूरुषः अनिच्छन् अपि बलात् नियोजितः इव पापम् चरति ।",
+          "hindi_translation": "अर्जुन बोले—हे श्रीकृष्ण! यह मनुष्य न चाहते हुए भी बलपूर्वक लगाए हुए की भाँति किससे प्रेरित होकर पाप का आचरण करता है?",
+          "english_translation": "Arjuna said: O Krishna, impelled by what does a person commit sin even against their own will, as if driven by force?"
+        },
+        {
+          "type": "shloka",
+          "number": 2,
+          "sanskrit": "श्रीभगवानुवाच— काम एषः क्रोध एष रजोगुणसमुद्भवः । महाशनो महापाप्मा विद्ध्येनमिह वैरिणम् ॥ 2 ॥",
+          "anvaya": "रजोगुणसमुद्भवः एषः कामः एषः क्रोधः महाशनः महापाप्मा। एनम् इह वैरिणम् विद्धि।",
+          "hindi_translation": "श्रीभगवान बोले—रजोगुण से उत्पन्न यह काम और यह क्रोध ही बहुत खाने वाला (अतृप्त) और महापापी है; इस संसार में इसे ही शत्रु जानो।",
+          "english_translation": "The Blessed Lord said: It is desire and anger, born of the mode of passion (Rajoguna), all-devouring and sinful; know this to be the enemy here."
+        },
+        {
+          "type": "shloka",
+          "number": 3,
+          "sanskrit": "शक्नोतीहैव यः सोढुं प्राक् शरीरविमोक्षणात्। कामक्रोधोद्भवं वेगं सः युक्तः स सुखी नरः ॥ 3 ॥",
+          "anvaya": "यः शरीरविमोक्षणात् प्राक् कामक्रोधोद्भवम् वेगम् इह एव सोढुम् शक्नोति सः नरः युक्तः सः सुखी (भवति)।",
+          "hindi_translation": "जो मनुष्य शरीर त्यागने से पहले इसी जीवन में काम और क्रोध से उत्पन्न होने वाले वेग को सहन करने में समर्थ होता है, वही योगी है और वही सुखी है।",
+          "english_translation": "One who is able to withstand the impulse of desire and anger here in this very life before leaving the body is a disciplined yogi and a happy person."
+        },
+        {
+          "type": "shloka",
+          "number": 4,
+          "sanskrit": "ध्यायतः विषयान् पुंसः सङ्गस्तेषूपजायते । सङ्गात्सञ्जायते कामः कामात्क्रोधोऽभिजायते ॥ 4 ॥\nक्रोधाद्भवति संमोहः सम्मोहात्स्मृतिविभ्रमः । स्मृतिभ्रंशाद्बुद्धिनाशो बुद्धिनाशात्प्रणश्यति ॥ 5 ॥",
+          "anvaya": "विषयान् ध्यायतः पुंसः तेषु सङ्गः उपजायते । सङ्गात् कामः सञ्जायते। कामात् क्रोधः अभिजायते । क्रोधात् सम्मोहः, सम्मोहात् स्मृतिविभ्रमः, स्मृतिभ्रंशात् बुद्धिनाशः, बुद्धिनाशात् प्रणश्यति ।",
+          "hindi_translation": "विषयों का चिन्तन करने वाले मनुष्य की उनमें आसक्ति हो जाती है, आसक्ति से कामना उत्पन्न होती है और कामना से क्रोध उत्पन्न होता है। क्रोध से मूढ़ता, मूढ़ता से स्मृति-भ्रम, स्मृति-भ्रम से बुद्धि का नाश और बुद्धि के नाश से मनुष्य का पतन हो जाता है।",
+          "english_translation": "Contemplating sense objects creates attachment; attachment breeds desire, and desire breeds anger. From anger arises delusion, from delusion loss of memory, from loss of memory destruction of intellect, and thereby one perishes."
+        },
+        {
+          "type": "shloka",
+          "number": 5,
+          "sanskrit": "तस्मात्त्वमिन्द्रियाण्यादौ नियम्य भरतर्षभ ! पाप्मानं प्रजहि ह्येनं ज्ञानविज्ञाननाशनम् ॥ 6 ॥\nअर्जुनः— चञ्चलं हि मनः कृष्ण प्रमाथि बलवदृढम् । तस्याहं निग्रहं मन्ये वायोरिव सुदुष्करम् ॥ 7 ॥\nश्रीभगवान्— असंशयं महाबाहो मनो दुर्निग्रहं चलम् । अभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते ॥ 8 ॥",
+          "anvaya": "भरतर्षभ ! तस्मात् त्वम् आदौ इन्द्रियाणि नियम्य ज्ञानविज्ञाननाशनम् एनम् पाप्मानम् हि प्रजहि। महाबाहो ! असंशयम् मनः दुर्निग्रहम् चलम्, कौन्तेय ! (एतत्) तु अभ्यासेन वैराग्येण च गृह्यते ।",
+          "hindi_translation": "अतः हे अर्जुन! तुम पहले इंद्रियों को वश में करके ज्ञान और विज्ञान का नाश करने वाले इस पापी (काम) को नष्ट करो। अर्जुन बोले—हे कृष्ण! मन बड़ा चंचल और दृढ़ है, इसे वश में करना वायु को रोकने के समान कठिन है। श्रीकृष्ण बोले—निःसंदेह मन चंचल है, परंतु निरंतर अभ्यास और वैराग्य के द्वारा इसे वश में किया जा सकता है।",
+          "english_translation": "Therefore, control the senses first and slay this sinful enemy that destroys knowledge. Arjuna said: The mind is restless and strong; controlling it seems as difficult as controlling the wind. Krishna replied: Undoubtedly the mind is restless, O Arjuna, yet it is mastered through constant practice and detachment."
+        }
+      ],
+      "sandhi_examples": [
+        {
+          "word": "प्रयुक्तोऽयम्",
+          "split": "प्रयुक्तः + अयम्"
+        },
+        {
+          "word": "शक्नोतीहैव",
+          "split": "शक्नोति + इह + एव"
+        },
+        {
+          "word": "सङ्गस्तेषूपजायते",
+          "split": "सङ्गः + तेषु + उपजायते"
+        },
+        {
+          "word": "तस्मात्त्वमिन्द्रियाण्यादौ",
+          "split": "तस्मात् + त्वम् + इन्द्रियाणि + आदौ"
+        },
+        {
+          "word": "वायोरिव",
+          "split": "वायोः + इव"
+        }
+      ],
+      "samasa_examples": [
+        {
+          "compound": "अनिच्छन्",
+          "vigraha": "न इच्छन्",
+          "type": "नञ् तत्पुरुषः"
+        },
+        {
+          "compound": "रजोगुणसमुद्भवः",
+          "vigraha": "रजोगुणात् समुद्भवः यस्य सः",
+          "type": "बहुव्रीहिः"
+        },
+        {
+          "compound": "स्मृतिविभ्रमः",
+          "vigraha": "स्मृतेः विभ्रमः",
+          "type": "षष्ठी तत्पुरुषः"
+        },
+        {
+          "compound": "दुर्निग्रहम्",
+          "vigraha": "दुःखेन निग्रहः यस्य तत्",
+          "type": "बहुव्रीहिः"
+        }
+      ]
+    },
+    {
+      "chapter_number": 6,
+      "sanskrit_number": "षष्ठः पाठः",
+      "title": "राष्ट्रं संरक्ष्यमेव हि",
+      "pages": "69-80",
+      "theme": "Restraint in warfare and protection of the nation — Adapted from Mahabharata (Natyam / Drama)",
+      "content_sections": [
+        {
+          "type": "drama",
+          "number": 1,
+          "sanskrit": "द्रौपदी - पापकर्मणा द्रौणिना मे पुत्राः भ्रातरः च हताः । यावत् असौ क्रूरकर्मा न दण्ड्यते, तावत् अहम् इतः न गमिष्यामि।\nभीमः - भ्रातः ! द्रौणिम् अनुगन्तुं मह्यम् अनुमतिं ददातु भवान् ।\nश्रीकृष्णः - भो धर्मराज ! समीचीनं न कृतं भवता। पितुः द्रोणात् प्राप्तं ब्रह्मशिरो नाम अस्त्रं विद्यते तस्य पार्श्वे। यदि तत् प्रयुज्यते, सर्वा पृथ्वी दग्धा स्यात्।",
+          "hindi_translation": "द्रौपदी—पापी अश्वत्थामा ने मेरे पुत्रों और भाइयों को मार डाला। जब तक उसे दंड नहीं मिलता, मैं यहाँ से नहीं जाऊँगी। भीम—भाई! मुझे द्रोणपुत्र का पीछा करने की अनुमति दीजिए। श्रीकृष्ण—हे धर्मराज! आपने उचित नहीं किया। उसके पास पिता द्रोण से प्राप्त 'ब्रह्मशिर' नामक अस्त्र है; यदि उसका प्रयोग हुआ तो सारी पृथ्वी जल जाएगी।",
+          "english_translation": "Draupadi: The wicked Ashwatthama slew my sons and brothers; I shall not leave until he is punished. Bhima: Brother, permit me to pursue him. Krishna: O Yudhishthira, he possesses the deadly Brahmashira weapon from Drona; if unleashed, the entire earth would burn."
+        },
+        {
+          "type": "drama",
+          "number": 2,
+          "sanskrit": "अश्वत्थामा - अस्मिन् विषमे समये ब्रह्मास्त्रम् एव मे शरणम्। मोचयामि अस्त्रम् । इदम् अपाण्डवाय।\nश्रीकृष्णः - अर्जुन ! अर्जुन ! त्वमपि मुञ्च ब्रह्मास्त्रं एतत् निवारयितुम् ।\nअर्जुनः - स्वस्ति आचार्यपुत्राय, स्वस्ति मे भ्रातृभ्यः । उत्सृज्यते मया ब्रह्मास्त्रम्। अस्त्रम् अस्त्रेण शाम्यताम् ।",
+          "hindi_translation": "अश्वत्थामा—इस संकट के समय ब्रह्मास्त्र ही मेरी शरण है। मैं पाण्डवों के विनाश के लिए अस्त्र छोड़ता हूँ। श्रीकृष्ण—अर्जुन! इसे रोकने के लिए तुम भी ब्रह्मास्त्र छोड़ो। अर्जुन—आचार्यपुत्र और मेरे भाइयों का कल्याण हो; अस्त्र अस्त्र से शांत हो, इस भावना से मैं ब्रह्मास्त्र छोड़ता हूँ।",
+          "english_translation": "Ashwatthama: In this peril, Brahmastra is my only refuge—I release it for the destruction of the Pandavas! Krishna: Arjuna, release your Brahmastra to neutralize it. Arjuna: Peace to Drona's son and my brothers; I release it so weapon may pacify weapon."
+        },
+        {
+          "type": "drama",
+          "number": 3,
+          "sanskrit": "व्यासनारदौ - भो वीरौ ! संहरतं संहरतम् निजास्त्रे ।\nव्यासः - अयि द्रोणपुत्र ! त्वम् अपि निज-अस्त्रं संहर येन सर्वनाशो न भवेत्। पाण्डवास्त्वं च राष्ट्रं च सदा संरक्ष्यमेव हि। तस्मात् संहर दिव्यं त्वमस्त्रमेतन्महाभुज ॥",
+          "hindi_translation": "व्यास और नारद—हे वीरो! अपने-अपने अस्त्रों को वापस लौटाओ। व्यास—हे द्रोणपुत्र! तुम भी अपना अस्त्र वापस लो जिससे सर्वनाश न हो। पाण्डव, तुम और यह राष्ट्र सदा रक्षा करने योग्य ही हैं; अतः इस दिव्य अस्त्र को समेट लो।",
+          "english_translation": "Vyasa & Narada: O warriors, withdraw your weapons! Vyasa: O son of Drona, recall your weapon lest total annihilation occur. The Pandavas, you yourself, and the nation must always be protected; therefore withdraw this divine missile."
+        }
+      ],
+      "sandhi_examples": [
+        {
+          "word": "नैतदस्त्रम्",
+          "split": "न + एतत् + अस्त्रम्"
+        },
+        {
+          "word": "प्रत्यवदत्",
+          "split": "प्रति + अवदत्"
+        },
+        {
+          "word": "पर्जन्यस्तद्",
+          "split": "पर्जन्यः + तत्"
+        },
+        {
+          "word": "बद्धाञ्जलिः",
+          "split": "बद्ध + अञ्जलिः"
+        }
+      ],
+      "samasa_examples": [
+        {
+          "compound": "हयशालाम्",
+          "vigraha": "हयानां शाला, ताम्",
+          "type": "षष्ठी तत्पुरुषः"
+        },
+        {
+          "compound": "सव्येन पाणिना",
+          "vigraha": "वामहस्तेन",
+          "type": "विशेषण-विशेष्यम्"
+        },
+        {
+          "compound": "सहस्रांशुः",
+          "vigraha": "सहस्रम् अंशवः यस्य सः",
+          "type": "बहुव्रीहिः"
+        }
+      ]
+    },
+    {
+      "chapter_number": 7,
+      "sanskrit_number": "सप्तमः पाठः",
+      "title": "साधुवृत्तिं समाचरेत्",
+      "pages": "81-92",
+      "theme": "Righteous conduct, honest hard work, and karma — Story of Prachhannabhagya (Gadyam / Prose)",
+      "content_sections": [
+        {
+          "type": "prose",
+          "number": 1,
+          "sanskrit": "अस्ति कर्मपुरनाम्नि नगरे प्रच्छन्नभाग्य-नामधेयः कश्चित् कुमारः । बाल्ये वयसि विद्यापराङ्मुखः स केनचित् दुष्टबुद्धिनाम्ना चौरेण सह चौर्यकर्मणि निरतः सञ्जातः । मार्गे क्रीडतः बालकान् उद्दिश्य तौ अवदताम्—विषमे मार्गे मा क्रीडथ । बालकः उवाच—तर्हि कथं भवन्तौ सुपथं परित्यज्य अनेन कुपथेन गन्तुं प्रवृत्तौ ? अनेन वचसा प्रतिहतान्तःकरणः प्रच्छन्नभाग्यः पापपथं त्यक्त्वा स्वगृहं प्रतिनिवृत्तः ।",
+          "hindi_translation": "कर्मपुर नामक नगर में प्रच्छन्नभाग्य नाम का एक युवक था। बचपन में विद्या से विमुख होकर वह दुष्टबुद्धि नामक चोर के साथ चोरी के काम में लग गया। रास्ते में खेलते हुए बच्चों को ऊँचे-नीचे मार्ग पर न खेलने की सलाह देने पर एक बालक ने पूछा—'तो फिर आप दोनों सन्मार्ग छोड़कर इस कुमार्ग पर क्यों चल रहे हैं?' इस वचन से हृदय परिवर्तित होने पर प्रच्छन्नभाग्य ने पाप का मार्ग छोड़ दिया और घर लौट आया।",
+          "english_translation": "In Karmapura lived a young man named Prachhannabhagya who fell into theft with a thief named Dushtabuddhi. When they warned children not to play on an uneven road, a boy asked why they themselves had abandoned the righteous path for a wicked one. Awakened by these words, Prachhannabhagya renounced stealing and returned home."
+        },
+        {
+          "type": "prose",
+          "number": 2,
+          "sanskrit": "बुद्धिमती सा अवदत्—'अलं चिन्तया। आपदां तरणिः धैर्यम् । इदानीं विषादं त्यक्त्वा उद्यमः क्रियताम् ।' एवं बहुविधम् उपदेशं श्रुत्वा शान्तचित्तः सः कस्यचित् कृषकस्य शस्यक्षेत्रे हलकार्यं कर्तुं प्रारभत, श्रमेण च शनैः शनैः प्रभूतं धनम् अर्जितवान् ।",
+          "hindi_translation": "उसकी बुद्धिमती पत्नी ने कहा—'चिंता मत करो। विपत्तियों से पार लगाने वाली नौका धैर्य है। अब दुःख छोड़कर परिश्रम करो।' ऐसा उपदेश सुनकर शांत मन वाले उसने एक किसान के खेत में हल चलाने का कार्य शुरू किया और परिश्रम से धीरे-धीरे पर्याप्त धन कमा लिया।",
+          "english_translation": "His wise wife comforted him, 'Do not worry; patience is the boat that crosses calamities. Give up sorrow and work hard.' Following her advice, he began ploughing a farmer's field and steadily earned abundant wealth through honest labor."
+        },
+        {
+          "type": "prose",
+          "number": 3,
+          "sanskrit": "मध्यरात्रे दुष्टबुद्धिः तस्य गृहे चौर्यार्थं स्थितः । सुप्तोत्थितः प्रच्छन्नभाग्यः स्वपत्नीं उवाच—'अस्माकं क्षेत्रे अश्वत्थतरुमूले सुवर्णपूरितः कलशः विद्यते इति स्वप्नो मया दृष्टः।' दुष्टबुद्धिः क्षेत्रं गत्वा कलशं प्राप्तवान्, किन्तु तत्र भयङ्करं विषधरं दृष्ट्वा मित्रं मारयितुम् इच्छन् कलशं गृहाभ्यन्तरे क्षिप्तवान् । पतितात् कलशाद् बहिः निर्गत्य विषधरः तमेव दुष्टबुद्धिं दष्टवान्, कलशश्च मणिमाणिक्यैः भासमानः अभवत् ।",
+          "hindi_translation": "आधी रात को दुष्टबुद्धि उसके घर चोरी करने छिपा था। नींद से जागे प्रच्छन्नभाग्य ने पत्नी को स्वप्न सुनाया कि पीपल के पेड़ के नीचे सोने से भरा घड़ा है। दुष्टबुद्धि खेत से वह घड़ा ले आया, पर उसमें भयंकर साँप देखकर मित्र को मारने की नीयत से घड़ा उसके घर में फेंक दिया। घड़े से निकलकर साँप ने दुष्टबुद्धि को ही डस लिया और घड़ा मणि-माणिक्यों से चमक उठा।",
+          "english_translation": "At midnight, Dushtabuddhi hid outside to rob his house and overheard Prachhannabhagya tell his wife of a dream about a pot of gold under a Peepal tree. Dushtabuddhi dug up the pot, found a venomous snake inside, and threw it into his friend's house to kill him. Instead, the snake emerged and bit Dushtabuddhi, while the pot burst open revealing dazzling gems for the virtuous couple."
+        }
+      ],
+      "sandhi_examples": [
+        {
+          "word": "तदैव",
+          "split": "तदा + एव"
+        },
+        {
+          "word": "गृहाभ्यन्तरे",
+          "split": "गृह + अभ्यन्तरे"
+        },
+        {
+          "word": "गुरूपदेशेन",
+          "split": "गुरु + उपदेशेन"
+        },
+        {
+          "word": "पुनरावृत्य",
+          "split": "पुनः + आवृत्य"
+        }
+      ],
+      "samasa_examples": [
+        {
+          "compound": "नतोन्नते",
+          "vigraha": "नतः च उन्नतः च",
+          "type": "द्वन्द्वः"
+        },
+        {
+          "compound": "दैवगतिः",
+          "vigraha": "दैवस्य गतिः",
+          "type": "षष्ठी तत्पुरुषः"
+        },
+        {
+          "compound": "अनासक्ता",
+          "vigraha": "न आसक्ता",
+          "type": "नञ् तत्पुरुषः"
+        },
+        {
+          "compound": "विद्यापराङ्मुखः",
+          "vigraha": "विद्यया पराङ्मुखः",
+          "type": "तृतीया तत्पुरुषः"
+        }
+      ]
+    },
+    {
+      "chapter_number": 8,
+      "sanskrit_number": "अष्टमः पाठः",
+      "title": "तिरुक्कुरल्-सूक्ति-सौरभम्",
+      "pages": "93-103",
+      "theme": "Ethical maxims and universal wisdom translated from Saint Thiruvalluvar's Thirukkural (Padyam)",
+      "content_sections": [
+        {
+          "type": "shloka",
+          "number": 1,
+          "sanskrit": "पिता यच्छति पुत्राय बाल्ये विद्याधनं महत् । पिताऽस्य किं तपस्तेपे इत्युक्तिस्तत्कृतज्ञता ॥ 1 ॥",
+          "anvaya": "पिता पुत्राय बाल्ये महत् विद्याधनम् यच्छति । अस्य पिता किम् तपः तेपे इति उक्तिः तत्कृतज्ञता ।",
+          "hindi_translation": "पिता बचपन में पुत्र को महान् विद्या रूपी धन देता है। 'इसके पिता ने क्या तपस्या की थी?'—संसार द्वारा ऐसा कहा जाना ही पिता के प्रति उसकी कृतज्ञता है।",
+          "english_translation": "A father gives his child the great wealth of education in childhood. When people ask, 'What penance did his father perform?'—that praise is the child's true gratitude."
+        },
+        {
+          "type": "shloka",
+          "number": 2,
+          "sanskrit": "अवक्रता यथा चित्ते तथा वाचि भवेद् यदि । तदेवाहुः महात्मानः समत्वमिति तथ्यतः ॥ 2 ॥",
+          "anvaya": "यथा चित्ते अवक्रता तथा यदि वाचि भवेत्, महात्मानः तत् एव तथ्यतः समत्वम् इति आहुः ।",
+          "hindi_translation": "जैसी सरलता (कपटहीनता) मन में हो, वैसी ही यदि वाणी में भी हो, तो महात्मा लोग वास्तव में उसी को समत्व (समानता/सच्चरित्रता) कहते हैं।",
+          "english_translation": "When there is the same straightforwardness in speech as in the mind, great souls truly call that equanimity and integrity."
+        },
+        {
+          "type": "shloka",
+          "number": 3,
+          "sanskrit": "त्यक्त्वा धर्मप्रदां वाचं परुषां योऽभ्युदीरयेत् । परित्यज्य फलं पक्वं भुङ्क्तेऽपक्वं विमूढधीः ॥ 3 ॥",
+          "anvaya": "यः धर्मप्रदाम् वाचम् त्यक्त्वा परुषाम् अभ्युदीरयेत्, (सः) विमूढधीः पक्वम् फलम् परित्यज्य अपक्वम् भुङ्क्ते ।",
+          "hindi_translation": "जो धर्मयुक्त मधुर वाणी को छोड़कर कठोर वाणी बोलता है, वह मूर्ख बुद्धि वाला पके हुए फल को छोड़कर कच्चा फल खाता है।",
+          "english_translation": "One who abandons righteous, pleasant speech and utters harsh words is like a fool who rejects a ripe fruit to eat an unripe one."
+        },
+        {
+          "type": "shloka",
+          "number": 4,
+          "sanskrit": "विद्वांस एव लोकेऽस्मिन् चक्षुष्मन्तः प्रकीर्तिताः । अन्येषां वदने ये तु ते चक्षुर्नामनी मते ॥ 4 ॥",
+          "anvaya": "अस्मिन् लोके विद्वांसः एव चक्षुष्मन्तः प्रकीर्तिताः । अन्येषाम् वदने ये तु ते चक्षुर्नामनी मते ।",
+          "hindi_translation": "इस संसार में विद्वान् लोग ही नेत्रों वाले कहे गए हैं; दूसरों के मुख पर जो आँखें हैं वे तो केवल नाम मात्र की आँखें मानी गई हैं।",
+          "english_translation": "In this world, only the learned are truly endowed with eyes; the eyes on the faces of the ignorant are eyes in name only."
+        },
+        {
+          "type": "shloka",
+          "number": 5,
+          "sanskrit": "यत् प्रोक्तं येन केनापि तस्य तत्त्वार्थनिर्णयः । कर्तुं शक्यो भवेद्येन स विवेक इतिरितः ॥ 5 ॥",
+          "anvaya": "येन केन अपि यत् प्रोक्तम्, तस्य तत्त्वार्थनिर्णयः येन कर्तुम् शक्यः भवेत्, सः विवेकः इति ईरितः ।",
+          "hindi_translation": "जिस किसी के द्वारा जो कुछ कहा गया है, उसके वास्तविक अर्थ का निर्णय जिसके द्वारा किया जा सके, वही 'विवेक' कहा गया है।",
+          "english_translation": "The ability to discern the true essence of whatever is spoken by anyone is called wisdom (Viveka)."
+        },
+        {
+          "type": "shloka",
+          "number": 6,
+          "sanskrit": "वाक्पटुर्धैर्यवान् मन्त्री सभायामप्यकातरः । स केनापि प्रकारेण परैर्न परिभूयते ॥ 6 ॥",
+          "anvaya": "यः मन्त्री वाक्पटुः धैर्यवान् सभायाम् अपि अकातरः (भवति), सः केन अपि प्रकारेण परैः न परिभूयते ।",
+          "hindi_translation": "जो मंत्री बोलने में चतुर, धैर्यवान् और सभा में भी निर्भीक होता है, वह किसी भी प्रकार से शत्रुओं द्वारा पराजित या अपमानित नहीं होता।",
+          "english_translation": "A minister who is eloquent, patient, and fearless even in an assembly can never be overpowered or humiliated by adversaries."
+        },
+        {
+          "type": "shloka",
+          "number": 7,
+          "sanskrit": "य इच्छत्यात्मनः श्रेयः प्रभूतानि सुखानि च । न कुर्यादहितं कर्म स परेभ्यः कदापि च ॥ 7 ॥",
+          "anvaya": "यः आत्मनः श्रेयः प्रभूतानि सुखानि च इच्छति, सः परेभ्यः अहितम् कर्म कदापि च न कुर्यात् ।",
+          "hindi_translation": "जो अपना कल्याण और बहुत सारे सुख चाहता है, उसे दूसरों के लिए अहितकर (बुरा) कर्म कभी भी नहीं करना चाहिए।",
+          "english_translation": "One who desires one's own welfare and abundant happiness should never do anything harmful to others."
+        },
+        {
+          "type": "shloka",
+          "number": 8,
+          "sanskrit": "आचारः प्रथमो धर्मः इत्येतद् विदुषां वचः । तस्माद् रक्षेत् सदाचारं प्राणेभ्योऽपि विशेषतः ॥ 8 ॥",
+          "anvaya": "आचारः प्रथमः धर्मः इति एतत् विदुषाम् वचः । तस्मात् प्राणेभ्यः अपि विशेषतः सदाचारम् रक्षेत् ।",
+          "hindi_translation": "सदाचार पहला धर्म है—यह विद्वानों का वचन है। इसलिए प्राणों से भी बढ़कर विशेष रूप से सदाचार की रक्षा करनी चाहिए।",
+          "english_translation": "Righteous conduct is the foremost duty—such is the saying of the wise. Therefore, one must guard good character even more carefully than one's own life."
+        }
+      ],
+      "sandhi_examples": [
+        {
+          "word": "पिताऽस्य",
+          "split": "पिता + अस्य"
+        },
+        {
+          "word": "तपस्तेपे",
+          "split": "तपः + तेपे"
+        },
+        {
+          "word": "तदेवाहुः",
+          "split": "तत् + एव + आहुः"
+        },
+        {
+          "word": "चक्षुर्नामनी",
+          "split": "चक्षुः + नामनी"
+        }
+      ],
+      "samasa_examples": [
+        {
+          "compound": "विद्याधनम्",
+          "vigraha": "विद्या एव धनम्",
+          "type": "कर्मधारयः"
+        },
+        {
+          "compound": "अवक्रता",
+          "vigraha": "न वक्रता",
+          "type": "नञ् तत्पुरुषः"
+        },
+        {
+          "compound": "महात्मानः",
+          "vigraha": "महान् आत्मा येषां ते",
+          "type": "बहुव्रीहिः"
+        },
+        {
+          "compound": "वाक्पटुः",
+          "vigraha": "वाचि पटुः",
+          "type": "सप्तमी तत्पुरुषः"
+        }
+      ]
+    },
+    {
+      "chapter_number": 9,
+      "sanskrit_number": "नवमः पाठः",
+      "title": "सुस्वागतं भो ! अरुणाचलेऽस्मिन्",
+      "pages": "104-117",
+      "theme": "Cultural heritage, geography, and biodiversity of Arunachal Pradesh (Natyam / Dialogue)",
+      "content_sections": [
+        {
+          "type": "drama",
+          "number": 1,
+          "sanskrit": "पर्यटनाधिकारी - प्रियच्छात्राः ! अभिनन्दनं भवताम् अस्मिन् प्रदेशे । 'अरुणाचलः' इति अस्य नाम कथं जातम् ? अत्र भारतभूमौ सूर्यः सर्वप्रथमम् अस्य एव प्रदेशस्य शिखराणि स्वकिरणैः स्पृशति । अतः अरुणस्य सूर्यस्य अचलः (पर्वतः) इति 'अरुणाचलः' ।",
+          "hindi_translation": "पर्यटन अधिकारी—प्रिय छात्रों! इस प्रदेश में आपका स्वागत है। इसका नाम 'अरुणाचल' कैसे पड़ा? भारतभूमि पर सूर्य सबसे पहले इसी प्रदेश के पर्वत शिखरों को अपनी किरणों से स्पर्श करता है। इसलिए सूर्य का पर्वत होने से इसका नाम 'अरुणाचल' है।",
+          "english_translation": "Tourism Officer: Welcome to this state, dear students! Why is it named Arunachal? On Indian soil, the sun's rays first touch the mountain peaks of this very region—hence 'Arunachal', the mountain of the rising sun."
+        },
+        {
+          "type": "drama",
+          "number": 2,
+          "sanskrit": "पर्यटनाधिकारी - अस्मिन् प्रदेशे पञ्चाशदधिकाः नद्यः प्रवहन्ति । विपुला वनसम्पदा अपि अत्र विद्यते । भीष्मकनगरदुर्गम्, तवाङ्ग-गोम्पा (बौद्धमठः), परशुरामकुण्डम्, मालिनीथानम् इत्यादीनि अत्रत्यप्रमुखदर्शनीयस्थलानि सन्ति । लोप्सुङ्ग, मोपीन, सोलुङ्ग इत्यादयः अत्रत्याः प्रमुखाः उत्सवाः ।",
+          "hindi_translation": "पर्यटन अधिकारी—इस प्रदेश में पचास से अधिक नदियाँ बहती हैं और यहाँ विशाल वन-संपदा है। भीष्मकनगर दुर्ग, तवांग बौद्ध मठ, परशुराम कुंड और मालिनीथान यहाँ के प्रमुख दर्शनीय स्थल हैं। लोप्सुंग, मोपीन और सोलुंग यहाँ के प्रमुख उत्सव हैं।",
+          "english_translation": "Tourism Officer: Over fifty rivers flow here alongside rich forest wealth. Major landmarks include Bhishmakanagar Fort, Tawang Monastery, Parashuram Kund, and Malinithan. Major festivals celebrated here are Losar/Lopsung, Mopin, and Solung."
+        }
+      ],
+      "sandhi_examples": [
+        {
+          "word": "अरुणाचलेऽस्मिन्",
+          "split": "अरुणाचले + अस्मिन्"
+        },
+        {
+          "word": "पर्यटनाधिकारी",
+          "split": "पर्यटन + अधिकारी"
+        },
+        {
+          "word": "प्रियच्छात्राः",
+          "split": "प्रिय + छात्राः"
+        },
+        {
+          "word": "देवानामपि",
+          "split": "देवानाम् + अपि"
+        }
+      ],
+      "samasa_examples": [
+        {
+          "compound": "वनसम्पदा",
+          "vigraha": "वनस्य सम्पदा",
+          "type": "षष्ठी तत्पुरुषः"
+        },
+        {
+          "compound": "सेतुनिर्माणम्",
+          "vigraha": "सेतोः निर्माणम्",
+          "type": "षष्ठी तत्पुरुषः"
+        },
+        {
+          "compound": "सप्तराज्येषु",
+          "vigraha": "सप्तानां राज्यानां समाहारः, तेषु",
+          "type": "द्विगुः"
+        }
+      ]
+    },
+    {
+      "chapter_number": 10,
+      "sanskrit_number": "दशमः पाठः",
+      "title": "कालोऽहम्",
+      "pages": "118-129",
+      "theme": "Personification of Time (Kala) and traditional Indian timekeeping (Gadyam / Monologue)",
+      "content_sections": [
+        {
+          "type": "prose",
+          "number": 1,
+          "sanskrit": "कालोऽहम् । अहं खलु कालः । विश्वस्य आत्माहम् । कलयामि गणयामि जगतः आयुः प्रमाणम् । सततं चक्रवत् परिवर्तमानः भूतं वर्तमानं भविष्यदपि च वीक्षमाणः अहमेव साक्षी जगतः उत्पत्तेः विकासस्य प्रलयस्य च । मम कलनस्य तु आधारः सूर्य एव । सूर्यस्य द्वे गती उत्तरायणं दक्षिणायनञ्च । प्रत्येकम् अयनस्य अवधिः षण्मासाः ।",
+          "hindi_translation": "मैं काल (समय) हूँ। मैं ही विश्व की आत्मा हूँ और संसार की आयु के प्रमाण की गणना करता हूँ। निरंतर चक्र के समान घूमता हुआ भूत, वर्तमान और भविष्य को देखने वाला मैं ही सृष्टि की उत्पत्ति, विकास और प्रलय का साक्षी हूँ। मेरी गणना का आधार सूर्य ही है। सूर्य की दो गतियाँ हैं—उत्तरायण और दक्षिणायन, और प्रत्येक अयन की अवधि छह महीने है।",
+          "english_translation": "I am Time (Kala), the soul of the universe, measuring the lifespan of the cosmos. Revolving endlessly like a wheel, observing past, present, and future, I am the sole witness to creation, evolution, and dissolution. The sun is the basis of my reckoning, having two courses—Uttarayana and Dakshinayana—each lasting six months."
+        },
+        {
+          "type": "prose",
+          "number": 2,
+          "sanskrit": "भारतीयमासानां नामानि नक्षत्रनामभिः सम्बद्धानि । पूर्णिमायां यत् नक्षत्रं भवति तेनैव नाम्ना तस्य मासस्य नाम भवति । यथा चैत्रे मासे पूर्णिमा चित्रा-नक्षत्रयुता भवति, अतः तस्य मासस्य नाम 'चैत्रः' भवति । संवत्सरे षड् ऋतवः भवन्ति—वसन्तः, ग्रीष्मः, वर्षा, शरद्, हेमन्तः, शिशिरः च । चत्वारि युगानि—कृतयुगम् (सत्ययुगम्), त्रेतायुगम्, द्वापरयुगम्, कलियुगं च ।",
+          "hindi_translation": "भारतीय महीनों के नाम नक्षत्रों के नाम से जुड़े हैं। पूर्णिमा को जो नक्षत्र होता है उसी के नाम पर उस महीने का नाम होता है, जैसे चैत्र मास की पूर्णिमा चित्रा नक्षत्र से युक्त होती है, अतः उसका नाम 'चैत्र' है। वर्ष में छह ऋतुएँ होती हैं—वसंत, ग्रीष्म, वर्षा, शरद, हेमंत और शिशिर; तथा चार युग हैं—सतयुग, त्रेता, द्वापर और कलियुग।",
+          "english_translation": "Indian months are named after the lunar asterism (Nakshatra) occurring on the full moon day—for example, Chaitra is named after Chitra Nakshatra. A year comprises six seasons (Vasanta, Grishma, Varsha, Sharad, Hemanta, Shishira) and four epochs (Satya, Treta, Dvapara, Kali)."
+        }
+      ],
+      "sandhi_examples": [
+        {
+          "word": "कालोऽहम्",
+          "split": "कालः + अहम्"
+        },
+        {
+          "word": "बालिकाश्च",
+          "split": "बालिकाः + च"
+        },
+        {
+          "word": "इतस्ततः",
+          "split": "इतः + ततः"
+        },
+        {
+          "word": "षण्मासाः",
+          "split": "षट् + मासाः"
+        }
+      ],
+      "samasa_examples": [
+        {
+          "compound": "चतुर्विंशतिपर्वणः",
+          "vigraha": "चतुर्विंशतिः पर्वाणि यस्य तस्य",
+          "type": "बहुव्रीहिः"
+        },
+        {
+          "compound": "द्वादशाक्षस्य",
+          "vigraha": "द्वादश अक्षयः यस्य तस्य",
+          "type": "बहुव्रीहिः"
+        },
+        {
+          "compound": "चक्रवत्",
+          "vigraha": "चक्रेण तुल्यम्",
+          "type": "अव्ययप्रयोगः"
+        }
+      ]
+    },
+    {
+      "chapter_number": 11,
+      "sanskrit_number": "एकादशः पाठः",
+      "title": "किं किम् उपादेयम्",
+      "pages": "130-139",
+      "theme": "Catechism on values, wisdom, and duties — Prashnottara-Ratnamalika by Adi Shankaracharya (Padyam)",
+      "content_sections": [
+        {
+          "type": "shloka",
+          "number": 1,
+          "sanskrit": "भगवन् किमुपादेयम् ? गुरुवचनम्, हेयमपि च किम् ? अकार्यम् ।\nको गुरुः ? अधिगततत्त्वः शिष्यहितायोद्यतः सततम् ॥ 1 ॥",
+          "anvaya": "भगवन् ! किम् उपादेयम् ? गुरुवचनम् । हेयम् अपि च किम् ? अकार्यम् । कः गुरुः ? अधिगततत्त्वः सततम् शिष्यहिताय उद्यतः ।",
+          "hindi_translation": "हे भगवन्! क्या ग्रहण करने योग्य है? गुरु का वचन। और क्या त्यागने योग्य है? न करने योग्य कार्य (पाप कर्म)। गुरु कौन है? जिसने तत्त्व (सत्य) को जान लिया है और जो सदा शिष्य के कल्याण के लिए तत्पर रहता है।",
+          "english_translation": "O Venerable One, what is worthy of acceptance? The teacher's advice. What is worthy of rejection? Unrighteous action. Who is a true teacher? One who knows the truth and is ever devoted to the student's welfare."
+        },
+        {
+          "type": "shloka",
+          "number": 2,
+          "sanskrit": "कः पथ्यतरः ? धर्मः, कः शुचिरिह ? यस्य मानसं शुद्धम् ।\nकः पण्डितः ? विवेकी, किं विषम् ? अवधीरणा गुरुषु ॥ 2 ॥",
+          "anvaya": "कः पथ्यतरः ? धर्मः । इह कः शुचिः ? यस्य मानसम् शुद्धम् । कः पण्डितः ? विवेकी । किम् विषम् ? गुरुषु अवधीरणा ।",
+          "hindi_translation": "सबसे अधिक कल्याणकारी क्या है? धर्म। इस संसार में पवित्र कौन है? जिसका मन शुद्ध है। विद्वान् कौन है? विवेकशील व्यक्ति। विष क्या है? गुरुजनों की अवहेलना (अनादर) करना।",
+          "english_translation": "What is most wholesome? Righteousness (Dharma). Who is pure in this world? One whose mind is pure. Who is wise? One with discernment. What is poison? Disrespect toward teachers and elders."
+        },
+        {
+          "type": "shloka",
+          "number": 3,
+          "sanskrit": "किं जीवनमनवद्यम् ? परोपकारैकनिष्ठं यत् ।\nको जागर्ति ? विवेकी, का निद्रा ? मूढता जन्तोः ॥ 3 ॥",
+          "anvaya": "अनवद्यम् जीवनम् किम् ? यत् परोपकार-एकनिष्ठम् । कः जागर्ति ? विवेकी । का निद्रा ? जन्तोः मूढता ।",
+          "hindi_translation": "निर्दोष जीवन क्या है? जो केवल परोपकार में समर्पित हो। कौन जागता है? विवेकशील मनुष्य। नींद (अज्ञान) क्या है? प्राणी की मूर्खता।",
+          "english_translation": "What is a blameless life? One dedicated solely to helping others. Who is truly awake? The discerning person. What is sleep? The ignorance of a living being."
+        }
+      ],
+      "sandhi_examples": [
+        {
+          "word": "किमुपादेयम्",
+          "split": "किम् + उपादेयम्"
+        },
+        {
+          "word": "हेयमपि",
+          "split": "हेयम् + अपि"
+        },
+        {
+          "word": "शुचिरिह",
+          "split": "शुचिः + इह"
+        },
+        {
+          "word": "असत्सङ्गः",
+          "split": "असत् + सङ्गः"
+        }
+      ],
+      "samasa_examples": [
+        {
+          "compound": "अकार्यम्",
+          "vigraha": "न कार्यम्",
+          "type": "नञ् तत्पुरुषः"
+        },
+        {
+          "compound": "गुरुवचनम्",
+          "vigraha": "गुरोः वचनम्",
+          "type": "षष्ठी तत्पुरुषः"
+        },
+        {
+          "compound": "परोपकारः",
+          "vigraha": "परेषाम् उपकारः",
+          "type": "षष्ठी तत्पुरुषः"
+        }
+      ]
+    }
+  ]
+}
